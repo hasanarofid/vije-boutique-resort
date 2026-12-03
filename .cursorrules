@@ -1,9 +1,14 @@
 # Aturan Pengembangan & Redesign Website Hotel - Vije Boutique Resort
 
-- **Domain Utama Target:** https://www.vijeboutiqueresort.com / https://hotel.hasanarofid.site
+- **Domain Utama Target:** https://www.vijeboutiqueresort.com / https://vije.synbarra.com
 - **Branch Utama:** `main` / `master`
-- **Repository Git:** `git@github.com:hasanarofid/sistem-hotel.git`
+- **Repository Git:** `git@github.com:hasanarofid/vije-boutique-resort.git`
 - **Lisensi & Owner:** [@hasanarofid.site](https://hasanarofid.site) | WhatsApp: [Wa.me/628814959247](https://Wa.me/628814959247)
+
+### Referensi Dokumentasi Proyek (`docs/`)
+- **PRD Revisi (Alaric & Marketing CMS):** `docs/PRD_VIJE_BOUTIQUE_RESORT_V2.md`
+- **Revisi Penawaran & Termin:** `docs/REVISI_PENAWARAN_VIJE_BOUTIQUE_RESORT.md`
+- **Panduan Subdomain & CI/CD:** `docs/PANDUAN_SETUP_SUBDOMAIN_DAN_CICD.md`
 
 ---
 
