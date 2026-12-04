@@ -33,6 +33,7 @@ const navLinks = [
   { name: 'Gallery', href: '#gallery', icon: ImageIcon },
   { name: 'Location', href: '#location', icon: MapPin },
   { name: 'About', href: '#about', icon: Info },
+  { name: 'News & Stories', href: '/overview/news-stories', icon: Compass },
 ];
 </script>
 
