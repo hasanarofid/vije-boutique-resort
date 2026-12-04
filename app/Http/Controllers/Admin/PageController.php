@@ -21,6 +21,20 @@ class PageController extends Controller
         ]);
     }
 
+    public function create()
+    {
+        return Inertia::render('Admin/Pages/CreateEdit', [
+            'page' => null,
+        ]);
+    }
+
+    public function edit(Page $page)
+    {
+        return Inertia::render('Admin/Pages/CreateEdit', [
+            'page' => $page->load('sections'),
+        ]);
+    }
+
     /**
      * Store a newly created page in storage.
      */

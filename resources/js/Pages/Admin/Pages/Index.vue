@@ -1,8 +1,8 @@
 <script setup>
 import { ref, computed } from 'vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import { Search, ExternalLink } from 'lucide-vue-next';
+import { Search, ExternalLink, Plus, Edit } from 'lucide-vue-next';
 
 const props = defineProps({
   pages: {
@@ -32,9 +32,17 @@ const filteredPages = computed(() => {
           <span class="text-[10px] font-mono tracking-widest text-[#C5A059] uppercase">Quiet Luxury CMS</span>
           <h1 class="font-serif text-2xl sm:text-3xl text-[#FAF8F5]">Website &amp; Hero CMS</h1>
           <p class="text-xs text-[#FAF8F5]/70 font-light">
-            Kelola halaman dinamis, Hero section, dan struktur 43 halaman Vije Boutique Resort.
+            Kelola halaman dinamis, Hero section (gambar/video), testimoni, dan struktur 43 halaman Vije Boutique Resort.
           </p>
         </div>
+
+        <Link
+          :href="route('admin.pages.create')"
+          class="px-5 py-2.5 bg-[#C5A059] hover:bg-[#D9CEB2] text-[#1C2826] text-xs font-semibold uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 shrink-0"
+        >
+          <Plus class="w-4 h-4" />
+          <span>Tambah Halaman</span>
+        </Link>
       </div>
 
       <div class="bg-white rounded-2xl border border-[#E6DEC9] overflow-hidden shadow-sm">
@@ -77,10 +85,16 @@ const filteredPages = computed(() => {
                   </span>
                 </td>
                 <td class="py-4 px-5 text-right">
-                  <a :href="page.slug === 'home' ? '/' : `/${page.slug}`" target="_blank" class="inline-flex items-center gap-1 text-xs text-[#C5A059] hover:underline">
-                    <span>Lihat</span>
-                    <ExternalLink class="w-3.5 h-3.5" />
-                  </a>
+                  <div class="inline-flex items-center gap-3">
+                    <Link :href="route('admin.pages.edit', page.id)" class="inline-flex items-center gap-1 text-xs text-[#1C2826] hover:text-[#C5A059]">
+                      <Edit class="w-3.5 h-3.5 text-[#C5A059]" />
+                      <span>Edit</span>
+                    </Link>
+                    <a :href="page.slug === 'home' ? '/' : `/${page.slug}`" target="_blank" class="inline-flex items-center gap-1 text-xs text-[#C5A059] hover:underline">
+                      <span>Lihat</span>
+                      <ExternalLink class="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </td>
               </tr>
             </tbody>
