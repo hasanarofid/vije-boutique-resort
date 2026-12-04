@@ -23,10 +23,10 @@ const currentUser = computed(() => page.props.auth?.user || { name: 'Administrat
 
 const isMobileSidebarOpen = ref(false);
 
-const isContentCreatorOnly = computed(() => {
-  const roles = currentUser.value?.roles?.map(r => r.name) || [];
-  return roles.includes('content_manager') && !roles.includes('admin') && !roles.includes('super_admin');
-});
+const userRoles = computed(() => currentUser.value?.roles?.map(r => r.name) || []);
+const isSuperAdmin = computed(() => userRoles.value.includes('super_admin') || currentUser.value?.username === 'superadmin');
+const isAdmin = computed(() => userRoles.value.includes('admin') || isSuperAdmin.value);
+const isContentCreatorOnly = computed(() => userRoles.value.includes('content_manager') && !isAdmin.value);
 
 const navigation = computed(() => {
   if (isContentCreatorOnly.value) {
@@ -34,13 +34,24 @@ const navigation = computed(() => {
       { name: 'Artikel & Stories', href: route('admin.posts.index'), icon: Sparkles, current: route().current('admin.posts.*') },
     ];
   }
-  return [
+
+  const items = [
     { name: 'Overview', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
-    { name: 'Rooms & Villas', href: route('admin.rooms.index'), icon: BedDouble, current: route().current('admin.rooms.index') },
-    { name: 'Reservations', href: route('admin.bookings.index'), icon: CalendarCheck, current: route().current('admin.bookings.index') },
+    { name: 'Rooms & Villas', href: route('admin.rooms.index'), icon: BedDouble, current: route().current('admin.rooms.*') },
+    { name: 'Reservations', href: route('admin.bookings.index'), icon: CalendarCheck, current: route().current('admin.bookings.*') },
     { name: 'Artikel & Stories', href: route('admin.posts.index'), icon: Sparkles, current: route().current('admin.posts.*') },
-    { name: 'User & Roles', href: route('admin.users.index'), icon: Users, current: route().current('admin.users.index') },
+    { name: 'Website & Hero CMS', href: route('admin.pages.index'), icon: Compass, current: route().current('admin.pages.*') },
   ];
+
+  if (userRoles.value.includes('finance') || isSuperAdmin.value) {
+    items.push({ name: 'Alaric & Finance', href: route('admin.finance.index'), icon: ShieldCheck, current: route().current('admin.finance.*') });
+  }
+
+  if (isAdmin.value) {
+    items.push({ name: 'User & Roles', href: route('admin.users.index'), icon: Users, current: route().current('admin.users.*') });
+  }
+
+  return items;
 });
 
 const logout = () => {

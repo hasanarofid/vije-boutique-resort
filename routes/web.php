@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\FinanceController;
+use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
@@ -98,6 +100,8 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('rooms', RoomController::class)->except(['show']);
     Route::resource('posts', PostController::class)->except(['show']);
+    Route::get('/pages', [PageController::class, 'index'])->name('pages.index');
+    Route::get('/finance', [FinanceController::class, 'index'])->name('finance.index');
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
