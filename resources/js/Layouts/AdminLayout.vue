@@ -65,8 +65,8 @@ const logout = () => {
     <div class="h-1 bg-gradient-to-r from-[#1C2826] via-[#C5A059] to-[#1C2826]"></div>
 
     <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-      <!-- Desktop Sidebar (Fixed/Sticky Full Height) -->
-      <aside class="hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen w-72 bg-[#1C2826] text-[#FAF8F5] border-r border-[#2B3023] z-30 shrink-0">
+      <!-- Desktop Sidebar (Fixed Full Height) -->
+      <aside class="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 w-72 bg-[#1C2826] text-[#FAF8F5] border-r border-[#2B3023] z-30 shrink-0">
         <!-- Brand Header -->
         <div class="p-6 border-b border-[#2B3023] flex items-center justify-between">
           <Link :href="route('admin.dashboard')" class="flex items-center gap-3">
@@ -221,7 +221,7 @@ const logout = () => {
       </div>
 
       <!-- Main Content Container -->
-      <main class="flex-1 overflow-y-auto bg-[#FAF8F5] p-4 sm:p-8 lg:p-10">
+      <main class="flex-1 lg:pl-72 overflow-y-auto bg-[#FAF8F5] p-4 sm:p-8 lg:p-10">
         <!-- Top Quiet Header Bar -->
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6DEC9] pb-6">
           <div>
