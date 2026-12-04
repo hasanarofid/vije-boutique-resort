@@ -39,6 +39,10 @@ class HandleInertiaRequests extends Middleware
                 'error'      => fn () => $request->session()->get('error'),
                 'snap_token' => fn () => $request->session()->get('snap_token'),
             ],
+            'alaric' => [
+                'booking_url' => config('services.alaric.booking_url'),
+                'modify_url'  => config('services.alaric.modify_url'),
+            ],
         ];
     }
 }

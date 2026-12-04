@@ -77,9 +77,10 @@ const logout = () => {
           </Link>
 
           <div class="pt-6 px-3 py-2 text-[10px] tracking-[0.2em] font-mono text-[#C5A059]/70 uppercase">Public Resort</div>
-          <Link
+          <a
             :href="route('home')"
             target="_blank"
+            rel="noopener noreferrer"
             class="flex items-center justify-between px-3.5 py-3 rounded-xl text-xs text-[#FAF8F5]/70 hover:bg-[#2B3023]/60 hover:text-[#FAF8F5] transition-all"
           >
             <span class="flex items-center gap-3.5">
@@ -87,7 +88,7 @@ const logout = () => {
               <span>Live Resort Website</span>
             </span>
             <ExternalLink class="w-3.5 h-3.5 text-[#C5A059]/70" />
-          </Link>
+          </a>
         </nav>
 
         <!-- User Profile Footer -->

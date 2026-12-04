@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\EditorialPageController;
 use App\Http\Controllers\GuestBookingController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
@@ -21,6 +22,11 @@ Route::get('/terms', function () {
 Route::get('/privacy', function () {
     return Inertia::render('Privacy');
 })->name('privacy');
+
+// PRD V2: 42 Editorial & Marketing Sub-Pages (Clean URLs)
+Route::get('/{category}/{slug?}/{subslug?}', [EditorialPageController::class, 'show'])
+    ->where('category', 'overview|offers|suites-villas|restaurant|wellness|experiences|getting-here|contact-us|price-match-promise|careers')
+    ->name('editorial.show');
 
 // Web Migration & Seeder Script Runner (Public Route for Hosting Deployment)
 Route::get('/run-migrate', function () {
@@ -74,6 +80,7 @@ Route::middleware('auth')->group(function () {
 
 // Admin CMS & Hotel Management Routes (Admin & Staff Access)
 Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.dashboard'))->name('index');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('rooms', RoomController::class)->except(['create', 'edit', 'show']);
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');

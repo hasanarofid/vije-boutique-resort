@@ -41,4 +41,22 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', 'http://127.0.0.1:8000/auth/google/callback'),
     ],
 
+    'alaric' => [
+        'booking_url' => env('ALARIC_BOOKING_URL', 'https://book.alaric.example.com/vije-boutique-resort'),
+        'modify_url' => env('ALARIC_MODIFY_URL', 'https://book.alaric.example.com/vije-boutique-resort/modify'),
+        'property_id' => env('ALARIC_PROPERTY_ID'),
+    ],
+
+    'gtm' => [
+        'container_id' => env('GTM_CONTAINER_ID'),
+    ],
+
+    'finance_api' => [
+        'enabled' => env('FINANCE_API_ENABLED', false),
+        'base_url' => env('FINANCE_API_BASE_URL'),
+        'auth_type' => env('FINANCE_API_AUTH_TYPE', 'bearer'),
+        'token' => env('FINANCE_API_TOKEN'),
+        'webhook_secret' => env('FINANCE_WEBHOOK_SECRET'),
+    ],
+
 ];

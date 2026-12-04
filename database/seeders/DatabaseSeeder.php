@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
 
         // 2. Seed Default Super Admin User
         $superAdmin = User::updateOrCreate(
-            ['email' => 'superadmin@vijeboutiqueresort.com'],
+            ['email' => 'superadmin@vije.com'],
             [
                 'name' => 'Super Administrator Vije',
                 'username' => 'superadmin',
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
 
         // 3. Seed Default Admin User
         $admin = User::updateOrCreate(
-            ['email' => 'admin@vijeboutiqueresort.com'],
+            ['email' => 'admin@vije.com'],
             [
                 'name' => 'General Manager Admin',
                 'username' => 'admin',
@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
 
         // 4. Seed Reservation Staff
         $reservationStaff = User::updateOrCreate(
-            ['email' => 'reservation@vijeboutiqueresort.com'],
+            ['email' => 'reservation@vije.com'],
             [
                 'name' => 'Reservation Frontdesk Staff',
                 'username' => 'reservation',
@@ -56,7 +56,7 @@ class DatabaseSeeder extends Seeder
 
         // 5. Seed Finance Officer
         $financeUser = User::updateOrCreate(
-            ['email' => 'finance@vijeboutiqueresort.com'],
+            ['email' => 'finance@vije.com'],
             [
                 'name' => 'Finance & Accounting Lead',
                 'username' => 'finance',
@@ -67,7 +67,7 @@ class DatabaseSeeder extends Seeder
         $financeUser->assignRole('finance');
 
         // Assign 'admin' role to any legacy admin users
-        User::where('email', 'admin@hotel.com')->get()->each(function ($u) {
+        User::where('email', 'admin@vije.com')->get()->each(function ($u) {
             $u->assignRole('admin');
         });
 
