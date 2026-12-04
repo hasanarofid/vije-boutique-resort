@@ -95,49 +95,76 @@ const navLinks = [
 
     </div>
 
-    <!-- Mobile Drawer Fullscreen Overlay -->
+  </header>
+
+  <!-- Full-Height Slide-Over Drawer (Outside Header to prevent clipping) -->
+  <Teleport to="body">
     <transition
       enter-active-class="transition duration-300 ease-out"
-      enter-from-class="opacity-0 -translate-y-2"
-      enter-to-class="opacity-100 translate-y-0"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
       leave-active-class="transition duration-200 ease-in"
-      leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-2"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
     >
-      <div 
+      <div
         v-if="mobileMenuOpen"
-        class="fixed inset-x-0 md:left-auto md:w-[420px] top-[60px] sm:top-[68px] lg:top-[76px] bottom-0 bg-[#FAF8F5] text-luxury-charcoal z-50 flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-y-auto border-t md:border-l border-[#E6DEC9] shadow-2xl"
+        @click="mobileMenuOpen = false"
+        class="fixed inset-0 bg-black/45 backdrop-blur-[2px] z-[60]"
+      ></div>
+    </transition>
+
+    <transition
+      enter-active-class="transition duration-300 ease-out"
+      enter-from-class="translate-x-full"
+      enter-to-class="translate-x-0"
+      leave-active-class="transition duration-200 ease-in"
+      leave-from-class="translate-x-0"
+      leave-to-class="translate-x-full"
+    >
+      <aside
+        v-if="mobileMenuOpen"
+        class="fixed top-0 right-0 bottom-0 w-full sm:w-[400px] bg-[#FAF8F5] text-luxury-charcoal z-[70] flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-y-auto border-l border-[#E6DEC9] shadow-2xl"
       >
-        <div class="flex flex-col space-y-3">
-          <div class="pb-2 flex items-center justify-between border-b border-[#E6DEC9]/60">
-            <span class="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-mono font-medium">Navigasi Resort</span>
-            <span class="text-[9px] uppercase tracking-wider text-luxury-charcoal/50">Bali, Indonesia</span>
+        <div class="flex flex-col space-y-6">
+          <div class="pb-4 flex items-center justify-between border-b border-[#E6DEC9]">
+            <div class="flex flex-col">
+              <span class="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-mono font-medium">Navigasi Resort</span>
+              <span class="text-[10px] uppercase tracking-wider text-luxury-charcoal/50 mt-0.5">Ubud, Bali — Indonesia</span>
+            </div>
+            <button
+              @click="mobileMenuOpen = false"
+              class="p-2 -mr-2 rounded-full text-luxury-charcoal/70 hover:text-luxury-charcoal hover:bg-[#E6DEC9]/40 transition-colors"
+              aria-label="Close menu"
+            >
+              <X class="w-5 h-5" />
+            </button>
           </div>
 
-          <nav class="flex flex-col divide-y divide-[#E6DEC9]/50">
-            <a 
-              v-for="link in navLinks" 
+          <nav class="flex flex-col divide-y divide-[#E6DEC9]/60">
+            <a
+              v-for="link in navLinks"
               :key="link.name"
               :href="link.href"
               @click="mobileMenuOpen = false"
-              class="py-3.5 text-xs sm:text-sm tracking-[0.2em] uppercase font-medium text-luxury-charcoal hover:text-luxury-gold transition-colors flex items-center justify-between group"
+              class="py-4 text-xs sm:text-sm tracking-[0.2em] uppercase font-medium text-luxury-charcoal hover:text-luxury-gold transition-colors flex items-center justify-between group"
             >
-              <span class="group-hover:translate-x-1 transition-transform">{{ link.name }}</span>
+              <span class="group-hover:translate-x-1.5 transition-transform duration-300">{{ link.name }}</span>
               <component :is="link.icon" class="w-4 h-4 text-luxury-gold/70 group-hover:text-luxury-gold transition-colors" />
             </a>
           </nav>
         </div>
 
-        <div class="mt-8 pt-6 border-t border-[#E6DEC9] flex flex-col space-y-3 pb-6">
-          <a 
+        <div class="mt-8 pt-6 border-t border-[#E6DEC9] flex flex-col space-y-3">
+          <a
             href="#booking"
             @click="mobileMenuOpen = false"
-            class="w-full text-center py-3.5 bg-luxury-gold text-luxury-charcoal uppercase tracking-[0.2em] text-xs font-semibold hover:bg-luxury-bronze hover:text-white transition-all shadow-md"
+            class="w-full text-center py-3.5 bg-luxury-gold text-luxury-charcoal uppercase tracking-[0.2em] text-xs font-semibold hover:bg-luxury-bronze hover:text-white transition-all shadow-sm"
           >
             Book Your Stay
           </a>
         </div>
-      </div>
+      </aside>
     </transition>
-  </header>
+  </Teleport>
 </template>
