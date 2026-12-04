@@ -1,7 +1,8 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
+import { getVideoEmbedUrl } from '@/utils/videoEmbed';
 import { ArrowLeft, Bold, Italic, Underline, List, ListOrdered, Quote, Link2, Image as ImageIcon } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -56,7 +57,10 @@ const form = useForm({
   meta_title: props.post?.meta_title || '',
   meta_description: props.post?.meta_description || '',
   featured_image: null,
+  video_url: props.post?.video_url || '',
 });
+
+const videoEmbedUrl = computed(() => getVideoEmbedUrl(form.video_url));
 
 onMounted(() => {
   if (editorRef.value) {
@@ -170,6 +174,20 @@ const submit = () => {
             <p v-if="fileError || form.errors.featured_image" class="text-xs text-rose-600 mt-1.5">
               {{ fileError || form.errors.featured_image }}
             </p>
+          </div>
+
+          <!-- Video URL (YouTube / Google Drive) + Auto Preview -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Link Video YouTube / Google Drive (Opsional — Hemat Resource Server)</label>
+            <input
+              v-model="form.video_url"
+              type="url"
+              placeholder="https://www.youtube.com/watch?v=... atau https://drive.google.com/file/d/.../view"
+              class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]"
+            />
+            <div v-if="videoEmbedUrl" class="mt-3 rounded-xl overflow-hidden border border-[#E6DEC9] aspect-video bg-black">
+              <iframe :src="videoEmbedUrl" class="w-full h-full" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+            </div>
           </div>
 
           <!-- Blogger-style Free WYSIWYG Rich Text Editor -->

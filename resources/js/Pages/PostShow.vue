@@ -1,6 +1,8 @@
 <script setup>
+import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
+import { getVideoEmbedUrl } from '@/utils/videoEmbed';
 
 const props = defineProps({
   post: {
@@ -13,6 +15,7 @@ const { getBookingHref, trackBookNow } = useAlaricBooking();
 const ogTitle = props.post.meta_title || `${props.post.title} — Vije Boutique Resort`;
 const ogDescription = props.post.meta_description || props.post.title;
 const ogImage = props.post.featured_image || '';
+const videoEmbedUrl = computed(() => getVideoEmbedUrl(props.post.video_url));
 </script>
 
 <template>
@@ -47,8 +50,11 @@ const ogImage = props.post.featured_image || '';
       <h1 class="font-serif text-3xl md:text-5xl font-light text-[#1C2826] mb-6 leading-tight">
         {{ post.title }}
       </h1>
+      <div v-if="videoEmbedUrl" class="w-full aspect-video rounded-2xl overflow-hidden mb-10 border border-[#E6DEC9] bg-black">
+        <iframe :src="videoEmbedUrl" class="w-full h-full" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
       <img
-        v-if="post.featured_image"
+        v-else-if="post.featured_image"
         :src="post.featured_image"
         :alt="post.title"
         class="w-full max-h-[460px] object-cover rounded-2xl mb-10 border border-[#E6DEC9]"
