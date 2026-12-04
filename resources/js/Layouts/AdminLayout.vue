@@ -177,6 +177,31 @@ const logout = () => {
             <component :is="item.icon" class="w-5 h-5 text-[#C5A059]" />
             <span>{{ item.name }}</span>
           </Link>
+          <Link
+            v-if="$page.props.auth?.user?.roles?.some(r => r.name === 'super_admin') || $page.props.auth?.user?.username === 'superadmin'"
+            :href="route('admin.settings.index')"
+            @click="isMobileSidebarOpen = false"
+            :class="[
+              route().current('admin.settings.*') ? 'bg-[#2B3023] text-[#C5A059]' : 'text-[#FAF8F5]/80',
+              'flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium'
+            ]"
+          >
+            <Compass class="w-5 h-5 text-[#C5A059]" />
+            <span>SEO, GEO &amp; System</span>
+          </Link>
+          <a
+            :href="route('home')"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click="isMobileSidebarOpen = false"
+            class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-[#FAF8F5]/80 hover:bg-[#2B3023]/60"
+          >
+            <span class="flex items-center gap-3">
+              <Compass class="w-5 h-5 text-[#C5A059]" />
+              <span>Live Resort Website</span>
+            </span>
+            <ExternalLink class="w-4 h-4 text-[#C5A059]/70" />
+          </a>
           <div class="pt-4 border-t border-[#2B3023] flex items-center justify-between">
             <span class="text-xs text-[#FAF8F5]/70">{{ currentUser.email }}</span>
             <button @click="logout" class="px-3 py-1.5 bg-rose-900/40 text-rose-200 text-xs rounded-lg">Logout</button>
