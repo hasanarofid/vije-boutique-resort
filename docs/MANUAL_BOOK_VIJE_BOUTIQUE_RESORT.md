@@ -135,3 +135,13 @@ Terbagi dalam 4 tab:
 ## BAB 5: PENANGANAN MASALAH & FAQ OPERASIONAL
 
 - **Dukungan Teknis:** Hubungi **Hasan Arofid** via [synbarra.com](https://synbarra.com) atau WhatsApp `+62 881-4959-247`.
+
+
+---
+
+## Lampiran Pembaruan UI/UX: Navigasi Burger Menu (Desember 2026)
+
+Sesuai arahan manajemen Vije Boutique Resort, seluruh menu utama (*Overview, Exclusive Offers, Suites & Villas, Restaurant, Wellness, Experiences, News & Stories*) kini ditempatkan di dalam **Burger Menu Drawer** (*slide-over* di sisi kanan layar) baik untuk tampilan **Desktop** maupun **Mobile**.
+
+- **Header Atas:** Menampilkan Logo *Vije Boutique Resort* di kiri, serta tombol **Book Your Stay** dan ikon **Burger Menu (☰)** di kanan.
+- **Drawer Navigasi:** Saat ikon burger diklik, panel navigasi akan terbuka penuh dari sisi kanan dengan latar belakang *Warm Ivory* (`#FAF8F5`) dan dapat ditutup kembali melalui tombol **✕** atau dengan mengklik area luar panel.

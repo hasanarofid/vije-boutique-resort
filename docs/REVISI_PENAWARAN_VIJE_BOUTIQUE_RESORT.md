@@ -59,10 +59,11 @@ Sesuai dengan permintaan Bapak/Ibu, berikut kami sampaikan **Penawaran Revisi** 
 
 Untuk mempercepat proses integrasi dan pengembangan, berikut beberapa hal yang kami butuhkan:
 
-1. **Dari Tim Keuangan:**
-    - Dokumentasi API / _Webhook_ dari sistem keuangan yang digunakan saat ini (termasuk metode autentikasi seperti API Key/Token).
-    - Detail data apa saja yang perlu dikirim/disinkronkan dari website ke sistem keuangan (mengingat transaksi kamar diproses di Alaric).
-    - Akses _sandbox/testing_ (jika ada) untuk uji coba koneksi.
+1. **Dari Tim Keuangan / Accounting (Sistem VHP — Visual Hotel Program):**
+    - Berdasarkan diskusi telepon dengan tim *accounting* Vije mengenai penggunaan **VHP (PT Supranusa Sindata)**, integrasi ke sistem kami dapat dilakukan dengan menyesuaikan versi VHP yang digunakan:
+      - **Jika VHP Cloud / Web API (VHP-e / REST API):** Website dapat terhubung langsung menggunakan *REST API + API Key* untuk mengirim/menarik data.
+      - **Jika VHP Desktop / On-Premise:** Karena berjalan lokal di server/PC kantor tanpa *public API*, website tidak dapat menembak langsung ke PC lokal. Solusinya adalah memanfaatkan koneksi *2-way interface* **Alaric → VHP** yang sudah ada, atau menggunakan mekanisme *export/import* CSV/Excel (*bridge*) untuk data non-kamar.
+    - Mohon konfirmasi dari tim IT/Accounting apakah VHP saat ini sudah memiliki **Public REST API / VHP-e** (beserta dokumentasi & API Key), atau apakah alur keuangan cukup melalui **Alaric → VHP**.
 2. **Dari Tim Marketing / Manajemen:**
     - URL tujuan _booking engine_ Alaric (termasuk format parameter UTM jika ada ketentuan khusus dari Alaric).
     - ID Container **Google Tag Manager (GTM-XXXXXXX)**.
