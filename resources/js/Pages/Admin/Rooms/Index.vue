@@ -137,6 +137,67 @@ const deleteRoom = (room) => {
           </div>
         </div>
       </div>
+
+      <!-- Create / Edit Room Modal -->
+      <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto">
+        <div class="bg-[#FAF8F5] rounded-2xl max-w-2xl w-full p-6 border border-[#E6DEC9] space-y-5 my-8">
+          <div class="flex items-center justify-between border-b border-[#E6DEC9] pb-3">
+            <h3 class="font-serif text-xl text-[#1C2826]">
+              {{ editingRoom ? 'Edit Kamar / Villa' : 'Tambah Kamar / Villa Baru' }}
+            </h3>
+            <button type="button" @click="isModalOpen = false" class="text-xs uppercase tracking-wider text-[#2B3023]/60 hover:text-[#1C2826]">Tutup</button>
+          </div>
+
+          <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Nama Kamar / Villa</label>
+              <input v-model="form.name" type="text" required class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Kategori</label>
+              <input v-model="form.category" type="text" placeholder="Pool Villa / Suite" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Badge</label>
+              <input v-model="form.badge" type="text" placeholder="Signature / Jungle View" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Harga / Malam (IDR)</label>
+              <input v-model="form.price_per_night" type="number" required min="0" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Luas (m²)</label>
+              <input v-model="form.size_sqm" type="number" min="1" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Kapasitas (Tamu)</label>
+              <input v-model="form.capacity" type="text" placeholder="2 Guests" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Tipe Kasur</label>
+              <input v-model="form.bed_type" type="text" placeholder="King Bed" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Total Unit</label>
+              <input v-model="form.total_units" type="number" min="1" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Image URL</label>
+              <input v-model="form.image_url" type="text" placeholder="https://..." class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Deskripsi Editorial</label>
+              <textarea v-model="form.description" rows="3" class="w-full rounded-xl border-[#D9CEB2] text-sm"></textarea>
+            </div>
+            <div class="md:col-span-2 flex justify-end gap-2 pt-2">
+              <button type="button" @click="isModalOpen = false" class="px-4 py-2 text-xs uppercase tracking-wider border border-[#D9CEB2] rounded-xl">Batal</button>
+              <button type="submit" :disabled="form.processing" class="px-6 py-2.5 text-xs uppercase tracking-wider bg-[#1C2826] text-[#FAF8F5] rounded-xl hover:bg-[#C5A059] hover:text-[#1C2826] transition-colors">
+                {{ form.processing ? 'Menyimpan...' : 'Simpan Kamar' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   </AdminLayout>
 </template>
