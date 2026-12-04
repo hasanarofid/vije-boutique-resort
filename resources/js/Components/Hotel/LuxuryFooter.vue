@@ -75,7 +75,7 @@ import { MapPin, Phone, Mail, Instagram, Facebook, Globe, MessageSquare } from '
             </li>
             <li class="flex items-center space-x-3">
               <Globe class="w-4 h-4 text-luxury-gold shrink-0" />
-              <a href="https://hasanarofid.site" target="_blank" class="hover:text-luxury-gold transition-colors">hasanarofid.site</a>
+              <a href="https://synbarra.com" target="_blank" class="hover:text-luxury-gold transition-colors">synbarra.com</a>
             </li>
           </ul>
         </div>
@@ -85,7 +85,7 @@ import { MapPin, Phone, Mail, Instagram, Facebook, Globe, MessageSquare } from '
       <!-- Footer Bottom Legal & Copyright -->
       <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-luxury-ivory/50 space-y-4 md:space-y-0">
         <div>
-          &copy; {{ new Date().getFullYear() }} Vije Boutique Resort. Developed by <a href="https://hasanarofid.site" class="text-luxury-gold hover:underline">Hasan Arofid</a>. All Rights Reserved.
+          &copy; {{ new Date().getFullYear() }} Vije Boutique Resort. Developed by <a href="https://synbarra.com" class="text-luxury-gold hover:underline">Hasan Arofid</a>. All Rights Reserved.
         </div>
         <div class="flex items-center space-x-6">
           <Link :href="route('privacy')" class="hover:text-luxury-gold transition-colors">Privacy Policy</Link>

@@ -3,7 +3,7 @@
 - **Domain Utama Target:** https://www.vijeboutiqueresort.com / https://vije.synbarra.com
 - **Branch Utama:** `main` / `master`
 - **Repository Git:** `git@github.com:hasanarofid/vije-boutique-resort.git`
-- **Lisensi & Owner:** [@hasanarofid.site](https://hasanarofid.site) | WhatsApp: [Wa.me/628814959247](https://Wa.me/628814959247)
+- **Lisensi & Owner:** [@synbarra.com](https://synbarra.com) | WhatsApp: [Wa.me/628814959247](https://Wa.me/628814959247)
 
 ### Referensi Dokumentasi Proyek (`docs/`)
 - **PRD Revisi (Alaric & Marketing CMS):** `docs/PRD_VIJE_BOUTIQUE_RESORT_V2.md`
@@ -89,7 +89,7 @@
 
 - **Workflow Deploy Shared Hosting:**
   1. Build frontend assets secara lokal: `npm run build`
-  2. Upload folder hasil build (`public/build`) secara manual via **FTP / SFTP** ke direktori server hosting (`/public_html/hotel.hasanarofid.site/public/build`).
+  2. Upload folder hasil build (`public/build`) secara manual via **FTP / SFTP** ke direktori server hosting (`/public_html/vije.synbarra.com/public/build`).
   3. **Folder `public/build` diabaikan oleh Git (`.gitignore`)** dan **DILARANG** dipush ke GitHub repository.
 - **Git Commit Standard:**
   ```bash

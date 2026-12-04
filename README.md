@@ -6,7 +6,7 @@
 - **Dokumen Referensi PRD:** `PRD — Vije Boutique Resort.pdf`
 - **Aturan Repositori & Agen:** [.agents/AGENTS.md](file:///.agents/AGENTS.md) / [.cursorrules](file:///.cursorrules)
 - **Target Repository:** `git@github.com:hasanarofid/sistem-hotel.git`
-- **Developer & Owner:** [@hasanarofid.site](https://hasanarofid.site) | WhatsApp: [Wa.me/628814959247](https://Wa.me/628814959247)
+- **Developer & Owner:** [@synbarra.com](https://synbarra.com) | WhatsApp: [Wa.me/628814959247](https://Wa.me/628814959247)
 
 ---
 
@@ -93,5 +93,5 @@ git push origin master
 ---
 
 ## 👨‍💻 Author & Hospitality Web Specialist
-- **Developer / Owner:** Hasan Arofid ([hasanarofid.site](https://hasanarofid.site))
+- **Developer / Owner:** Hasan Arofid ([synbarra.com](https://synbarra.com))
 - **WhatsApp:** [http://Wa.me/628814959247](http://Wa.me/628814959247)

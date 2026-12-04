@@ -3,7 +3,7 @@
 ## 1. Identitas & Tujuan Sistem
 
 - **Nama Project:** Vije Boutique Resort — Luxury Hotel Website & Booking Management System
-- **Domain Utama Target:** https://www.vijeboutiqueresort.com / https://hotel.hasanarofid.site
+- **Domain Utama Target:** https://www.vijeboutiqueresort.com / https://vije.synbarra.com
 - **Repository Git:** `git@github.com:hasanarofid/sistem-hotel.git`
 - **Fokus Utama:** End-to-end Hotel Website & Booking Management System dengan standar **"Quiet Luxury Boutique Resort"** dan *Direct Booking Channel* bebas komisi OTA.
 
