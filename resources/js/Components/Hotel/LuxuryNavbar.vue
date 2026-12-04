@@ -27,12 +27,12 @@ onUnmounted(() => {
 });
 
 const navLinks = [
-  { name: 'Villas & Suites', href: '#villas', icon: Compass },
-  { name: 'Experiences', href: '#experiences', icon: Compass },
-  { name: 'Dining', href: '#dining', icon: UtensilsCrossed },
-  { name: 'Gallery', href: '#gallery', icon: ImageIcon },
-  { name: 'Location', href: '#location', icon: MapPin },
-  { name: 'About', href: '#about', icon: Info },
+  { name: 'Overview', href: '/overview/our-heritage', icon: Info },
+  { name: 'Exclusive Offers', href: '/offers/romantic-escape', icon: Compass },
+  { name: 'Suites & Villas', href: '/suites-villas/suite-garden-view', icon: Compass },
+  { name: 'Restaurant', href: '/restaurant/menu', icon: UtensilsCrossed },
+  { name: 'Wellness', href: '/wellness/spa', icon: Compass },
+  { name: 'Experiences', href: '/experiences/curate-your-stay', icon: ImageIcon },
   { name: 'News & Stories', href: '/overview/news-stories', icon: Compass },
 ];
 </script>
