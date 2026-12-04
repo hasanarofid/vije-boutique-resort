@@ -66,6 +66,18 @@ class DatabaseSeeder extends Seeder
         );
         $financeUser->assignRole('finance');
 
+        // 6. Seed Content Creator (Content Manager)
+        $contentCreator = User::updateOrCreate(
+            ['email' => 'content@vije.com'],
+            [
+                'name' => 'Content Creator Vije',
+                'username' => 'content',
+                'password' => bcrypt('password'),
+                'email_verified_at' => now(),
+            ]
+        );
+        $contentCreator->assignRole('content_manager');
+
         // Assign 'admin' role to any legacy admin users
         User::where('email', 'admin@vije.com')->get()->each(function ($u) {
             $u->assignRole('admin');

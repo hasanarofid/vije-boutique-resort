@@ -12,6 +12,10 @@ const props = defineProps({
         type: String,
         required: true,
     },
+    posts: {
+        type: Array,
+        default: () => [],
+    },
 });
 
 const { getBookingHref, getModifyHref, trackBookNow } = useAlaricBooking();
@@ -55,6 +59,7 @@ const handleBookClick = () => {
 
                 <nav class="hidden lg:flex items-center gap-8 text-xs tracking-[0.16em] uppercase text-[#2B3023]">
                     <Link href="/overview/our-heritage" class="hover:text-[#C5A059] transition-colors duration-300">Overview</Link>
+                    <Link href="/overview/news-stories" class="hover:text-[#C5A059] transition-colors duration-300">News &amp; Stories</Link>
                     <Link href="/offers/romantic-escape" class="hover:text-[#C5A059] transition-colors duration-300">Exclusive Offers</Link>
                     <Link href="/suites-villas/suite-garden-view" class="hover:text-[#C5A059] transition-colors duration-300">Suites &amp; Villas</Link>
                     <Link href="/restaurant/menu" class="hover:text-[#C5A059] transition-colors duration-300">Restaurant</Link>
@@ -108,6 +113,38 @@ const handleBookClick = () => {
                         class="px-8 py-3.5 border border-[#1C2826]/30 text-[#1C2826] text-xs tracking-[0.2em] uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition-all duration-500"
                     >
                         Return Home
+                    </Link>
+                </div>
+            </section>
+
+            <!-- Published Articles Grid (News & Stories) -->
+            <section v-if="posts && posts.length > 0" class="max-w-6xl mx-auto px-6 pb-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <Link
+                        v-for="post in posts"
+                        :key="post.id"
+                        :href="`/overview/news-stories/${post.slug}`"
+                        class="group bg-white rounded-2xl overflow-hidden border border-[#E6DEC9] hover:border-[#C5A059] transition-all duration-500 flex flex-col"
+                    >
+                        <img
+                            v-if="post.featured_image"
+                            :src="post.featured_image"
+                            :alt="post.title"
+                            class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <p class="text-[10px] tracking-[0.2em] uppercase text-[#C5A059] mb-2">
+                                    {{ post.category?.name || 'Journal' }}
+                                </p>
+                                <h2 class="font-serif text-xl text-[#1C2826] group-hover:text-[#C5A059] transition-colors">
+                                    {{ post.title }}
+                                </h2>
+                            </div>
+                            <span class="text-xs uppercase tracking-widest text-[#1C2826]/60 group-hover:text-[#1C2826]">
+                                Read Story →
+                            </span>
+                        </div>
                     </Link>
                 </div>
             </section>

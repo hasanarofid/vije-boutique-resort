@@ -37,10 +37,14 @@ class EditorialPageController extends Controller
         }
 
         $pageData = $pages[$path];
+        $posts = $path === 'overview/news-stories'
+            ? Post::with('category')->where('status', 'published')->latest()->get()
+            : [];
 
         return Inertia::render('EditorialPage', [
             'pageData' => $pageData,
             'currentPath' => '/' . $path,
+            'posts' => $posts,
         ]);
     }
 

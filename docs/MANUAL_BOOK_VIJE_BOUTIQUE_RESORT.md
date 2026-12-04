@@ -36,6 +36,7 @@ Untuk mengakses panel kontrol (_Admin & Marketing CMS_), buka peramban (_browser
 | **Admin (GM)**        | General Manager Admin       | `admin@vije.com`       | `password`       | `/admin/dashboard`   | Pengelolaan Operasional & Konten Website.                             |
 | **Reservation Staff** | Reservation Frontdesk Staff | `reservation@vije.com` | `password`       | `/admin/bookings`    | Frontdesk Booking, Check-In / Check-Out, & Data Tamu.                 |
 | **Finance Officer**   | Finance & Accounting Lead   | `finance@vije.com`     | `password`       | `/admin/dashboard`   | Laporan Keuangan & Rekonsiliasi.                                      |
+| **Content Creator**   | Content Creator Vije        | `content@vije.com`     | `password`       | `/admin/posts`       | Khusus Manajemen Artikel & Stories (News & Stories CMS).              |
 
 > ⚠️ **CATATAN KEAMANAN PENTING:**  
 > Demi keamanan sistem produksi, seluruh password default (`password`) **WAJIB diubah** oleh masing-masing staf saat pertama kali melakukan login melalui menu **Profile Settings**.
