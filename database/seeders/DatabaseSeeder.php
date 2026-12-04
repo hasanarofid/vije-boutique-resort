@@ -130,6 +130,17 @@ class DatabaseSeeder extends Seeder
                 'meta_title' => 'Sacred Melukat Water Purification — Vije Boutique Resort',
                 'meta_description' => 'Immerse in a traditional Balinese Melukat water purification ceremony curated by Vije Boutique Resort Ubud.',
             ],
+            [
+                'slug' => 'vije-boutique-resort-ubud-video-tour',
+                'title' => 'Vije Boutique Resort Ubud — Sanctuary Video Tour',
+                'category_id' => $ubudCat->id,
+                'status' => 'published',
+                'featured_image' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
+                'video_url' => 'https://www.youtube.com/watch?v=LXb3EKWsInQ',
+                'content' => '<p>Take a serene visual journey through Vije Boutique Resort in Ubud, Bali. From our infinity jungle pool and private pool villas to the tranquil river valley below, experience Quiet Luxury in motion.</p>',
+                'meta_title' => 'Vije Boutique Resort Ubud Video Tour',
+                'meta_description' => 'Watch the official sanctuary video tour of Vije Boutique Resort in Ubud, Bali.',
+            ],
         ];
 
         foreach ($articles as $article) {
