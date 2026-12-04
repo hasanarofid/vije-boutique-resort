@@ -76,6 +76,20 @@ const logout = () => {
             <span class="tracking-wide">{{ item.name }}</span>
           </Link>
 
+          <Link
+            v-if="$page.props.auth?.user?.roles?.some(r => r.name === 'super_admin') || $page.props.auth?.user?.username === 'superadmin'"
+            :href="route('admin.settings.index')"
+            :class="[
+              route().current('admin.settings.*')
+                ? 'bg-[#2B3023] text-[#C5A059] font-medium border-l-2 border-[#C5A059]'
+                : 'text-[#FAF8F5]/70 hover:bg-[#2B3023]/60 hover:text-[#FAF8F5]',
+              'flex items-center gap-3.5 px-3.5 py-3 rounded-r-xl text-xs transition-all duration-200 group'
+            ]"
+          >
+            <Compass class="w-4 h-4 shrink-0 text-[#C5A059]/70" />
+            <span class="tracking-wide">SEO, GEO &amp; System</span>
+          </Link>
+
           <div class="pt-6 px-3 py-2 text-[10px] tracking-[0.2em] font-mono text-[#C5A059]/70 uppercase">Public Resort</div>
           <a
             :href="route('home')"

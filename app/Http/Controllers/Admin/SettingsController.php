@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Setting;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class SettingsController extends Controller
+{
+    /**
+     * Keys managed by Super Admin in System, SEO & GEO Settings.
+     *
+     * @var array<string, string>
+     */
+    private const SETTING_KEYS = [
+        // SEO & GEO
+        'seo_meta_title' => 'text',
+        'seo_meta_description' => 'textarea',
+        'seo_og_image' => 'text',
+        'geo_latitude' => 'text',
+        'geo_longitude' => 'text',
+        'geo_address' => 'text',
+        'geo_phone' => 'text',
+        'geo_ai_summary' => 'textarea',
+
+        // Alaric & GTM
+        'alaric_booking_url' => 'text',
+        'alaric_modify_url' => 'text',
+        'gtm_container_id' => 'text',
+
+        // Finance API
+        'finance_api_enabled' => 'boolean',
+        'finance_api_base_url' => 'text',
+        'finance_api_auth_type' => 'text',
+        'finance_api_token' => 'text',
+    ];
+
+    public function index(): Response
+    {
+        $settings = [
+            'seo_meta_title' => Setting::getValue('seo_meta_title', 'Vije Boutique Resort — Quiet Luxury Sanctuary in Ubud, Bali'),
+            'seo_meta_description' => Setting::getValue('seo_meta_description', 'An intimate boutique resort in Ubud, Bali offering private pool villas, holistic wellness, and timeless Balinese hospitality.'),
+            'seo_og_image' => Setting::getValue('seo_og_image', ''),
+            'geo_latitude' => Setting::getValue('geo_latitude', '-8.5069'),
+            'geo_longitude' => Setting::getValue('geo_longitude', '115.2625'),
+            'geo_address' => Setting::getValue('geo_address', 'Ubud, Gianyar, Bali 80571, Indonesia'),
+            'geo_phone' => Setting::getValue('geo_phone', '+62 361 000 000'),
+            'geo_ai_summary' => Setting::getValue('geo_ai_summary', 'Vije Boutique Resort is a 5-star quiet luxury sanctuary in Ubud, Bali featuring 6 suite & pool villa categories, farm-to-table dining, and Balinese wellness rituals.'),
+
+            'alaric_booking_url' => Setting::getValue('alaric_booking_url', config('services.alaric.booking_url')),
+            'alaric_modify_url' => Setting::getValue('alaric_modify_url', config('services.alaric.modify_url')),
+            'gtm_container_id' => Setting::getValue('gtm_container_id', config('services.gtm.container_id')),
+
+            'finance_api_enabled' => Setting::getValue('finance_api_enabled', config('services.finance_api.enabled') ? '1' : '0'),
+            'finance_api_base_url' => Setting::getValue('finance_api_base_url', config('services.finance_api.base_url')),
+            'finance_api_auth_type' => Setting::getValue('finance_api_auth_type', config('services.finance_api.auth_type', 'bearer')),
+            'finance_api_token' => Setting::getValue('finance_api_token', ''),
+        ];
+
+        return Inertia::render('Admin/Settings/Index', [
+            'settings' => $settings,
+        ]);
+    }
+
+    public function update(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'seo_meta_title' => ['nullable', 'string', 'max:255'],
+            'seo_meta_description' => ['nullable', 'string', 'max:500'],
+            'seo_og_image' => ['nullable', 'string', 'max:500'],
+            'geo_latitude' => ['nullable', 'string', 'max:50'],
+            'geo_longitude' => ['nullable', 'string', 'max:50'],
+            'geo_address' => ['nullable', 'string', 'max:255'],
+            'geo_phone' => ['nullable', 'string', 'max:50'],
+            'geo_ai_summary' => ['nullable', 'string', 'max:1000'],
+            'alaric_booking_url' => ['nullable', 'url', 'max:500'],
+            'alaric_modify_url' => ['nullable', 'url', 'max:500'],
+            'gtm_container_id' => ['nullable', 'string', 'max:50'],
+            'finance_api_enabled' => ['nullable', 'in:0,1'],
+            'finance_api_base_url' => ['nullable', 'string', 'max:500'],
+            'finance_api_auth_type' => ['nullable', 'in:bearer,api_key,basic'],
+            'finance_api_token' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        foreach (self::SETTING_KEYS as $key => $type) {
+            if (array_key_exists($key, $validated)) {
+                Setting::setValue($key, (string) ($validated[$key] ?? ''), $type);
+            }
+        }
+
+        return redirect()->back()->with('success', 'Konfigurasi SEO, GEO & Sistem berhasil disimpan.');
+    }
+}
+
