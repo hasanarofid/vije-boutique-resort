@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { BedDouble, Plus, Edit, Trash2, CheckCircle, XCircle, Sparkles } from 'lucide-vue-next';
 
