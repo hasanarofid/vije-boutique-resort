@@ -135,7 +135,7 @@ class DatabaseSeeder extends Seeder
         foreach ($articles as $article) {
             Post::updateOrCreate(
                 ['slug' => $article['slug']],
-                array_merge($article, ['user_id' => $contentCreator->id])
+                $article
             );
         }
     }
