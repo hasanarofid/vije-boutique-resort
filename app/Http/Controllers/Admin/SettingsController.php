@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -32,6 +33,12 @@ class SettingsController extends Controller
         'alaric_modify_url' => 'text',
         'gtm_container_id' => 'text',
 
+        // Meta Ads & Pixel
+        'meta_pixel_id' => 'text',
+        'meta_capi_token' => 'text',
+        'meta_ad_account_id' => 'text',
+        'ga4_measurement_id' => 'text',
+
         // Finance API
         'finance_api_enabled' => 'boolean',
         'finance_api_base_url' => 'text',
@@ -55,6 +62,11 @@ class SettingsController extends Controller
             'alaric_modify_url' => Setting::getValue('alaric_modify_url', config('services.alaric.modify_url')),
             'gtm_container_id' => Setting::getValue('gtm_container_id', config('services.gtm.container_id')),
 
+            'meta_pixel_id' => Setting::getValue('meta_pixel_id', ''),
+            'meta_capi_token' => Setting::getValue('meta_capi_token', ''),
+            'meta_ad_account_id' => Setting::getValue('meta_ad_account_id', ''),
+            'ga4_measurement_id' => Setting::getValue('ga4_measurement_id', ''),
+
             'finance_api_enabled' => Setting::getValue('finance_api_enabled', config('services.finance_api.enabled') ? '1' : '0'),
             'finance_api_base_url' => Setting::getValue('finance_api_base_url', config('services.finance_api.base_url')),
             'finance_api_auth_type' => Setting::getValue('finance_api_auth_type', config('services.finance_api.auth_type', 'bearer')),
@@ -72,6 +84,7 @@ class SettingsController extends Controller
             'seo_meta_title' => ['nullable', 'string', 'max:255'],
             'seo_meta_description' => ['nullable', 'string', 'max:500'],
             'seo_og_image' => ['nullable', 'string', 'max:500'],
+            'seo_og_image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
             'geo_latitude' => ['nullable', 'string', 'max:50'],
             'geo_longitude' => ['nullable', 'string', 'max:50'],
             'geo_address' => ['nullable', 'string', 'max:255'],
@@ -80,11 +93,24 @@ class SettingsController extends Controller
             'alaric_booking_url' => ['nullable', 'url', 'max:500'],
             'alaric_modify_url' => ['nullable', 'url', 'max:500'],
             'gtm_container_id' => ['nullable', 'string', 'max:50'],
+            'meta_pixel_id' => ['nullable', 'string', 'max:100'],
+            'meta_capi_token' => ['nullable', 'string', 'max:500'],
+            'meta_ad_account_id' => ['nullable', 'string', 'max:100'],
+            'ga4_measurement_id' => ['nullable', 'string', 'max:50'],
             'finance_api_enabled' => ['nullable', 'in:0,1'],
             'finance_api_base_url' => ['nullable', 'string', 'max:500'],
             'finance_api_auth_type' => ['nullable', 'in:bearer,api_key,basic'],
             'finance_api_token' => ['nullable', 'string', 'max:500'],
         ]);
+
+        if ($request->hasFile('seo_og_image_file')) {
+            $oldImage = Setting::getValue('seo_og_image');
+            if ($oldImage && str_starts_with($oldImage, '/storage/seo/')) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $oldImage));
+            }
+            $path = $request->file('seo_og_image_file')->store('seo', 'public');
+            $validated['seo_og_image'] = '/storage/' . $path;
+        }
 
         foreach (self::SETTING_KEYS as $key => $type) {
             if (array_key_exists($key, $validated)) {
