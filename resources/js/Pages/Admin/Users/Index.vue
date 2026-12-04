@@ -108,7 +108,6 @@ const getRoleBadgeClass = (roleName) => {
           />
           </div>
         </div>
-      </div>
 
       <!-- Modal Tambah User -->
       <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
