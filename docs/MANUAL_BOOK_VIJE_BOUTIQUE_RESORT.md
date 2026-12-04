@@ -45,8 +45,7 @@ Untuk mengakses panel kontrol (_Admin & Marketing CMS_), buka peramban (_browser
 | **Finance Officer**   | Finance & Accounting Lead   | `finance@vije.com`     | `password`       | `/admin/finance`     | Monitoring Alaric & Integrasi Sistem Keuangan.                        |
 | **Content Creator**   | Content Creator Vije        | `content@vije.com`     | `password`       | `/admin/posts`       | **Khusus** Manajemen Artikel & Stories (News & Stories CMS).          |
 
-> **Area Screenshot Halaman Login:**
-> `<!-- [TEMPEL SCREENSHOT HALAMAN LOGIN DI SINI] -->`
+![Halaman Login](images/Screenshot%202026-12-04%20at%2014-39-33%20Masuk%20Akun%20-%20Vije%20Boutique%20Resort%20-%20Laravel.png)
 
 ---
 
@@ -60,8 +59,7 @@ Sesuai **PRD V2**, seluruh pemesanan kamar dan pembayaran ditangani oleh **Alari
   - *Kolom 2:* Price Match Promise, Modify or cancel your booking (Alaric), Careers.
   - *Kolom 3:* Email Subscription & Social Media Links (dinamis dari Admin Settings).
 
-> **Area Screenshot Homepage & Footer:**
-> `<!-- [TEMPEL SCREENSHOT HOMEPAGE & FOOTER DI SINI] -->`
+![Homepage & Footer](images/Screenshot%202026-12-04%20at%2014-45-27%20Vije%20Boutique%20Resort%20Luxury%20Resort%20&%20Direct%20Booking%20System%20-%20Laravel.png)
 
 ---
 
@@ -70,15 +68,19 @@ Sesuai **PRD V2**, seluruh pemesanan kamar dan pembayaran ditangani oleh **Alari
 ### 3.1 Overview (`/admin/dashboard`) & Reservations (`/admin/bookings`)
 Menampilkan ringkasan operasional resort dan daftar reservasi tamu.
 
-> **Area Screenshot Dashboard Overview:**
-> `<!-- [TEMPEL SCREENSHOT DASHBOARD OVERVIEW DI SINI] -->`
+![Dashboard Overview](images/Screenshot%202026-12-04%20at%2014-40-40%20Resort%20Management%20Dashboard%20-%20Vije%20Boutique%20Resort%20-%20Laravel.png)
+
+![Manajemen Reservasi Tamu](images/Screenshot%202026-12-04%20at%2014-42-08%20Manajemen%20Reservasi%20Tamu%20-%20Vije%20Boutique%20Resort%20-%20Laravel.png)
 
 ### 3.2 Rooms & Villas (`/admin/rooms`)
 1. Klik **+ Tambah Kamar Baru** untuk membuka halaman form (`/admin/rooms/create`) atau ikon **Edit** pada kartu kamar.
 2. Unggah foto kamar dengan **Drag & Drop** atau pilih file (`JPG, PNG, WebP, AVIF`, maks 4MB).
 
-> **Area Screenshot Rooms & Form Tambah Kamar:**
-> `<!-- [TEMPEL SCREENSHOT ROOMS & FORM TAMBAH KAMAR DI SINI] -->`
+![Rooms & Villas](images/Screenshot%202026-12-04%20at%2014-41-45%20Manajemen%20Kamar%20&%20Villa%20-%20Vije%20Boutique%20Resort%20-%20Laravel.png)
+
+![Tambah Kamar](images/Screenshot%202026-12-04%20at%2014-41-52%20Tambah%20Kamar%20_%20Villa%20%E2%80%94%20Vije%20Admin%20-%20Laravel.png)
+
+![Edit Kamar](images/Screenshot%202026-12-04%20at%2014-42-01%20Edit%20Kamar%20_%20Villa%20%E2%80%94%20Vije%20Admin%20-%20Laravel.png)
 
 ### 3.3 Artikel & Stories (`/admin/posts`)
 1. Klik **Tulis Artikel** (`/admin/posts/create`).
@@ -86,15 +88,17 @@ Menampilkan ringkasan operasional resort dan daftar reservasi tamu.
 3. Unggah **Gambar Utama** (*Drag & Drop* — otomatis menjadi `og:image` saat link artikel dibagikan) atau masukkan **Link Video YouTube / Google Drive** (otomatis tampil *live preview* dan menghemat resource server).
 4. Artikel yang berstatus **Published** otomatis tayang di `/overview/news-stories/{slug}`.
 
-> **Area Screenshot Editor Artikel & Preview Video:**
-> `<!-- [TEMPEL SCREENSHOT EDITOR ARTIKEL DI SINI] -->`
+![Artikel & Stories](images/Screenshot%202026-12-04%20at%2014-42-14%20Artikel%20&%20Stories%20%E2%80%94%20Vije%20Boutique%20Resort%20-%20Laravel.png)
+
+![Editor Artikel](images/Screenshot%202026-12-04%20at%2014-42-22%20Tulis%20Artikel%20Baru%20%E2%80%94%20Vije%20Admin%20-%20Laravel.png)
 
 ### 3.4 Website & Hero CMS (`/admin/pages`)
 1. Klik **Tambah Halaman** atau **Edit** pada halaman `Home`.
 2. Gunakan **Dynamic Repeater Form** untuk menambah/menghapus lebih dari satu **Hero Slide** (Headline, Subtitle, Drag & Drop Gambar, atau Video YouTube/Drive) dan **Guest Testimonial**.
 
-> **Area Screenshot Website & Hero CMS:**
-> `<!-- [TEMPEL SCREENSHOT WEBSITE & HERO CMS DI SINI] -->`
+![Website & Hero CMS](images/Screenshot%202026-12-04%20at%2014-42-34%20Website%20&%20Hero%20CMS%20%E2%80%94%20Vije%20Admin%20-%20Laravel.png)
+
+![Tambah Halaman CMS](images/Screenshot%202026-12-04%20at%2014-42-40%20Tambah%20Halaman%20CMS%20%E2%80%94%20Vije%20Admin%20-%20Laravel.png)
 
 ### 3.5 Alaric & Finance (`/admin/finance`)
 Menampilkan status koneksi **Alaric Booking Engine** dan kesiapan sinkronisasi **Finance API / Webhook** klien.
@@ -105,8 +109,9 @@ Menampilkan status koneksi **Alaric Booking Engine** dan kesiapan sinkronisasi *
 ### 3.6 User & Roles (`/admin/users`)
 Klik **+ Tambah User** untuk membuat akun staf baru (termasuk role **Content Creator** yang hanya melihat menu *Artikel & Stories*) atau ubah role langsung pada tabel.
 
-> **Area Screenshot User & Roles:**
-> `<!-- [TEMPEL SCREENSHOT USER & ROLES DI SINI] -->`
+![User & Roles](images/Screenshot%202026-12-04%20at%2014-42-45%20Manajemen%20Staf%20&%20Peran%20(RBAC)%20-%20Vije%20Boutique%20Resort%20-%20Laravel.png)
+
+![Tambah User Modal](images/Screenshot%202026-12-04%20at%2014-42-52%20Manajemen%20Staf%20&%20Peran%20(RBAC)%20-%20Vije%20Boutique%20Resort%20-%20Laravel.png)
 
 ### 3.7 SEO, GEO & System (`/admin/settings` — Khusus Super Admin)
 Terbagi dalam 4 tab:
