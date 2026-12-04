@@ -44,6 +44,13 @@ class SettingsController extends Controller
         'finance_api_base_url' => 'text',
         'finance_api_auth_type' => 'text',
         'finance_api_token' => 'text',
+
+        // Footer & Social Media
+        'footer_newsletter_title' => 'text',
+        'footer_instagram' => 'text',
+        'footer_facebook' => 'text',
+        'footer_youtube' => 'text',
+        'footer_whatsapp' => 'text',
     ];
 
     public function index(): Response
@@ -71,6 +78,12 @@ class SettingsController extends Controller
             'finance_api_base_url' => Setting::getValue('finance_api_base_url', config('services.finance_api.base_url')),
             'finance_api_auth_type' => Setting::getValue('finance_api_auth_type', config('services.finance_api.auth_type', 'bearer')),
             'finance_api_token' => Setting::getValue('finance_api_token', ''),
+
+            'footer_newsletter_title' => Setting::getValue('footer_newsletter_title', 'Receive quiet stories and seasonal privileges.'),
+            'footer_instagram' => Setting::getValue('footer_instagram', 'https://instagram.com/vijeboutiqueresort'),
+            'footer_facebook' => Setting::getValue('footer_facebook', ''),
+            'footer_youtube' => Setting::getValue('footer_youtube', ''),
+            'footer_whatsapp' => Setting::getValue('footer_whatsapp', 'https://wa.me/628814959247'),
         ];
 
         return Inertia::render('Admin/Settings/Index', [
@@ -101,6 +114,11 @@ class SettingsController extends Controller
             'finance_api_base_url' => ['nullable', 'string', 'max:500'],
             'finance_api_auth_type' => ['nullable', 'in:bearer,api_key,basic'],
             'finance_api_token' => ['nullable', 'string', 'max:500'],
+            'footer_newsletter_title' => ['nullable', 'string', 'max:255'],
+            'footer_instagram' => ['nullable', 'string', 'max:255'],
+            'footer_facebook' => ['nullable', 'string', 'max:255'],
+            'footer_youtube' => ['nullable', 'string', 'max:255'],
+            'footer_whatsapp' => ['nullable', 'string', 'max:255'],
         ]);
 
         if ($request->hasFile('seo_og_image_file')) {

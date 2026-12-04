@@ -16,6 +16,7 @@ const tabs = [
     { id: 'seo', label: 'SEO & GEO' },
     { id: 'meta', label: 'Meta Ads & Pixel' },
     { id: 'api', label: 'Alaric & Finance API' },
+    { id: 'footer', label: 'Footer & Social Media' },
 ];
 
 const pixelFunnelStats = [
@@ -46,6 +47,11 @@ const form = useForm({
     finance_api_base_url: props.settings.finance_api_base_url || '',
     finance_api_auth_type: props.settings.finance_api_auth_type || 'bearer',
     finance_api_token: props.settings.finance_api_token || '',
+    footer_newsletter_title: props.settings.footer_newsletter_title || '',
+    footer_instagram: props.settings.footer_instagram || '',
+    footer_facebook: props.settings.footer_facebook || '',
+    footer_youtube: props.settings.footer_youtube || '',
+    footer_whatsapp: props.settings.footer_whatsapp || '',
 });
 
 const previewUrl = ref(props.settings.seo_og_image || '');
@@ -276,6 +282,35 @@ const submit = () => {
                                 <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">API Token / Key</label>
                                 <input v-model="form.finance_api_token" type="password" autocomplete="new-password" class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]" />
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: FOOTER & SOCIAL MEDIA -->
+                <div v-show="activeTab === 'footer'" class="bg-white rounded-2xl p-6 md:p-8 border border-[#E6DEC9] space-y-5">
+                    <h2 class="font-serif text-xl text-[#1C2826] border-b border-[#E6DEC9] pb-3">
+                        Dynamic Footer &amp; Social Media Links
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Judul Email Subscription (Column 3)</label>
+                            <input v-model="form.footer_newsletter_title" type="text" class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]" />
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Instagram URL</label>
+                            <input v-model="form.footer_instagram" type="url" placeholder="https://instagram.com/..." class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]" />
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Facebook URL</label>
+                            <input v-model="form.footer_facebook" type="url" placeholder="https://facebook.com/..." class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]" />
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">YouTube URL</label>
+                            <input v-model="form.footer_youtube" type="url" placeholder="https://youtube.com/..." class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]" />
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">WhatsApp URL</label>
+                            <input v-model="form.footer_whatsapp" type="url" placeholder="https://wa.me/62..." class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]" />
                         </div>
                     </div>
                 </div>
