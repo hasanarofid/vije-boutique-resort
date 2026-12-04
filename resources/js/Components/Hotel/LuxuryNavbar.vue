@@ -106,8 +106,7 @@ const navLinks = [
     >
       <div 
         v-if="mobileMenuOpen"
-        class="fixed inset-x-0 top-[60px] sm:top-[68px] bottom-0 bg-[#FAF8F5] text-luxury-charcoal z-50 flex flex-col justify-between p-6 sm:p-8 overflow-y-auto border-t border-[#E6DEC9] shadow-2xl md:hidden"
-        style="height: calc(100dvh - 60px);"
+        class="fixed inset-x-0 md:left-auto md:w-[420px] top-[60px] sm:top-[68px] lg:top-[76px] bottom-0 bg-[#FAF8F5] text-luxury-charcoal z-50 flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-y-auto border-t md:border-l border-[#E6DEC9] shadow-2xl"
       >
         <div class="flex flex-col space-y-3">
           <div class="pb-2 flex items-center justify-between border-b border-[#E6DEC9]/60">
