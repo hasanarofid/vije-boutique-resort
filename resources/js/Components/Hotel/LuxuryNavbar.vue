@@ -90,16 +90,6 @@ const navLinks = [
 
       <!-- Desktop Right Actions -->
       <div class="hidden md:flex items-center space-x-5 lg:space-x-6">
-        <template v-if="user">
-          <Link 
-            :href="route('dashboard')" 
-            class="text-xs uppercase tracking-widest font-medium border-b border-luxury-gold pb-0.5 hover:text-luxury-gold transition-colors"
-            :class="isScrolled ? 'text-luxury-charcoal' : 'text-white'"
-          >
-            Dashboard
-          </Link>
-        </template>
-        
         <a 
           href="#booking"
           class="inline-flex items-center justify-center px-5 lg:px-6 py-2.5 text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
@@ -163,11 +153,6 @@ const navLinks = [
           >
             Book Your Stay
           </a>
-          <div v-if="user" class="text-center pt-1">
-            <Link :href="route('dashboard')" class="text-xs uppercase tracking-widest text-luxury-charcoal/80 hover:text-luxury-gold font-medium">
-              Buka Dashboard Akun →
-            </Link>
-          </div>
         </div>
       </div>
     </transition>
