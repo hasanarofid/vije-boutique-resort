@@ -25,6 +25,9 @@ Route::get('/privacy', function () {
     return Inertia::render('Privacy');
 })->name('privacy');
 
+// PRD V2: Pretty Link for News & Stories Articles
+Route::get('/overview/news-stories/{slug}', [EditorialPageController::class, 'showPost'])->name('posts.public.show');
+
 // PRD V2: 42 Editorial & Marketing Sub-Pages (Clean URLs)
 Route::get('/{category}/{slug?}/{subslug?}', [EditorialPageController::class, 'show'])
     ->where('category', 'overview|offers|suites-villas|restaurant|wellness|experiences|getting-here|contact-us|price-match-promise|careers')

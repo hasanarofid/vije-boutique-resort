@@ -17,6 +17,36 @@ const props = defineProps({
 
 const isEditing = !!props.post;
 const editorRef = ref(null);
+const previewUrl = ref(props.post?.featured_image || '');
+const isDragging = ref(false);
+const fileError = ref('');
+
+const handleFile = (file) => {
+  fileError.value = '';
+  if (!file) return;
+  const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+  if (!allowed.includes(file.type)) {
+    fileError.value = 'Format gambar harus JPG, PNG, WebP, atau AVIF.';
+    return;
+  }
+  if (file.size > 4 * 1024 * 1024) {
+    fileError.value = 'Ukuran gambar maksimal 4MB.';
+    return;
+  }
+  form.featured_image = file;
+  previewUrl.value = URL.createObjectURL(file);
+};
+
+const onFileChange = (e) => {
+  const file = e.target.files?.[0];
+  if (file) handleFile(file);
+};
+
+const onDrop = (e) => {
+  isDragging.value = false;
+  const file = e.dataTransfer?.files?.[0];
+  if (file) handleFile(file);
+};
 
 const form = useForm({
   title: props.post?.title || '',
@@ -112,6 +142,34 @@ const submit = () => {
                 <option value="draft">Draft (Konsep)</option>
               </select>
             </div>
+          </div>
+
+          <!-- Drag & Drop Gambar Utama (OG / SEO Share Image) -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Gambar Utama Artikel (Otomatis jadi OG Image saat Share Link)</label>
+            <div
+              @dragover.prevent="isDragging = true"
+              @dragleave.prevent="isDragging = false"
+              @drop.prevent="onDrop"
+              :class="[
+                'relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 transition-colors cursor-pointer',
+                isDragging ? 'border-[#C5A059] bg-[#FAF8F5]' : 'border-[#D9CEB2] hover:border-[#C5A059]'
+              ]"
+            >
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                @change="onFileChange"
+                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              />
+              <img v-if="previewUrl" :src="previewUrl" alt="Featured Preview" class="max-h-44 rounded-lg object-cover mb-3 border border-[#E6DEC9]" />
+              <p class="text-xs text-[#2B3023]/70">
+                Drag &amp; drop gambar di sini, atau <span class="text-[#C5A059] font-medium underline">pilih file</span> (JPG, PNG, WebP, AVIF • Maks 4MB)
+              </p>
+            </div>
+            <p v-if="fileError || form.errors.featured_image" class="text-xs text-rose-600 mt-1.5">
+              {{ fileError || form.errors.featured_image }}
+            </p>
           </div>
 
           <!-- Blogger-style Free WYSIWYG Rich Text Editor -->

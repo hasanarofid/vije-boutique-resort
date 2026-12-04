@@ -2,12 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class EditorialPageController extends Controller
 {
+    /**
+     * Render a published News & Stories article by pretty slug.
+     */
+    public function showPost(string $slug): Response
+    {
+        $post = Post::with('category')
+            ->where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        return Inertia::render('PostShow', [
+            'post' => $post,
+        ]);
+    }
+
     /**
      * Render any of the 42 sub-pages defined in PRD V2 using a unified Quiet Luxury template.
      */
