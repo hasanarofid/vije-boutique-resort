@@ -1,176 +1,184 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { Head, Link, useForm, router } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import DataTable from '@/Components/DataTable.vue';
-import { Plus, FolderPlus, Trash2, X, Save } from '@lucide/vue';
+import { Plus, FolderPlus, Trash2, Edit, Search } from 'lucide-vue-next';
 
 const props = defineProps({
   posts: {
     type: Array,
-    required: true
+    required: true,
   },
   categories: {
     type: Array,
-    required: true
-  }
+    required: true,
+  },
 });
 
 const isCategoryModalOpen = ref(false);
+const searchQuery = ref('');
 
-const headers = [
-  { text: 'Judul', value: 'title' },
-  { text: 'Kategori', value: 'category_name' },
-  { text: 'Status', value: 'status', type: 'badge' },
-  { text: 'Tanggal Dibuat', value: 'created_at', type: 'date' }
-];
-
-// Map posts to include flat category name for table search/display
-const tableItems = props.posts.map(p => ({
-  ...p,
-  category_name: p.category?.name || 'Uncategorized'
-}));
-
-const categoryForm = useForm({
-  name: ''
+const filteredPosts = computed(() => {
+  if (!searchQuery.value) return props.posts;
+  const q = searchQuery.value.toLowerCase();
+  return props.posts.filter(
+    (p) =>
+      p.title?.toLowerCase().includes(q) ||
+      p.category?.name?.toLowerCase().includes(q)
+  );
 });
 
-const createCategory = () => {
+const categoryForm = useForm({
+  name: '',
+});
+
+const submitCategory = () => {
   categoryForm.post(route('admin.categories.store'), {
     onSuccess: () => {
-      isCategoryModalOpen.value = false;
       categoryForm.reset();
-    }
+      isCategoryModalOpen.value = false;
+    },
   });
 };
 
-const deleteCategory = (cat) => {
-  if (confirm(`Apakah Anda yakin ingin menghapus kategori "${cat.name}"? Ini akan menghapus semua postingan terkait.`)) {
-    router.delete(route('admin.categories.destroy', cat.id));
+const deleteCategory = (id) => {
+  if (confirm('Hapus kategori ini?')) {
+    router.delete(route('admin.categories.destroy', id));
   }
 };
 
-const handleEdit = (item) => {
-  router.get(route('admin.posts.edit', item.id));
-};
-
-const handleDelete = (item) => {
-  if (confirm(`Apakah Anda yakin ingin menghapus postingan "${item.title}"?`)) {
-    router.delete(route('admin.posts.destroy', item.id));
+const deletePost = (id) => {
+  if (confirm('Apakah Anda yakin ingin menghapus artikel ini?')) {
+    router.delete(route('admin.posts.destroy', id));
   }
 };
 </script>
 
 <template>
-  <Head title="Kelola Postingan" />
-
   <AdminLayout>
-    <div class="space-y-8">
-      <!-- Title Page -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-3xl font-extrabold tracking-tight text-white">Posts & Categories</h2>
-          <p class="text-sm text-slate-400 mt-1">Kelola publikasi berita, artikel, atau spesifikasi detail produk Anda.</p>
+    <Head title="Artikel & Stories — Vije Boutique Resort" />
+
+    <div class="space-y-6 text-left">
+      <!-- Quiet Luxury Header Banner -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#1C2826] text-[#FAF8F5] p-6 sm:p-8 rounded-3xl border border-[#2B3023] shadow-lg">
+        <div class="space-y-1">
+          <span class="text-[10px] font-mono tracking-widest text-[#C5A059] uppercase">News &amp; Stories CMS</span>
+          <h1 class="font-serif text-2xl sm:text-3xl text-[#FAF8F5]">Artikel &amp; Kategori</h1>
+          <p class="text-xs text-[#FAF8F5]/70 font-light">Kelola publikasi berita, cerita resort, dan artikel SEO Vije Boutique Resort.</p>
         </div>
-        <div class="flex items-center gap-3">
-          <button 
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
             @click="isCategoryModalOpen = true"
-            class="inline-flex items-center px-4 py-2.5 bg-slate-950 border border-slate-800 hover:bg-slate-900 text-sm font-semibold text-slate-200 rounded-xl transition-all cursor-pointer"
+            class="px-4 py-2.5 bg-[#2B3023] hover:bg-[#3A4030] text-[#FAF8F5] text-xs font-medium uppercase tracking-wider rounded-xl border border-[#C5A059]/30 transition-all flex items-center gap-2"
           >
-            <FolderPlus class="w-4.5 h-4.5 mr-1.5 text-indigo-400" />
-            Kategori Baru
+            <FolderPlus class="w-4 h-4 text-[#C5A059]" />
+            <span>Kategori Baru</span>
           </button>
-          <Link 
+
+          <Link
             :href="route('admin.posts.create')"
-            class="inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold text-white rounded-xl shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+            class="px-5 py-2.5 bg-[#C5A059] hover:bg-[#D9CEB2] text-[#1C2826] text-xs font-semibold uppercase tracking-wider rounded-xl transition-all flex items-center gap-2"
           >
-            <Plus class="w-4.5 h-4.5 mr-1.5" />
-            Tulis Postingan
+            <Plus class="w-4 h-4" />
+            <span>Tulis Artikel</span>
           </Link>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-        <!-- Posts List -->
-        <div class="lg:col-span-3">
-          <DataTable 
-            :items="tableItems" 
-            :headers="headers" 
-            search-placeholder="Cari postingan..."
-            search-key="title"
-            @edit="handleEdit"
-            @delete="handleDelete"
-          />
+      <!-- Search & Posts Table -->
+      <div class="bg-white rounded-2xl border border-[#E6DEC9] overflow-hidden shadow-sm">
+        <div class="p-4 border-b border-[#E6DEC9] flex items-center justify-between gap-4 bg-[#FAF8F5]/50">
+          <div class="relative w-full max-w-sm">
+            <Search class="w-4 h-4 text-[#2B3023]/40 absolute left-3.5 top-3" />
+            <input
+              v-model="searchQuery"
+              type="text"
+              placeholder="Cari judul artikel atau kategori..."
+              class="w-full pl-10 pr-4 py-2 rounded-xl border-[#D9CEB2] text-xs bg-white focus:border-[#C5A059] focus:ring-[#C5A059]"
+            />
+          </div>
         </div>
 
-        <!-- Categories Sidebar Card -->
-        <div class="lg:col-span-1 bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl shadow-slate-950/20 space-y-4">
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider pb-3 border-b border-slate-800">Daftar Kategori</h3>
-          <div class="space-y-2 max-h-96 overflow-y-auto pr-1">
-            <div 
-              v-for="cat in categories" 
-              :key="cat.id"
-              class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-850 group text-sm"
-            >
-              <div>
-                <p class="font-semibold text-slate-200">{{ cat.name }}</p>
-                <p class="text-xxs text-slate-500 mt-0.5">{{ cat.posts_count }} postingan</p>
-              </div>
-              <button 
-                @click="deleteCategory(cat)"
-                class="p-1.5 text-slate-500 hover:text-rose-455 hover:bg-rose-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
-                title="Hapus Kategori"
-              >
-                <Trash2 class="w-4 h-4" />
-              </button>
-            </div>
-            <div v-if="categories.length === 0" class="text-center py-6 text-slate-500 text-xs">
-              Belum ada kategori.
-            </div>
-          </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#E6DEC9] bg-[#FAF8F5] text-[10px] font-mono uppercase tracking-wider text-[#2B3023]/60">
+                <th class="py-3.5 px-5">Judul Artikel</th>
+                <th class="py-3.5 px-5">Kategori</th>
+                <th class="py-3.5 px-5">Status</th>
+                <th class="py-3.5 px-5">Tanggal</th>
+                <th class="py-3.5 px-5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E6DEC9]/60 text-sm">
+              <tr v-if="filteredPosts.length === 0">
+                <td colspan="5" class="py-10 text-center text-xs text-[#2B3023]/60">
+                  Belum ada artikel. Klik <strong>Tulis Artikel</strong> untuk membuat yang pertama.
+                </td>
+              </tr>
+              <tr v-for="post in filteredPosts" :key="post.id" class="hover:bg-[#FAF8F5]/70 transition-colors">
+                <td class="py-4 px-5 font-medium text-[#1C2826]">{{ post.title }}</td>
+                <td class="py-4 px-5 text-xs text-[#2B3023]/70">{{ post.category?.name || 'Uncategorized' }}</td>
+                <td class="py-4 px-5">
+                  <span
+                    :class="[
+                      'px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-medium',
+                      post.status === 'published' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
+                    ]"
+                  >
+                    {{ post.status || 'draft' }}
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-xs text-[#2B3023]/60">
+                  {{ new Date(post.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) }}
+                </td>
+                <td class="py-4 px-5 text-right">
+                  <div class="inline-flex items-center gap-2">
+                    <Link :href="route('admin.posts.edit', post.id)" class="p-2 text-[#1C2826] hover:bg-[#F4EFE6] rounded-lg" title="Edit">
+                      <Edit class="w-4 h-4 text-[#C5A059]" />
+                    </Link>
+                    <button @click="deletePost(post.id)" class="p-2 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus">
+                      <Trash2 class="w-4 h-4" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Category Modal -->
-      <div v-if="isCategoryModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div @click="isCategoryModalOpen = false" class="fixed inset-0 bg-slate-950/80"></div>
-        <div class="relative bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl z-10">
-          <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-            <h3 class="text-base font-bold text-white">Buat Kategori Baru</h3>
-            <button @click="isCategoryModalOpen = false" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800">
-              <X class="w-5 h-5" />
+      <!-- Categories Card -->
+      <div class="bg-white rounded-2xl p-6 border border-[#E6DEC9] shadow-sm">
+        <h3 class="text-xs font-mono uppercase tracking-widest text-[#2B3023]/70 mb-4">Daftar Kategori</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <div
+            v-for="cat in categories"
+            :key="cat.id"
+            class="inline-flex items-center gap-2 px-3.5 py-2 bg-[#FAF8F5] border border-[#E6DEC9] rounded-xl text-xs text-[#1C2826]"
+          >
+            <span>{{ cat.name }}</span>
+            <button @click="deleteCategory(cat.id)" class="text-rose-500 hover:text-rose-700" title="Hapus Kategori">
+              <Trash2 class="w-3.5 h-3.5" />
             </button>
           </div>
-          <form @submit.prevent="createCategory" class="p-6 space-y-4">
-            <div class="space-y-1">
-              <label for="cat_name" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nama Kategori</label>
-              <input 
-                id="cat_name"
-                v-model="categoryForm.name"
-                type="text" 
-                required
-                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
-                placeholder="Contoh: Tekno, Edukasi"
-              />
-              <div v-if="categoryForm.errors.name" class="text-xs text-rose-500 font-semibold">{{ categoryForm.errors.name }}</div>
-            </div>
+          <p v-if="categories.length === 0" class="text-xs text-[#2B3023]/50">Belum ada kategori.</p>
+        </div>
+      </div>
 
-            <div class="pt-4 border-t border-slate-800 flex justify-end gap-3">
-              <button 
-                type="button" 
-                @click="isCategoryModalOpen = false" 
-                class="px-4 py-2 bg-slate-850 hover:bg-slate-750 text-sm font-semibold text-slate-300 rounded-xl transition-colors cursor-pointer"
-              >
-                Batal
-              </button>
-              <button 
-                type="submit" 
-                :disabled="categoryForm.processing"
-                class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-sm font-semibold text-white rounded-xl shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
-              >
-                <Save class="w-4 h-4 mr-1.5" />
-                Simpan Kategori
-              </button>
+      <!-- Modal Tambah Kategori -->
+      <div v-if="isCategoryModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div class="bg-[#FAF8F5] rounded-2xl max-w-md w-full p-6 border border-[#E6DEC9] space-y-4">
+          <h3 class="font-serif text-xl text-[#1C2826]">Tambah Kategori Baru</h3>
+          <form @submit.prevent="submitCategory" class="space-y-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Nama Kategori</label>
+              <input v-model="categoryForm.name" type="text" required placeholder="Contoh: Wellness, Culinary, Ubud Stories" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" @click="isCategoryModalOpen = false" class="px-4 py-2 text-xs uppercase tracking-wider border border-[#D9CEB2] rounded-xl">Batal</button>
+              <button type="submit" :disabled="categoryForm.processing" class="px-5 py-2 text-xs uppercase tracking-wider bg-[#1C2826] text-[#FAF8F5] rounded-xl">Simpan</button>
             </div>
           </form>
         </div>

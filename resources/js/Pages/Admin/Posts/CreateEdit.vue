@@ -1,238 +1,169 @@
 <script setup>
-import { ref } from 'vue';
-import { Head, useForm, Link } from '@inertiajs/vue3';
+import { ref, onMounted } from 'vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import { Save, ChevronLeft, Image as ImageIcon } from '@lucide/vue';
+import { ArrowLeft, Bold, Italic, Underline, List, ListOrdered, Quote, Link2, Image as ImageIcon } from 'lucide-vue-next';
 
 const props = defineProps({
   post: {
     type: Object,
-    default: null
+    default: null,
   },
   categories: {
     type: Array,
-    required: true
+    default: () => [],
+  },
+});
+
+const isEditing = !!props.post;
+const editorRef = ref(null);
+
+const form = useForm({
+  title: props.post?.title || '',
+  category_id: props.post?.category_id || '',
+  status: props.post?.status || 'published',
+  content: props.post?.content || '',
+  meta_title: props.post?.meta_title || '',
+  meta_description: props.post?.meta_description || '',
+  featured_image: null,
+});
+
+onMounted(() => {
+  if (editorRef.value) {
+    editorRef.value.innerHTML = form.content || '<p>Tulis cerita atau artikel resort di sini...</p>';
   }
 });
 
-const isEdit = !!props.post;
-
-const form = useForm({
-  _method: isEdit ? 'PUT' : 'POST',
-  category_id: props.post?.category_id || '',
-  title: props.post?.title || '',
-  slug: props.post?.slug || '',
-  content: props.post?.content || '',
-  image: null,
-  status: props.post?.status || 'draft',
-  is_featured: props.post?.is_featured ?? false
-});
-
-const imagePreview = ref(props.post?.image_url || null);
-const isDragging = ref(false);
-
-const handleImageChange = (e) => {
-  const file = e.target.files[0];
-  if (file) {
-    form.image = file;
-    imagePreview.value = URL.createObjectURL(file);
+const syncContent = () => {
+  if (editorRef.value) {
+    form.content = editorRef.value.innerHTML;
   }
 };
 
-const handleDrop = (e) => {
-  isDragging.value = false;
-  const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('image/')) {
-    form.image = file;
-    imagePreview.value = URL.createObjectURL(file);
-  }
+const execCmd = (command, value = null) => {
+  document.execCommand(command, false, value);
+  syncContent();
+};
+
+const insertLink = () => {
+  const url = prompt('Masukkan URL link:');
+  if (url) execCmd('createLink', url);
+};
+
+const insertImageUrl = () => {
+  const url = prompt('Masukkan URL gambar:');
+  if (url) execCmd('insertImage', url);
 };
 
 const submit = () => {
-  if (isEdit) {
-    form.post(route('admin.posts.update', props.post.id), {
+  syncContent();
+  if (isEditing) {
+    form.transform((data) => ({ ...data, _method: 'PUT' })).post(route('admin.posts.update', props.post.id), {
       forceFormData: true,
-      preserveScroll: true
     });
   } else {
     form.post(route('admin.posts.store'), {
-      forceFormData: true
+      forceFormData: true,
     });
   }
 };
 </script>
 
 <template>
-  <Head :title="isEdit ? 'Edit Postingan' : 'Tulis Postingan Baru'" />
-
   <AdminLayout>
-    <div class="space-y-8 max-w-4xl">
-      <!-- Header -->
-      <div class="flex items-center gap-4">
-        <Link :href="route('admin.posts.index')" class="p-2 bg-slate-950 border border-slate-800 hover:bg-slate-900 rounded-xl text-slate-400 hover:text-slate-200 transition-colors">
-          <ChevronLeft class="w-5 h-5" />
-        </Link>
+    <Head :title="isEditing ? 'Edit Artikel — Vije Admin' : 'Tulis Artikel Baru — Vije Admin'" />
+
+    <div class="max-w-5xl mx-auto space-y-6 text-left">
+      <div class="flex items-center justify-between bg-[#1C2826] text-[#FAF8F5] p-6 rounded-3xl border border-[#2B3023]">
         <div>
-          <h2 class="text-3xl font-extrabold tracking-tight text-white">
-            {{ isEdit ? 'Edit Postingan' : 'Tulis Postingan Baru' }}
-          </h2>
-          <p class="text-sm text-slate-400 mt-1">
-            {{ isEdit ? 'Perbarui konten artikel atau deskripsi produk Anda.' : 'Tulis artikel atau deskripsi produk baru untuk diterbitkan.' }}
-          </p>
+          <span class="text-[10px] font-mono tracking-widest text-[#C5A059] uppercase">News &amp; Stories Editor</span>
+          <h1 class="font-serif text-2xl sm:text-3xl text-[#FAF8F5]">
+            {{ isEditing ? 'Edit Artikel' : 'Tulis Artikel Baru' }}
+          </h1>
         </div>
+        <Link
+          :href="route('admin.posts.index')"
+          class="px-4 py-2 bg-[#2B3023] text-[#FAF8F5] rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-[#3A4030]"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          <span>Kembali</span>
+        </Link>
       </div>
 
-      <!-- Form Card -->
-      <form @submit.prevent="submit" class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl shadow-slate-950/20">
-        <div class="p-6 md:p-8 space-y-6">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Title -->
-            <div class="space-y-1 md:col-span-2">
-              <label for="title" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Judul Postingan</label>
-              <input 
-                id="title"
-                v-model="form.title"
-                type="text" 
-                required
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
-                placeholder="Masukkan judul postingan..."
-                @input="!isEdit && (form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''))"
-              />
-              <div v-if="form.errors.title" class="text-xs text-rose-500 font-semibold">{{ form.errors.title }}</div>
-            </div>
+      <form @submit.prevent="submit" class="space-y-6">
+        <div class="bg-white rounded-2xl p-6 md:p-8 border border-[#E6DEC9] space-y-5">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Judul Artikel</label>
+            <input v-model="form.title" type="text" required placeholder="Contoh: Menemukan Ketenangan di Lembah Ubud" class="w-full rounded-xl border-[#D9CEB2] text-base font-serif focus:border-[#C5A059] focus:ring-[#C5A059]" />
+          </div>
 
-            <!-- Slug -->
-            <div class="space-y-1">
-              <label for="slug" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Slug (URL)</label>
-              <input 
-                id="slug"
-                v-model="form.slug"
-                type="text" 
-                required
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
-                placeholder="slug-url-postingan"
-              />
-              <div v-if="form.errors.slug" class="text-xs text-rose-500 font-semibold">{{ form.errors.slug }}</div>
-            </div>
-
-            <!-- Category -->
-            <div class="space-y-1">
-              <label for="category_id" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kategori</label>
-              <select 
-                id="category_id"
-                v-model="form.category_id"
-                required
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
-              >
-                <option value="" disabled>Pilih Kategori...</option>
-                <option v-for="cat in categories" :key="cat.id" :value="cat.id">
-                  {{ cat.name }}
-                </option>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Kategori</label>
+              <select v-model="form.category_id" class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]">
+                <option value="">-- Pilih Kategori --</option>
+                <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
               </select>
-              <div v-if="form.errors.category_id" class="text-xs text-rose-500 font-semibold">{{ form.errors.category_id }}</div>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Status Publikasi</label>
+              <select v-model="form.status" class="w-full rounded-xl border-[#D9CEB2] text-sm focus:border-[#C5A059] focus:ring-[#C5A059]">
+                <option value="published">Published (Tayang)</option>
+                <option value="draft">Draft (Konsep)</option>
+              </select>
             </div>
           </div>
 
-          <!-- Content (Textarea) -->
-          <div class="space-y-1">
-            <label for="content" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Konten / Isi Artikel</label>
-            <textarea 
-              id="content"
-              v-model="form.content"
-              rows="12"
-              required
-              class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250 resize-none"
-              placeholder="Tulis artikel atau konten produk di sini..."
-            ></textarea>
-            <div v-if="form.errors.content" class="text-xs text-rose-500 font-semibold">{{ form.errors.content }}</div>
-          </div>
-
-          <!-- Image and Configuration Settings Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start border-t border-slate-800 pt-6">
-            <!-- Image Upload Preview & Selector -->
-            <div class="md:col-span-2 space-y-4">
-              <label class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Gambar Cover / Postingan</label>
-              
-              <!-- Dashed Upload Zone -->
-              <div 
-                @dragover.prevent="isDragging = true"
-                @dragleave.prevent="isDragging = false"
-                @drop.prevent="handleDrop"
-                :class="[
-                  isDragging ? 'border-indigo-500 bg-indigo-500/5' : 'border-slate-800 bg-slate-900/20 hover:border-slate-700',
-                  'border-2 border-dashed rounded-3xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 relative min-h-[160px]'
-                ]"
-              >
-                <input 
-                  id="image"
-                  type="file" 
-                  class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
-                  accept="image/*"
-                  @change="handleImageChange"
-                />
-
-                <!-- Dynamic Icon/Preview -->
-                <div v-if="imagePreview" class="relative group max-w-[240px] max-h-[120px] rounded-xl overflow-hidden">
-                  <img 
-                    :src="imagePreview" 
-                    alt="Post Cover Preview" 
-                    class="max-w-full max-h-full object-contain p-2"
-                  />
-                </div>
-                <div v-else class="flex flex-col items-center gap-2">
-                  <div class="p-3 bg-indigo-500/10 rounded-xl text-indigo-400 border border-indigo-500/20">
-                    <ImageIcon class="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p class="text-xs font-semibold text-slate-200">Drag & drop cover di sini</p>
-                    <p class="text-[10px] text-slate-500 mt-0.5">Maksimal 2 MB (PNG, JPG, WEBP)</p>
-                  </div>
-                </div>
+          <!-- Blogger-style Free WYSIWYG Rich Text Editor -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Konten Artikel</label>
+            <div class="border border-[#D9CEB2] rounded-xl overflow-hidden bg-white">
+              <div class="flex flex-wrap items-center gap-1 p-2 bg-[#FAF8F5] border-b border-[#E6DEC9]">
+                <button type="button" @click="execCmd('bold')" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Bold"><Bold class="w-4 h-4" /></button>
+                <button type="button" @click="execCmd('italic')" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Italic"><Italic class="w-4 h-4" /></button>
+                <button type="button" @click="execCmd('underline')" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Underline"><Underline class="w-4 h-4" /></button>
+                <span class="w-px h-5 bg-[#D9CEB2] mx-1"></span>
+                <button type="button" @click="execCmd('formatBlock', 'H2')" class="px-2.5 py-1 text-xs font-serif font-bold rounded-lg hover:bg-[#E6DEC9]/60">H2</button>
+                <button type="button" @click="execCmd('formatBlock', 'H3')" class="px-2.5 py-1 text-xs font-serif font-bold rounded-lg hover:bg-[#E6DEC9]/60">H3</button>
+                <button type="button" @click="execCmd('formatBlock', 'P')" class="px-2.5 py-1 text-xs rounded-lg hover:bg-[#E6DEC9]/60">P</button>
+                <span class="w-px h-5 bg-[#D9CEB2] mx-1"></span>
+                <button type="button" @click="execCmd('insertUnorderedList')" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Bullet List"><List class="w-4 h-4" /></button>
+                <button type="button" @click="execCmd('insertOrderedList')" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Numbered List"><ListOrdered class="w-4 h-4" /></button>
+                <button type="button" @click="execCmd('formatBlock', 'BLOCKQUOTE')" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Quote"><Quote class="w-4 h-4" /></button>
+                <span class="w-px h-5 bg-[#D9CEB2] mx-1"></span>
+                <button type="button" @click="insertLink" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Insert Link"><Link2 class="w-4 h-4" /></button>
+                <button type="button" @click="insertImageUrl" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Insert Image URL"><ImageIcon class="w-4 h-4" /></button>
               </div>
-              
-              <div v-if="form.errors.image" class="text-xs text-rose-500 font-semibold mt-1">{{ form.errors.image }}</div>
-            </div>
-
-            <!-- Configuration / Visibility -->
-            <div class="space-y-4 md:col-span-1 md:border-l border-slate-800 md:pl-6">
-              <label class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Pengaturan Publikasi</label>
-              
-              <!-- Status -->
-              <div class="space-y-1">
-                <label for="status" class="text-xxs font-bold text-slate-500">Status</label>
-                <select 
-                  id="status"
-                  v-model="form.status"
-                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
-                >
-                  <option value="draft">Draft (Simpan Internal)</option>
-                  <option value="published">Published (Tampil Publik)</option>
-                </select>
-              </div>
-
-              <!-- Featured -->
-              <div class="flex items-center gap-2 pt-2">
-                <input 
-                  id="is_featured"
-                  v-model="form.is_featured"
-                  type="checkbox" 
-                  class="w-4 h-4 rounded text-indigo-650 focus:ring-indigo-650 bg-slate-900 border-slate-850"
-                />
-                <label for="is_featured" class="text-xs font-semibold text-slate-350">Rekomendasikan (Featured)</label>
-              </div>
+              <div
+                ref="editorRef"
+                contenteditable="true"
+                @input="syncContent"
+                class="min-h-[320px] p-5 text-sm leading-relaxed text-[#222222] focus:outline-none prose max-w-none"
+              ></div>
             </div>
           </div>
         </div>
 
-        <!-- Footer Action -->
-        <div class="px-6 py-4 bg-slate-900/40 border-t border-slate-800 flex justify-end">
-          <button 
-            type="submit" 
+        <!-- SEO Artikel -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 border border-[#E6DEC9] space-y-4">
+          <h2 class="font-serif text-lg text-[#1C2826] border-b border-[#E6DEC9] pb-2">Optimasi SEO Artikel</h2>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">SEO Meta Title</label>
+            <input v-model="form.meta_title" type="text" placeholder="Judul untuk Google Search (opsional)" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">SEO Meta Description</label>
+            <textarea v-model="form.meta_description" rows="2" placeholder="Ringkasan singkat 150-160 karakter untuk hasil pencarian Google" class="w-full rounded-xl border-[#D9CEB2] text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            type="submit"
             :disabled="form.processing"
-            class="inline-flex items-center px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-sm font-semibold text-white rounded-xl shadow-lg shadow-indigo-600/20 transition-all duration-200 cursor-pointer"
+            class="px-8 py-3 bg-[#1C2826] text-[#FAF8F5] text-xs uppercase tracking-[0.2em] rounded-xl hover:bg-[#C5A059] hover:text-[#1C2826] transition-all"
           >
-            <Save class="w-4 h-4 mr-2" />
-            {{ isEdit ? 'Perbarui Postingan' : 'Simpan & Publikasikan' }}
+            {{ form.processing ? 'Menyimpan...' : (isEditing ? 'Perbarui Artikel' : 'Terbitkan Artikel') }}
           </button>
         </div>
       </form>
