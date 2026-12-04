@@ -1,0 +1,59 @@
+![Synbarra Logo](/home/hasanarofid/Documents/synbarra/synbarra/public/images/logo/synbarra-horizontal-light.png)
+
+# INVOICE PROYEK PENGEMBANGAN WEBSITE
+
+- **No. Invoice:** `INV/SYB/2026/12/001`
+- **Tanggal Terbit:** 4 Desember 2026
+- **Jatuh Tempo Termin 1:** 15 Desember 2026 (Kick-off Pengembangan)
+
+---
+
+### Dari:
+**Synbarra**  
+**Hasan Arofid** — *Founder & Lead Full-Stack Developer*  
+Website: https://synbarra.com  
+WhatsApp: +62 881-4959-247  
+
+### Kepada:
+**Manajemen Vije Boutique Resort**  
+Ubud, Gianyar, Bali  
+Website: https://www.vijeboutiqueresort.com  
+
+---
+
+## Rincian Pekerjaan & Nilai Investasi
+
+| No | Deskripsi Layanan | Jumlah (IDR) |
+| :-: | :--- | :---: |
+| 1 | **Redesign Front-End & UI/UX (Quiet Luxury, Burger Menu, Mobile-First)** — 43 Halaman sesuai Flowchart, Optimasi Gambar & Kecepatan | Rp 8.500.000 |
+| 2 | **Marketing CMS, Integrasi Alaric, Koneksi VHP (sesuai API), SEO Hospitality, Pelatihan Tim & Garansi/Maintenance 1 Tahun** | Rp 3.500.000 |
+| | **TOTAL NILAI PROYEK** | **Rp 12.000.000** |
+
+---
+
+## Jadwal Termin Pembayaran
+
+| Termin | Tahapan | Nominal (IDR) | Status |
+| :--- | :--- | :---: | :---: |
+| **Termin 1 (DP Awal)** | Persetujuan Penawaran & Kick-off (Pertengahan Desember 2026) | **Rp 4.800.000** | *Menunggu Pembayaran* |
+| **Termin 2 (Staging Ready)** | Selesai 43 Halaman, Marketing CMS & UAT di `https://vije.synbarra.com` | **Rp 5.200.000** | *Pending* |
+| **Termin 3 (Pelunasan Akhir)** | Dibayarkan maksimal 14–30 hari setelah *Go-Live* Konten Final (Garansi & Maintenance 1 Tahun tetap berjalan penuh sesuai SLA) | **Rp 2.000.000** | *Pending* |
+| **Total** | | **Rp 12.000.000** | |
+
+---
+
+## Informasi Pembayaran
+
+Silakan melakukan transfer ke rekening berikut:
+- **Bank:** *(Isi Nama Bank, misal: BCA / Mandiri)*
+- **No. Rekening:** *(Isi Nomor Rekening)*
+- **Atas Nama:** Hasan Arofid
+
+Mohon kirimkan bukti transfer melalui WhatsApp ke **+62 881-4959-247** agar segera kami proses dan jadwalkan *kick-off* pengembangan.
+
+---
+
+Hormat kami,  
+
+**Hasan Arofid**  
+*Founder, Synbarra*

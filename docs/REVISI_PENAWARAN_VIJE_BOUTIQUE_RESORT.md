@@ -22,7 +22,7 @@ Sesuai dengan permintaan Bapak/Ibu, berikut kami sampaikan **Penawaran Revisi** 
 ### A. Yang Kami Kerjakan:
 
 1. **Redesign Front-End Menyeluruh (Quiet Luxury, Mobile-First & Cepat):**
-    - Tampilan visual berkelas _luxury boutique resort_ (inspirasi Aman Resorts & Kempinski) dengan fokus pada fotografi, tipografi elegan, dan _whitespace_ yang lega.
+    - Tampilan visual berkelas _luxury boutique resort_ (inspirasi Aman Resorts & Kempinski) dengan navigasi **Burger Menu** yang minimalis, fokus pada fotografi, tipografi elegan, dan _whitespace_ yang lega.
     - Optimasi kecepatan muat halaman (_Core Web Vitals_) dan responsivitas sempurna di perangkat mobile.
 2. **Struktur Halaman & Navigasi Sesuai Flowchart (Total: 43 Halaman):**
     - **Homepage** (1 halaman)
@@ -38,10 +38,8 @@ Sesuai dengan permintaan Bapak/Ibu, berikut kami sampaikan **Penawaran Revisi** 
     - Seluruh tombol **Book Now** dan **Reserve** di semua halaman terhubung langsung ke _booking engine_ Alaric.
 4. **SEO Hospitality & Optimasi Gambar:**
     - Struktur HTML semantik, _Schema.org_ (`Hotel`/`Resort`), _meta tags_ dinamis, XML Sitemap, serta konversi/optimasi gambar (WebP/AVIF & _lazy loading_).
-5. **Kesiapan Tracking (GTM & Attribution Pass-Through):**
-    - Pemasangan **Google Tag Manager (GTM)** di seluruh halaman.
-    - URL halaman yang bersih (_clean URL_).
-    - Mekanisme _parameter pass-through_ (UTM, `gclid`, `fbclid`, dll.) agar sumber pengunjung tetap terbawa hingga ke halaman booking Alaric. _(Pemasangan GA4 & Meta Pixel siap dilakukan oleh spesialis Bapak/Ibu melalui GTM)._
+5. **Kesiapan Tracking & Clean URL:**
+    - URL halaman yang bersih (_clean URL_) dan struktur HTML yang siap untuk pemasangan Google Tag Manager (GTM), GA4, maupun Meta Pixel oleh tim _expert tracking_ Vije Boutique Resort. _(Setup GTM tidak perlu dilakukan dari pihak kami)._
 6. **Back-End / Marketing CMS yang Mudah Digunakan:**
     - Tim marketing dapat mengubah teks halaman, mengelola _Exclusive Offers_, mengganti/mengunggah foto, serta menulis & menerbitkan artikel **News & Stories** secara mandiri tanpa bantuan developer.
 7. **Koneksi ke Sistem Keuangan Existing:**
@@ -92,12 +90,11 @@ Untuk mempercepat proses integrasi dan pengembangan, berikut beberapa hal yang k
 
 Berdasarkan **Paket 1 (Redesign Visual Saja)** dengan penyesuaian penambahan **Marketing CMS (43 halaman)**, **GTM & UTM Pass-Through**, **Koneksi Sistem Keuangan**, **Pelatihan Tim**, serta **Paket SEO Hospitality & Maintenance**:
 
-| Komponen                                        | Keterangan                                                                                                                                                                     |    Biaya (IDR)    |
-| :---------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------: |
-| **Paket 1 (Base): Redesign Visual & Front-End** | Redesign _Quiet Luxury_, Mobile-First, 43 Halaman sesuai Flowchart, Optimasi Gambar                                                                                            |   Rp 8.500.000    |
-| **Penyesuaian Scope Tambahan**                  | Marketing CMS (Pages, Offers, Gallery, News & Stories), Integrasi Alaric + UTM Pass-Through, GTM Setup, Koneksi Sistem Keuangan, & Pelatihan Tim                               |   Rp 3.500.000    |
-| **SEO Hospitality & Maintenance**               | Setup SEO On-Page & Technical (Schema.org Hotel, Sitemap, Open Graph, Keyword Structure) + Garansi & Maintenance **1 Tahun (12 Bulan)** terhitung sejak _Go-Live_ Konten Final |   Rp 4.000.000    |
-| **TOTAL INVESTASI**                             | _(Sudah termasuk dukungan teknis penuh hingga peluncuran konten final di Jan/Feb)_                                                                                             | **Rp 16.000.000** |
+| Komponen                                        | Keterangan                                                                                                                                                                                                    |    Biaya (IDR)    |
+| :---------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------: |
+| **Paket 1 (Base): Redesign Visual & Front-End** | Redesign _Quiet Luxury_ (Burger Menu), Mobile-First, 43 Halaman sesuai Flowchart, Optimasi Gambar                                                                                                             |   Rp 8.500.000    |
+| **Scope Tambahan & Maintenance 1 Tahun**        | Marketing CMS (Pages, Offers, Gallery, News & Stories), Integrasi Alaric + UTM Pass-Through, Koneksi VHP (sesuai ketersediaan API), SEO Hospitality, Pelatihan Tim, & Garansi/Maintenance **1 Tahun (12 Bulan)** sejak _Go-Live_ Konten Final |   Rp 3.500.000    |
+| **TOTAL INVESTASI**                             | _(Harga final penyesuaian setelah diskusi bersama manajemen Vije Boutique Resort)_                                                                                                                            | **Rp 12.000.000** |
 
 > **Catatan Domain & Hosting:**
 >
@@ -112,11 +109,11 @@ Berdasarkan **Paket 1 (Redesign Visual Saja)** dengan penyesuaian penambahan **M
 
 Mengingat pengembangan direncanakan mulai pada **pertengahan Desember 2026** dan peluncuran konten final pada **Januari/Februari 2027**, berikut skema termin pembayaran yang kami ajukan:
 
-| Termin                             | Persentase |  Nominal (IDR)   | Tahapan & Keterangan                                                                                                                                                                            |
-| :--------------------------------- | :--------: | :--------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Termin 1 (DP Awal)**             |  **40%**   | **Rp 6.400.000** | Dibayarkan saat persetujuan penawaran (_Kick-off_ pertengahan Desember 2026), sekaligus untuk persiapan infrastruktur, domain/hosting, dan environment _staging_ (`https://vije.synbarra.com`). |
-| **Termin 2 (Staging Ready)**       |  **30%**   | **Rp 4.800.000** | Dibayarkan setelah seluruh 43 halaman, Marketing CMS, integrasi Alaric + UTM _pass-through_, GTM, dan koneksi sistem keuangan selesai di _staging_ & siap uji coba (_UAT_).                     |
-| **Termin 3 (Pelunasan / Go-Live)** |  **30%**   | **Rp 4.800.000** | Dibayarkan saat peluncuran konten final (_Go-Live_ resmi di Januari/Februari 2027), sekaligus dimulainya masa garansi & _maintenance_ **1 Tahun (12 Bulan)**.                                   |
+| Termin                                 | Persentase |  Nominal (IDR)   | Tahapan & Keterangan                                                                                                                                                            |
+| :------------------------------------- | :--------: | :--------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Termin 1 (DP Awal)**                 |  **40%**   | **Rp 4.800.000** | Dibayarkan saat persetujuan penawaran (_Kick-off_ pertengahan Desember 2026), sekaligus untuk persiapan infrastruktur dan environment _staging_ (`https://vije.synbarra.com`). |
+| **Termin 2 (Staging Ready)**           |  **43%**   | **Rp 5.200.000** | Dibayarkan setelah seluruh 43 halaman, Marketing CMS, integrasi Alaric, & koneksi VHP (jika tersedia API) selesai di _staging_ & siap uji coba (_UAT_).                         |
+| **Termin 3 (Pelunasan Akhir)** | **17%** | **Rp 2.000.000** | Dibayarkan maksimal **14–30 hari setelah _Go-Live_ Konten Final** (sebagai masa uji coba _live_), sementara Garansi & _Maintenance_ **1 Tahun (12 Bulan)** tetap berjalan penuh sesuai kontrak/SLA. |
 
 ---
 

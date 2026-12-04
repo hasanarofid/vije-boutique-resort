@@ -72,42 +72,26 @@ const navLinks = [
         </div>
       </a>
 
-      <!-- Desktop Navigation Menu -->
-      <nav class="hidden md:flex items-center space-x-7 lg:space-x-8">
-        <a 
-          v-for="link in navLinks" 
-          :key="link.name"
-          :href="link.href"
-          :class="[
-            'text-[11px] lg:text-xs uppercase tracking-[0.2em] font-medium transition-colors hover:text-luxury-gold relative py-1 group',
-            isScrolled ? 'text-luxury-charcoal/90' : 'text-white/90'
-          ]"
-        >
-          {{ link.name }}
-          <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-luxury-gold transition-all duration-300 group-hover:w-full"></span>
-        </a>
-      </nav>
-
-      <!-- Desktop Right Actions -->
-      <div class="hidden md:flex items-center space-x-5 lg:space-x-6">
+      <!-- Right Actions: Book Your Stay + Burger Menu (All Screens) -->
+      <div class="flex items-center space-x-4 sm:space-x-5 lg:space-x-6">
         <a 
           href="#booking"
-          class="inline-flex items-center justify-center px-5 lg:px-6 py-2.5 text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
+          class="hidden md:inline-flex items-center justify-center px-5 lg:px-6 py-2.5 text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
         >
           Book Your Stay
         </a>
-      </div>
 
-      <!-- Mobile Hamburger Button -->
-      <button 
-        @click="mobileMenuOpen = !mobileMenuOpen"
-        class="md:hidden p-2 -mr-1 rounded-lg focus:outline-none transition-colors"
-        :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
-        aria-label="Toggle menu"
-      >
-        <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
-        <X v-else class="w-6 h-6" />
-      </button>
+        <!-- Hamburger Menu Button -->
+        <button 
+          @click="mobileMenuOpen = !mobileMenuOpen"
+          class="p-2 -mr-1 rounded-lg focus:outline-none transition-colors"
+          :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
+          aria-label="Toggle menu"
+        >
+          <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
+          <X v-else class="w-6 h-6" />
+        </button>
+      </div>
 
     </div>
 
