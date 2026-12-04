@@ -23,12 +23,25 @@ const currentUser = computed(() => page.props.auth?.user || { name: 'Administrat
 
 const isMobileSidebarOpen = ref(false);
 
-const navigation = computed(() => [
-  { name: 'Overview', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
-  { name: 'Rooms & Villas', href: route('admin.rooms.index'), icon: BedDouble, current: route().current('admin.rooms.index') },
-  { name: 'Reservations', href: route('admin.bookings.index'), icon: CalendarCheck, current: route().current('admin.bookings.index') },
-  { name: 'User & Roles', href: route('admin.users.index'), icon: Users, current: route().current('admin.users.index') },
-]);
+const isContentCreatorOnly = computed(() => {
+  const roles = currentUser.value?.roles?.map(r => r.name) || [];
+  return roles.includes('content_manager') && !roles.includes('admin') && !roles.includes('super_admin');
+});
+
+const navigation = computed(() => {
+  if (isContentCreatorOnly.value) {
+    return [
+      { name: 'Artikel & Stories', href: route('admin.posts.index'), icon: Sparkles, current: route().current('admin.posts.*') },
+    ];
+  }
+  return [
+    { name: 'Overview', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
+    { name: 'Rooms & Villas', href: route('admin.rooms.index'), icon: BedDouble, current: route().current('admin.rooms.index') },
+    { name: 'Reservations', href: route('admin.bookings.index'), icon: CalendarCheck, current: route().current('admin.bookings.index') },
+    { name: 'Artikel & Stories', href: route('admin.posts.index'), icon: Sparkles, current: route().current('admin.posts.*') },
+    { name: 'User & Roles', href: route('admin.users.index'), icon: Users, current: route().current('admin.users.index') },
+  ];
+});
 
 const logout = () => {
   router.post(route('logout'));

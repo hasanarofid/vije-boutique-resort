@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -65,6 +66,9 @@ Route::get('/storage/{path}', function ($path) {
 // Authenticated User Dashboard Redirect
 Route::get('/dashboard', function () {
     $user = auth()->user();
+    if ($user->hasRole('content_manager') && !$user->hasAnyRole(['admin', 'super_admin'])) {
+        return redirect()->route('admin.posts.index');
+    }
     if ($user->hasRole('admin') || $user->hasRole('super_admin') || $user->hasRole('reservation_staff') || $user->hasRole('finance')) {
         return redirect()->route('admin.dashboard');
     }
@@ -80,13 +84,21 @@ Route::middleware('auth')->group(function () {
 });
 
 // Admin CMS & Hotel Management Routes (Admin & Staff Access)
-Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', fn () => redirect()->route('admin.dashboard'))->name('index');
+Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|content_manager'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {
+        $user = auth()->user();
+        if ($user->hasRole('content_manager') && !$user->hasAnyRole(['admin', 'super_admin'])) {
+            return redirect()->route('admin.posts.index');
+        }
+        return redirect()->route('admin.dashboard');
+    })->name('index');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('rooms', RoomController::class)->except(['create', 'edit', 'show']);
+    Route::resource('posts', PostController::class)->except(['show']);
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
     Route::post('/users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
 
     // Super Admin Only: SEO, GEO, Alaric, GTM & API Settings

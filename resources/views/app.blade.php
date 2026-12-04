@@ -4,7 +4,33 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>{{ \App\Models\Setting::getValue('seo_meta_title', config('app.name', 'Vije Boutique Resort')) }}</title>
+        <meta name="description" content="{{ \App\Models\Setting::getValue('seo_meta_description', 'Vije Boutique Resort — Quiet Luxury Sanctuary in Ubud, Bali.') }}">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ \App\Models\Setting::getValue('seo_meta_title', 'Vije Boutique Resort') }}">
+        <meta property="og:description" content="{{ \App\Models\Setting::getValue('seo_meta_description', 'Quiet Luxury Sanctuary in Ubud, Bali.') }}">
+        @if(\App\Models\Setting::getValue('seo_og_image'))
+        <meta property="og:image" content="{{ url(\App\Models\Setting::getValue('seo_og_image')) }}">
+        @endif
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Hotel",
+          "name": "Vije Boutique Resort",
+          "url": "{{ config('app.url') }}",
+          "telephone": "{{ \App\Models\Setting::getValue('geo_phone', '+62 361 000 000') }}",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ \App\Models\Setting::getValue('geo_address', 'Ubud, Gianyar, Bali') }}",
+            "addressCountry": "ID"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "{{ \App\Models\Setting::getValue('geo_latitude', '-8.5069') }}",
+            "longitude": "{{ \App\Models\Setting::getValue('geo_longitude', '115.2625') }}"
+          }
+        }
+        </script>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

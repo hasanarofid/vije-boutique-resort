@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { Users, Search, ShieldCheck, UserCheck, Sparkles } from 'lucide-vue-next';
 
@@ -11,6 +11,24 @@ const props = defineProps({
 });
 
 const searchQuery = ref(props.filters.search || '');
+const showCreateModal = ref(false);
+
+const createForm = useForm({
+  name: '',
+  email: '',
+  password: '',
+  role: 'content_manager',
+});
+
+const submitCreateUser = () => {
+  createForm.post(route('admin.users.store'), {
+    preserveScroll: true,
+    onSuccess: () => {
+      showCreateModal.value = false;
+      createForm.reset();
+    },
+  });
+};
 
 const handleSearch = () => {
   router.get(route('admin.users.index'), { search: searchQuery.value }, { preserveState: true, replace: true });
@@ -71,7 +89,15 @@ const getRoleBadgeClass = (roleName) => {
           </p>
         </div>
 
-        <div class="relative w-full md:w-72">
+        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <button
+            type="button"
+            @click="showCreateModal = true"
+            class="px-5 py-2.5 bg-[#C5A059] text-[#1C2826] rounded-xl text-xs font-semibold uppercase tracking-wider hover:bg-[#D9CEB2] transition-colors"
+          >
+            + Tambah User
+          </button>
+          <div class="relative w-full md:w-64">
           <Search class="w-4 h-4 text-[#FAF8F5]/40 absolute left-3.5 top-3.5" />
           <input
             type="text"
@@ -80,6 +106,44 @@ const getRoleBadgeClass = (roleName) => {
             placeholder="Cari nama, email..."
             class="w-full h-11 bg-[#121B19] border border-[#2B3023] rounded-xl pl-10 pr-4 text-xs text-[#FAF8F5] placeholder-[#FAF8F5]/30 focus:outline-none focus:border-[#C5A059] transition-all"
           />
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Tambah User -->
+      <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div class="bg-[#FAF8F5] rounded-2xl max-w-md w-full p-6 border border-[#E6DEC9] space-y-4">
+          <h3 class="font-serif text-xl text-[#1C2826]">Tambah User Baru</h3>
+          <form @submit.prevent="submitCreateUser" class="space-y-3">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Nama Lengkap</label>
+              <input v-model="createForm.name" type="text" required class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Email</label>
+              <input v-model="createForm.email" type="email" required class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Password</label>
+              <input v-model="createForm.password" type="password" required minlength="6" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Role / Hak Akses</label>
+              <select v-model="createForm.role" class="w-full rounded-xl border-[#D9CEB2] text-sm">
+                <option value="content_manager">Content Creator (Khusus Artikel)</option>
+                <option value="reservation_staff">Reservation Staff</option>
+                <option value="finance">Finance Officer</option>
+                <option value="admin">Admin (GM)</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" @click="showCreateModal = false" class="px-4 py-2 text-xs uppercase tracking-wider border border-[#D9CEB2] rounded-xl">Batal</button>
+              <button type="submit" :disabled="createForm.processing" class="px-5 py-2 text-xs uppercase tracking-wider bg-[#1C2826] text-[#FAF8F5] rounded-xl">
+                {{ createForm.processing ? 'Menyimpan...' : 'Simpan User' }}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -149,6 +213,44 @@ const getRoleBadgeClass = (roleName) => {
               </tr>
             </tbody>
           </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Tambah User -->
+      <div v-if="showCreateModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div class="bg-[#FAF8F5] rounded-2xl max-w-md w-full p-6 border border-[#E6DEC9] space-y-4">
+          <h3 class="font-serif text-xl text-[#1C2826]">Tambah User Baru</h3>
+          <form @submit.prevent="submitCreateUser" class="space-y-3">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Nama Lengkap</label>
+              <input v-model="createForm.name" type="text" required class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Email</label>
+              <input v-model="createForm.email" type="email" required class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Password</label>
+              <input v-model="createForm.password" type="password" required minlength="6" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Role / Hak Akses</label>
+              <select v-model="createForm.role" class="w-full rounded-xl border-[#D9CEB2] text-sm">
+                <option value="content_manager">Content Creator (Khusus Artikel)</option>
+                <option value="reservation_staff">Reservation Staff</option>
+                <option value="finance">Finance Officer</option>
+                <option value="admin">Admin (GM)</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" @click="showCreateModal = false" class="px-4 py-2 text-xs uppercase tracking-wider border border-[#D9CEB2] rounded-xl">Batal</button>
+              <button type="submit" :disabled="createForm.processing" class="px-5 py-2 text-xs uppercase tracking-wider bg-[#1C2826] text-[#FAF8F5] rounded-xl">
+                {{ createForm.processing ? 'Menyimpan...' : 'Simpan User' }}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
