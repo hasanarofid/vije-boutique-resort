@@ -79,13 +79,13 @@ const deleteRoom = (room) => {
           <p class="text-xs text-[#FAF8F5]/70 font-light">Kelola tipe kamar, deskripsi editorial, harga per malam, dan ketersediaan unit.</p>
         </div>
 
-        <button 
-          @click="openCreateModal"
+        <Link
+          :href="route('admin.rooms.create')"
           class="px-4 py-3 bg-[#C5A059] hover:bg-[#b08d4b] text-[#1C2826] text-xs font-medium uppercase tracking-wider rounded-xl transition-all shadow flex items-center gap-2 cursor-pointer shrink-0"
         >
           <Plus class="w-4 h-4" />
           <span>Tambah Kamar Baru</span>
-        </button>
+        </Link>
       </div>
 
       <!-- Rooms Grid Showcase -->
@@ -127,9 +127,9 @@ const deleteRoom = (room) => {
             </div>
 
             <div class="flex items-center gap-2">
-              <button @click="openEditModal(r)" class="p-2 text-[#1C2826] hover:bg-[#F4EFE6] rounded-lg transition-colors cursor-pointer" title="Edit">
+              <Link :href="route('admin.rooms.edit', r.id)" class="p-2 text-[#1C2826] hover:bg-[#F4EFE6] rounded-lg transition-colors cursor-pointer" title="Edit">
                 <Edit class="w-4 h-4 text-[#C5A059]" />
-              </button>
+              </Link>
               <button @click="deleteRoom(r)" class="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="Hapus">
                 <Trash2 class="w-4 h-4" />
               </button>

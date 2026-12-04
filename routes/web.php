@@ -93,7 +93,7 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
         return redirect()->route('admin.dashboard');
     })->name('index');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('rooms', RoomController::class)->except(['create', 'edit', 'show']);
+    Route::resource('rooms', RoomController::class)->except(['show']);
     Route::resource('posts', PostController::class)->except(['show']);
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');
