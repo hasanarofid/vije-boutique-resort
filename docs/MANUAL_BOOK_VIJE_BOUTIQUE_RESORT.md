@@ -14,17 +14,24 @@
 
 ## DAFTAR ISI
 
-1. [Bab 1: Daftar Akun Login & Kredensial Akses Staf](#bab-1-daftar-akun-login--kredensial-akses-staf)
-2. [Bab 2: Alur Pengunjung Publik & Integrasi Alaric Booking Engine](#bab-2-alur-pengunjung-publik--integrasi-alaric-booking-engine)
-3. [Bab 3: Panduan Operasional Marketing CMS & Dashboard Admin](#bab-3-panduan-operasional-marketing-cms--dashboard-admin)
+1. [Bab 1: Daftar Akun Login & Hak Akses (RBAC)](#bab-1-daftar-akun-login--hak-akses-rbac)
+2. [Bab 2: Website Publik, 43 Halaman & Integrasi Alaric](#bab-2-website-publik-43-halaman--integrasi-alaric)
+3. [Bab 3: Panduan Operasional Panel Admin & CMS](#bab-3-panduan-operasional-panel-admin--cms)
+   - 3.1 Overview & Reservations
+   - 3.2 Rooms & Villas (Halaman Khusus + Drag & Drop Foto)
+   - 3.3 Artikel & Stories (Editor ala Blogger + Video YouTube/Drive)
+   - 3.4 Website & Hero CMS (Dynamic Multi-Hero & Testimoni)
+   - 3.5 Alaric & Finance
+   - 3.6 User & Roles (Tambah User & Content Creator)
+   - 3.7 SEO, GEO & System (Khusus Super Admin)
 4. [Bab 4: Tracking Marketing (GTM, DataLayer & UTM Pass-Through)](#bab-4-tracking-marketing-gtm-datalayer--utm-pass-through)
 5. [Bab 5: Penanganan Masalah & FAQ Operasional](#bab-5-penanganan-masalah--faq-operasional)
 
 ---
 
-## BAB 1: DAFTAR AKUN LOGIN & KREDENSIAL AKSES STAF
+## BAB 1: DAFTAR AKUN LOGIN & HAK AKSES (RBAC)
 
-Untuk mengakses panel kontrol (_Admin & Marketing CMS_), buka peramban (_browser_) dan arahkan ke URL berikut:
+Untuk mengakses panel kontrol (_Admin & Marketing CMS_), buka peramban (_browser_) dan arahkan ke:
 
 - **URL Login Admin:** `https://www.vijeboutiqueresort.com/admin` atau `https://vije.synbarra.com/admin`
 
@@ -32,54 +39,94 @@ Untuk mengakses panel kontrol (_Admin & Marketing CMS_), buka peramban (_browser
 
 | Peran (Role)          | Nama Pengguna               | Email Login            | Password Default | Target Halaman Akses | Hak Akses Utama                                                       |
 | :-------------------- | :-------------------------- | :--------------------- | :--------------- | :------------------- | :-------------------------------------------------------------------- |
-| **Super Admin**       | Super Administrator Vije    | `superadmin@vije.com`  | `password`       | `/admin/dashboard`   | Akses Penuh (Full System Access), Manajemen Akun & Konfigurasi Utama. |
-| **Admin (GM)**        | General Manager Admin       | `admin@vije.com`       | `password`       | `/admin/dashboard`   | Pengelolaan Operasional & Konten Website.                             |
+| **Super Admin**       | Super Administrator Vije    | `superadmin@vije.com`  | `password`       | `/admin/dashboard`   | Akses Penuh, Manajemen Akun, & Konfigurasi SEO/GEO/API/Footer.        |
+| **Admin (GM)**        | General Manager Admin       | `admin@vije.com`       | `password`       | `/admin/dashboard`   | Pengelolaan Operasional, Kamar, Reservasi, Artikel, & Website CMS.    |
 | **Reservation Staff** | Reservation Frontdesk Staff | `reservation@vije.com` | `password`       | `/admin/bookings`    | Frontdesk Booking, Check-In / Check-Out, & Data Tamu.                 |
-| **Finance Officer**   | Finance & Accounting Lead   | `finance@vije.com`     | `password`       | `/admin/dashboard`   | Laporan Keuangan & Rekonsiliasi.                                      |
-| **Content Creator**   | Content Creator Vije        | `content@vije.com`     | `password`       | `/admin/posts`       | Khusus Manajemen Artikel & Stories (News & Stories CMS).              |
+| **Finance Officer**   | Finance & Accounting Lead   | `finance@vije.com`     | `password`       | `/admin/finance`     | Monitoring Alaric & Integrasi Sistem Keuangan.                        |
+| **Content Creator**   | Content Creator Vije        | `content@vije.com`     | `password`       | `/admin/posts`       | **Khusus** Manajemen Artikel & Stories (News & Stories CMS).          |
 
-> ⚠️ **CATATAN KEAMANAN PENTING:**  
-> Demi keamanan sistem produksi, seluruh password default (`password`) **WAJIB diubah** oleh masing-masing staf saat pertama kali melakukan login melalui menu **Profile Settings**.
-
----
-
-## BAB 2: ALUR PENGUNJUNG PUBLIK & INTEGRASI ALARIC BOOKING ENGINE
-
-Sesuai **PRD V2**, seluruh pemesanan kamar dan pemrosesan pembayaran ditangani langsung oleh **Alaric Booking Engine** agar konektivitas dan inventaris tetap terpusat.
-
-### 2.1 Struktur 43 Halaman Website (Clean URLs)
-Website terdiri dari **43 halaman** berstandar *Quiet Luxury*:
-- **Homepage** (`/`)
-- **Overview** (`/overview/our-heritage`, `/overview/facilities`, `/overview/discover-ubud`, `/overview/news-stories`)
-- **Exclusive Offers** (`/offers/romantic-escape`, `/offers/extended-stay`, `/offers/early-bird`, `/offers/seasonal-offers`)
-- **Suites & Villas** (6 tipe kamar/villa di `/suites-villas/...`)
-- **Restaurant** (`/restaurant/menu`, `/restaurant/private-dinner-experience`, `/restaurant/reservation`)
-- **Wellness** (`/wellness/spa`, `/wellness/yoga`, `/wellness/energy-healing`, `/wellness/balinese-purification`)
-- **Experiences** (4 kategori utama + 13 sub-halaman aktivitas di `/experiences/...`)
-- **Footer Pages** (`/getting-here`, `/contact-us`, `/price-match-promise`, `/careers`)
-
-### 2.2 Integrasi Tombol Book Now & Modify Booking
-1. Seluruh tombol **Book Now**, **Reserve**, dan **Modify or cancel your booking** otomatis mengarah ke URL Alaric yang dikonfigurasi di `.env` (`ALARIC_BOOKING_URL` dan `ALARIC_MODIFY_URL`).
-2. Parameter kampanye iklan (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid`, `fbclid`) otomatis diteruskan ke URL Alaric.
+> **Area Screenshot Halaman Login:**
+> `<!-- [TEMPEL SCREENSHOT HALAMAN LOGIN DI SINI] -->`
 
 ---
 
-## BAB 3: PANDUAN OPERASIONAL MARKETING CMS & DASHBOARD ADMIN
+## BAB 2: WEBSITE PUBLIK, 43 HALAMAN & INTEGRASI ALARIC
 
-1. Login ke `/admin` menggunakan akun staf.
-2. Dari sidebar kiri, Anda dapat mengelola konten resort serta membuka website publik melalui tombol **Live Resort Website** (otomatis terbuka di tab baru).
-3. Untuk mengunggah gambar baru, gunakan format **WebP/AVIF** atau JPG terkompresi agar skor *Core Web Vitals* tetap optimal.
+Sesuai **PRD V2**, seluruh pemesanan kamar dan pembayaran ditangani oleh **Alaric Booking Engine** dengan *UTM & Click-ID pass-through* (`utm_*`, `gclid`, `fbclid`).
+
+- **Navigasi Utama:** *Overview, Exclusive Offers, Suites & Villas, Restaurant, Wellness, Experiences, News & Stories,* dan tombol *Book Your Stay*.
+- **Footer 3 Kolom:**
+  - *Kolom 1:* What's New?, Our Heritage, Getting Here, Contact Us.
+  - *Kolom 2:* Price Match Promise, Modify or cancel your booking (Alaric), Careers.
+  - *Kolom 3:* Email Subscription & Social Media Links (dinamis dari Admin Settings).
+
+> **Area Screenshot Homepage & Footer:**
+> `<!-- [TEMPEL SCREENSHOT HOMEPAGE & FOOTER DI SINI] -->`
+
+---
+
+## BAB 3: PANDUAN OPERASIONAL PANEL ADMIN & CMS
+
+### 3.1 Overview (`/admin/dashboard`) & Reservations (`/admin/bookings`)
+Menampilkan ringkasan operasional resort dan daftar reservasi tamu.
+
+> **Area Screenshot Dashboard Overview:**
+> `<!-- [TEMPEL SCREENSHOT DASHBOARD OVERVIEW DI SINI] -->`
+
+### 3.2 Rooms & Villas (`/admin/rooms`)
+1. Klik **+ Tambah Kamar Baru** untuk membuka halaman form (`/admin/rooms/create`) atau ikon **Edit** pada kartu kamar.
+2. Unggah foto kamar dengan **Drag & Drop** atau pilih file (`JPG, PNG, WebP, AVIF`, maks 4MB).
+
+> **Area Screenshot Rooms & Form Tambah Kamar:**
+> `<!-- [TEMPEL SCREENSHOT ROOMS & FORM TAMBAH KAMAR DI SINI] -->`
+
+### 3.3 Artikel & Stories (`/admin/posts`)
+1. Klik **Tulis Artikel** (`/admin/posts/create`).
+2. Gunakan **WYSIWYG Rich Text Editor ala Blogger** (Bold, Italic, Underline, H2/H3, List, Quote, Link, Image).
+3. Unggah **Gambar Utama** (*Drag & Drop* — otomatis menjadi `og:image` saat link artikel dibagikan) atau masukkan **Link Video YouTube / Google Drive** (otomatis tampil *live preview* dan menghemat resource server).
+4. Artikel yang berstatus **Published** otomatis tayang di `/overview/news-stories/{slug}`.
+
+> **Area Screenshot Editor Artikel & Preview Video:**
+> `<!-- [TEMPEL SCREENSHOT EDITOR ARTIKEL DI SINI] -->`
+
+### 3.4 Website & Hero CMS (`/admin/pages`)
+1. Klik **Tambah Halaman** atau **Edit** pada halaman `Home`.
+2. Gunakan **Dynamic Repeater Form** untuk menambah/menghapus lebih dari satu **Hero Slide** (Headline, Subtitle, Drag & Drop Gambar, atau Video YouTube/Drive) dan **Guest Testimonial**.
+
+> **Area Screenshot Website & Hero CMS:**
+> `<!-- [TEMPEL SCREENSHOT WEBSITE & HERO CMS DI SINI] -->`
+
+### 3.5 Alaric & Finance (`/admin/finance`)
+Menampilkan status koneksi **Alaric Booking Engine** dan kesiapan sinkronisasi **Finance API / Webhook** klien.
+
+> **Area Screenshot Alaric & Finance:**
+> `<!-- [TEMPEL SCREENSHOT ALARIC & FINANCE DI SINI] -->`
+
+### 3.6 User & Roles (`/admin/users`)
+Klik **+ Tambah User** untuk membuat akun staf baru (termasuk role **Content Creator** yang hanya melihat menu *Artikel & Stories*) atau ubah role langsung pada tabel.
+
+> **Area Screenshot User & Roles:**
+> `<!-- [TEMPEL SCREENSHOT USER & ROLES DI SINI] -->`
+
+### 3.7 SEO, GEO & System (`/admin/settings` — Khusus Super Admin)
+Terbagi dalam 4 tab:
+1. **SEO & GEO:** Meta Title, Meta Description, Drag & Drop OG Image, Koordinat Geo, Alamat Schema.org, & GEO/AI Search Summary.
+2. **Meta Ads & Pixel:** Grafik Funnel Event Tracking, Meta Pixel ID, Ad Account ID, CAPI Token, GTM Container ID, & GA4 ID.
+3. **Alaric & Finance API:** URL Alaric Booking/Modify & konfigurasi Finance API klien.
+4. **Footer & Social Media:** Judul Email Subscription & link Instagram, Facebook, YouTube, WhatsApp.
+
+> **Area Screenshot SEO, GEO & System Settings:**
+> `<!-- [TEMPEL SCREENSHOT SEO GEO & SYSTEM SETTINGS DI SINI] -->`
 
 ---
 
 ## BAB 4: TRACKING MARKETING (GTM, DATALAYER & UTM PASS-THROUGH)
 
-- **Google Tag Manager (GTM):** Masukkan `GTM_CONTAINER_ID` pada `.env` server. Script `<head>` dan `<noscript>` akan aktif otomatis di seluruh 43 halaman.
-- **DataLayer Events:** Website menembakkan event `click_book_now`, `view_room`, dan `view_offer` ke `window.dataLayer` untuk kebutuhan GA4 & Meta Pixel.
+- **GTM:** Diaktifkan otomatis di seluruh 43 halaman ketika `GTM_CONTAINER_ID` diisi.
+- **DataLayer Events:** `click_book_now`, `view_room`, `view_offer`, `submit_newsletter`.
 
 ---
 
 ## BAB 5: PENANGANAN MASALAH & FAQ OPERASIONAL
 
-- **Tombol Book Now belum mengarah ke URL Alaric yang benar:** Pastikan `ALARIC_BOOKING_URL` dan `ALARIC_MODIFY_URL` di `.env` sudah diisi lalu jalankan `php artisan config:cache`.
 - **Dukungan Teknis:** Hubungi **Hasan Arofid** via [synbarra.com](https://synbarra.com) atau WhatsApp `+62 881-4959-247`.
