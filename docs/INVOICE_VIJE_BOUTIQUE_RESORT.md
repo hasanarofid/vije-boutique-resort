@@ -26,22 +26,22 @@ Website: https://www.vijeboutiqueresort.com
 
 ## Rincian Pekerjaan & Nilai Investasi
 
-| No  | Deskripsi Layanan                                                                                                                   |   Jumlah (IDR)    |
-| :-: | :---------------------------------------------------------------------------------------------------------------------------------- | :---------------: |
-|  1  | **Redesign Front-End & UI/UX (Quiet Luxury, Burger Menu, Mobile-First)** — 43 Halaman sesuai Flowchart, Optimasi Gambar & Kecepatan |   Rp 8.500.000    |
-|  2  | **Marketing CMS, Integrasi Alaric, Koneksi VHP (sesuai API), SEO Hospitality, Pelatihan Tim & Garansi/Maintenance 1 Tahun**         |   Rp 3.500.000    |
-|     | **TOTAL NILAI PROYEK**                                                                                                              | **Rp 12.000.000** |
+| No  | Deskripsi Layanan                                                                                                                                |   Jumlah (IDR)    |
+| :-: | :----------------------------------------------------------------------------------------------------------------------------------------------- | :---------------: |
+|  1  | **Redesign Front-End & UI/UX (Quiet Luxury, Burger Menu, Mobile-First)** — 43 Halaman sesuai Flowchart, Optimasi Gambar & Kecepatan              |   Rp 8.500.000    |
+|  2  | **Marketing CMS, Integrasi Alaric, Koneksi VHP (sesuai API), SEO Hospitality, Pelatihan Tim & Garansi/Maintenance 1 Tahun** _(Penyesuaian Nego)_ |   Rp 2.500.000    |
+|     | **TOTAL NILAI PROYEK**                                                                                                                           | **Rp 11.000.000** |
 
 ---
 
 ## Jadwal Termin Pembayaran
 
-| Termin                         | Tahapan                                                                                                                       |   Nominal (IDR)   |        Status         |
-| :----------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------: | :-------------------: |
-| **Termin 1 (DP Awal)**         | Persetujuan Penawaran & Kick-off (Pertengahan Desember 2026)                                                                  | **Rp 4.800.000**  | _Menunggu Pembayaran_ |
-| **Termin 2 (Staging Ready)**   | Selesai 43 Halaman, Marketing CMS & UAT di `https://vije.synbarra.com`                                                        | **Rp 5.200.000**  |       _Pending_       |
-| **Termin 3 (Pelunasan Akhir)** | Dibayarkan maksimal 14–30 hari setelah _Go-Live_ Konten Final (Garansi & Maintenance 1 Tahun tetap berjalan penuh sesuai SLA) | **Rp 2.000.000**  |       _Pending_       |
-| **Total**                      |                                                                                                                               | **Rp 12.000.000** |                       |
+| Termin                               | Tahapan                                                                                                                       |   Nominal (IDR)   |        Status         |
+| :----------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------: | :-------------------: |
+| **Termin 1 (DP Awal — 40%)**         | Persetujuan Penawaran & Kick-off (Diajukan Rabu / Dibayar Minggu Ini)                                                         | **Rp 4.400.000**  | _Menunggu Pembayaran_ |
+| **Termin 2 (Staging Ready — 42%)**   | Selesai 43 Halaman, Marketing CMS & UAT di `https://vije.synbarra.com`                                                        | **Rp 4.600.000**  |       _Pending_       |
+| **Termin 3 (Pelunasan Akhir — 18%)** | Dibayarkan maksimal 14–30 hari setelah _Go-Live_ Konten Final (Garansi & Maintenance 1 Tahun tetap berjalan penuh sesuai SLA) | **Rp 2.000.000**  |       _Pending_       |
+| **Total**                            |                                                                                                                               | **Rp 11.000.000** |                       |
 
 ---
 
