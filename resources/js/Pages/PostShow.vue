@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
 import { getVideoEmbedUrl } from '@/utils/videoEmbed';
+import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 
 const props = defineProps({
   post: {
@@ -61,6 +62,7 @@ const videoEmbedUrl = computed(() => getVideoEmbedUrl(props.post.video_url));
       />
       <article class="prose max-w-none text-[#222222]/85 leading-loose" v-html="post.content"></article>
     </main>
+    <CookieConsentBanner />
   </div>
 </template>
 

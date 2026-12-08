@@ -2,6 +2,7 @@
 import { onMounted, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useAlaricBooking, pushDataLayer } from '@/composables/useAlaricBooking';
+import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 
 const props = defineProps({
     pageData: {
@@ -204,6 +205,7 @@ const handleBookClick = () => {
                 </div>
             </div>
         </footer>
+        <CookieConsentBanner />
     </div>
 </template>
 
