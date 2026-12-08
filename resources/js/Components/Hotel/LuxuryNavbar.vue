@@ -47,8 +47,18 @@ const navLinks = [
     ]"
   >
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
+      <!-- Left: Hamburger Menu Button (Kempinski Style) -->
+      <button 
+        @click="mobileMenuOpen = !mobileMenuOpen"
+        class="p-2 -ml-1 rounded-lg focus:outline-none transition-colors"
+        :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
+        aria-label="Toggle menu"
+      >
+        <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
+        <X v-else class="w-6 h-6" />
+      </button>
+
+      <!-- Center: Brand Logo -->
       <a href="#" class="flex items-center space-x-2.5 sm:space-x-3 group">
         <img 
           src="/images/vije-logo.webp" 
@@ -72,25 +82,14 @@ const navLinks = [
         </div>
       </a>
 
-      <!-- Right Actions: Book Your Stay + Burger Menu (All Screens) -->
-      <div class="flex items-center space-x-4 sm:space-x-5 lg:space-x-6">
+      <!-- Right: Book Your Stay -->
+      <div class="flex items-center">
         <a 
           href="#booking"
-          class="hidden md:inline-flex items-center justify-center px-5 lg:px-6 py-2.5 text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
+          class="inline-flex items-center justify-center px-4 sm:px-5 lg:px-6 py-2 sm:py-2.5 text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
         >
           Book Your Stay
         </a>
-
-        <!-- Hamburger Menu Button -->
-        <button 
-          @click="mobileMenuOpen = !mobileMenuOpen"
-          class="p-2 -mr-1 rounded-lg focus:outline-none transition-colors"
-          :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
-          aria-label="Toggle menu"
-        >
-          <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
-          <X v-else class="w-6 h-6" />
-        </button>
       </div>
 
     </div>
