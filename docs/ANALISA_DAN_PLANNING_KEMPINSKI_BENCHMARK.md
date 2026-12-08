@@ -61,6 +61,31 @@ Banner **"THIS WEBSITE USES COOKIES"** (*Necessary, Preferences, Statistics, Mar
 - **Pengaruh ke SEO & Marketing:**
   - Bukan *ranking factor* langsung Google, tetapi **wajib untuk Google Consent Mode v2** jika tim marketing menjalankan Google Ads ke pasar Eropa/internasional.
   - Memenuhi kepatuhan **GDPR (Eropa)** dan **UU PDP (Indonesia)** serta meningkatkan *trust* tamu *luxury* internasional.
-- **Rekomendasi untuk Vije:** Sangat disarankan dipasang versi ringan yang terintegrasi langsung dengan **GTM Consent Mode**.
+- **Rekomendasi untuk Vije:** Sangat disarankan dipasang versi ringan yang terintegrasi langsung dengan **GTM Consent Mode** *(sudah diterapkan)*.
+
+---
+
+## 5. Checklist Kebutuhan yang Harus Diminta ke Client (Email, SEO, Alaric, VHP & Keuangan)
+
+| Kategori | Data / Akses yang Diminta ke Client | PIC dari Client |
+| :--- | :--- | :--- |
+| **Email (SMTP)** | Akun email resmi (`concierge@vijeboutiqueresort.com`), SMTP Host, Port, Username, Password, serta verifikasi DNS (SPF/DKIM) agar tidak masuk *spam*. | Tim IT / Hosting Client |
+| **SEO & Tracking** | ID **Google Tag Manager (`GTM-XXXXXXX`)**, **GA4 (`G-XXXXXXX`)**, **Meta Pixel ID**, akses **Google Search Console**, & titik koordinat **Google Business Profile**. | Tim Digital Marketing |
+| **Alaric Booking Engine** | URL resmi *Direct Booking*, URL *Modify/Cancel Booking*, dan konfirmasi dukungan parameter `checkin`, `checkout`, `adults`, `room_code`, `utm_*`, `gclid`, `fbclid`. | Manajemen / Support Alaric |
+| **Aplikasi Hotel VHP & Keuangan** | Dokumentasi API / Webhook dari **VHP (Visual Hotel Program)** atau sistem keuangan existing: Endpoint URL, Metode Auth (Bearer/API Key), skema JSON, frekuensi sync, & akses *sandbox*. | Tim Keuangan / IT VHP |
+
+---
+
+## 6. Panduan Penggunaan & Optimasi di Panel Admin
+
+1. **Pengaturan Terpusat (`/admin/settings` — Super Admin):**
+   - **Tab SEO & GEO:** Isi Meta Title, Meta Description, Drag & Drop OG Image, koordinat Geo Ubud, dan ringkasan *GEO / AI Search*.
+   - **Tab Meta Ads & Pixel:** Masukkan `GTM-XXXXXXX`, `G-XXXXXXXXXX`, dan `Meta Pixel ID` (otomatis terhubung dengan *Cookie Consent Banner*).
+   - **Tab Alaric & Finance API:** Masukkan URL Alaric dan kredensial API VHP/Keuangan.
+   - **Tab Footer & Social Media:** Atur judul *Email Subscription* dan link sosial media resort.
+2. **Optimasi Performa & Konten:**
+   - **Gambar:** Gunakan format **WebP/AVIF** atau JPG terkompresi (< 300 KB) saat upload di *Rooms*, *Artikel*, dan *Hero CMS*.
+   - **Video:** Gunakan link **YouTube / Google Drive** pada *Hero CMS* dan *Artikel* agar tidak membebani storage dan bandwidth server.
+
 
 
