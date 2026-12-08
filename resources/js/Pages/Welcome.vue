@@ -8,6 +8,7 @@ import ExperienceShowcase from '@/Components/Hotel/ExperienceShowcase.vue';
 import DiningEditorial from '@/Components/Hotel/DiningEditorial.vue';
 import ImmersiveGallery from '@/Components/Hotel/ImmersiveGallery.vue';
 import LuxuryFooter from '@/Components/Hotel/LuxuryFooter.vue';
+import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 import BookingConfirmationModal from '@/Components/Hotel/BookingConfirmationModal.vue';
 import { ArrowDown, Quote, MapPin, Compass, ShieldCheck, Sparkles, Phone, Mail } from 'lucide-vue-next';
 
@@ -232,6 +233,7 @@ const testimonials = [
 
     <!-- Quiet Luxury Footer -->
     <LuxuryFooter />
+    <CookieConsentBanner />
 
     <!-- Direct Booking Confirmation E-Voucher Modal -->
     <BookingConfirmationModal 
