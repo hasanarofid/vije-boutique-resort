@@ -88,7 +88,7 @@ const navLinks = [
           href="#booking"
           class="inline-flex items-center justify-center px-4 sm:px-5 lg:px-6 py-2 sm:py-2.5 text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
         >
-          Book Your Stay
+          Book
         </a>
       </div>
 
@@ -115,15 +115,15 @@ const navLinks = [
 
     <transition
       enter-active-class="transition duration-300 ease-out"
-      enter-from-class="translate-x-full"
+      enter-from-class="-translate-x-full"
       enter-to-class="translate-x-0"
       leave-active-class="transition duration-200 ease-in"
       leave-from-class="translate-x-0"
-      leave-to-class="translate-x-full"
+      leave-to-class="-translate-x-full"
     >
       <aside
         v-if="mobileMenuOpen"
-        class="fixed top-0 right-0 bottom-0 w-full sm:w-[400px] bg-[#FAF8F5] text-luxury-charcoal z-[70] flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-y-auto border-l border-[#E6DEC9] shadow-2xl"
+        class="fixed top-0 left-0 bottom-0 w-full sm:w-[400px] bg-[#FAF8F5] text-luxury-charcoal z-[70] flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-y-auto border-r border-[#E6DEC9] shadow-2xl"
       >
         <div class="flex flex-col space-y-6">
           <div class="pb-4 flex items-center justify-between border-b border-[#E6DEC9]">
