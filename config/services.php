@@ -42,8 +42,8 @@ return [
     ],
 
     'alaric' => [
-        'booking_url' => env('ALARIC_BOOKING_URL', 'https://book.alaric.example.com/vije-boutique-resort'),
-        'modify_url' => env('ALARIC_MODIFY_URL', 'https://book.alaric.example.com/vije-boutique-resort/modify'),
+        'booking_url' => env('ALARIC_BOOKING_URL', 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html'),
+        'modify_url' => env('ALARIC_MODIFY_URL', 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html'),
         'property_id' => env('ALARIC_PROPERTY_ID'),
     ],
 
