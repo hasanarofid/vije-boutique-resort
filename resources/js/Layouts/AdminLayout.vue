@@ -222,7 +222,8 @@ const logout = () => {
       </div>
 
       <!-- Main Content Container -->
-      <main class="flex-1 lg:pl-72 overflow-y-auto bg-[#FAF8F5] p-4 sm:p-8 lg:p-10">
+      <main class="flex-1 lg:pl-72 overflow-y-auto bg-[#FAF8F5]">
+        <div class="p-5 sm:p-8 lg:p-10 max-w-7xl mx-auto">
         <!-- Top Quiet Header Bar -->
         <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6DEC9] pb-6">
           <div>
@@ -248,6 +249,7 @@ const logout = () => {
         </div>
 
         <slot />
+        </div>
       </main>
     </div>
   </div>
