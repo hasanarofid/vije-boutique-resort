@@ -89,7 +89,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::post('/api/booking-clicks', [UtmTrackingController::class, 'store'])->name('api.booking-clicks.store');
+Route::post('/api/booking-clicks', [UtmTrackingController::class, 'store'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->name('api.booking-clicks.store');
 
 // Admin CMS & Hotel Management Routes (Admin & Staff Access)
 Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|content_manager'])->prefix('admin')->name('admin.')->group(function () {
