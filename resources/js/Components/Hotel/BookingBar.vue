@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { Calendar, Users, Home, Search, ArrowRight, User, Mail, Phone, CreditCard, Sparkles, MessageSquare } from 'lucide-vue-next';
+import { useAlaricBooking } from '@/composables/useAlaricBooking';
+
+const { getBookingHref, trackBookNow } = useAlaricBooking();
 
 const props = defineProps({
   rooms: {
@@ -56,44 +59,20 @@ const calculatedTotal = computed(() => {
   return nightsCount.value * Number(selectedRoom.value.price_per_night);
 });
 
-const handleBookingSubmit = async () => {
+const handleBookingSubmit = () => {
   errorMessage.value = '';
   isSubmitting.value = true;
 
-  try {
-    const res = await fetch(route('guest.bookings.store'), {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
-        'Accept': 'application/json',
-      },
-      body: JSON.stringify({
-        room_id: selectedRoomId.value,
-        check_in: checkInDate.value,
-        check_out: checkOutDate.value,
-        guests_count: guestsCount.value,
-        guest_name: guestName.value,
-        guest_email: guestEmail.value,
-        guest_phone: guestPhone.value,
-        payment_method: paymentMethod.value,
-        special_requests: specialRequests.value,
-      }),
-    });
+  trackBookNow('booking_bar', selectedRoom.value?.name || null);
 
-    const data = await res.json();
+  const targetUrl = getBookingHref({
+    checkin: checkInDate.value,
+    checkout: checkOutDate.value,
+    group_adults: guestsCount.value,
+  });
 
-    if (data.success) {
-      emit('bookingSuccess', data.booking);
-    } else {
-      errorMessage.value = data.message || 'Terjadi kesalahan saat memproses reservasi.';
-    }
-  } catch (err) {
-    console.error(err);
-    errorMessage.value = 'Gagal terhubung ke server. Silakan coba beberapa saat lagi.';
-  } finally {
-    isSubmitting.value = false;
-  }
+  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+  isSubmitting.value = false;
 };
 </script>
 
