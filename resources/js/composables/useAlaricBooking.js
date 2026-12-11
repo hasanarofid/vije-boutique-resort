@@ -34,9 +34,11 @@ export function useAlaricBooking() {
 
     const getAlaricUrls = () => {
         const alaric = page.props?.alaric || {};
+        const demoFallback = 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html';
+        const isPlaceholder = (url) => !url || url.includes('example.com');
         return {
-            bookingUrl: alaric.booking_url || 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html',
-            modifyUrl: alaric.modify_url || 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html',
+            bookingUrl: isPlaceholder(alaric.booking_url) ? demoFallback : alaric.booking_url,
+            modifyUrl: isPlaceholder(alaric.modify_url) ? demoFallback : alaric.modify_url,
         };
     };
 
