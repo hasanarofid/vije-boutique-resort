@@ -6,6 +6,7 @@ use App\Http\Controllers\EditorialPageController;
 use App\Http\Controllers\GuestBookingController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\UtmTrackingController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\FinanceController;
@@ -88,6 +89,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::post('/api/booking-clicks', [UtmTrackingController::class, 'store'])->name('api.booking-clicks.store');
+
 // Admin CMS & Hotel Management Routes (Admin & Staff Access)
 Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|content_manager'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function () {
@@ -102,6 +105,7 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
     Route::resource('posts', PostController::class)->except(['show']);
     Route::resource('pages', PageController::class)->except(['show']);
     Route::get('/finance', [FinanceController::class, 'index'])->name('finance.index');
+    Route::get('/utm-tracking', [UtmTrackingController::class, 'index'])->name('utm-tracking.index');
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');

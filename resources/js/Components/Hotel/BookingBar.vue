@@ -63,12 +63,17 @@ const handleBookingSubmit = () => {
   errorMessage.value = '';
   isSubmitting.value = true;
 
-  trackBookNow('booking_bar', selectedRoom.value?.name || null);
-
   const targetUrl = getBookingHref({
     checkin: checkInDate.value,
     checkout: checkOutDate.value,
     group_adults: guestsCount.value,
+  });
+
+  trackBookNow('booking_bar', selectedRoom.value?.name || null, {
+    checkIn: checkInDate.value,
+    checkOut: checkOutDate.value,
+    guestsCount: guestsCount.value,
+    targetUrl,
   });
 
   window.open(targetUrl, '_blank', 'noopener,noreferrer');

@@ -76,18 +76,42 @@ export function useAlaricBooking() {
         return buildAlaricUrl(getAlaricUrls().modifyUrl, extraParams);
     };
 
-    const trackBookNow = (sourcePage = 'unknown', roomName = null) => {
+    const trackBookNow = (sourcePage = 'unknown', roomName = null, extra = {}) => {
         const currentParams = typeof window !== 'undefined'
             ? new URLSearchParams(window.location.search)
             : new URLSearchParams();
 
-        pushDataLayer('click_book_now', {
+        const payload = {
             source_page: sourcePage,
             room_name: roomName,
-            utm_source: currentParams.get('utm_source') || undefined,
-            utm_medium: currentParams.get('utm_medium') || undefined,
-            utm_campaign: currentParams.get('utm_campaign') || undefined,
-        });
+            utm_source: currentParams.get('utm_source') || null,
+            utm_medium: currentParams.get('utm_medium') || null,
+            utm_campaign: currentParams.get('utm_campaign') || null,
+            utm_content: currentParams.get('utm_content') || null,
+            utm_term: currentParams.get('utm_term') || null,
+            gclid: currentParams.get('gclid') || null,
+            fbclid: currentParams.get('fbclid') || null,
+            check_in: extra.checkIn || null,
+            check_out: extra.checkOut || null,
+            guests_count: extra.guestsCount || null,
+            target_url: extra.targetUrl || null,
+        };
+
+        pushDataLayer('click_book_now', payload);
+
+        if (typeof window !== 'undefined') {
+            const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            fetch('/api/booking-clicks', {
+                method: 'POST',
+                keepalive: true,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    ...(csrf ? { 'X-CSRF-TOKEN': csrf } : {}),
+                },
+                body: JSON.stringify(payload),
+            }).catch(() => {});
+        }
     };
 
     return {
