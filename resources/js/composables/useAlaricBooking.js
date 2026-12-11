@@ -35,8 +35,8 @@ export function useAlaricBooking() {
     const getAlaricUrls = () => {
         const alaric = page.props?.alaric || {};
         return {
-            bookingUrl: alaric.booking_url || 'https://book.alaric.example.com/vije-boutique-resort',
-            modifyUrl: alaric.modify_url || 'https://book.alaric.example.com/vije-boutique-resort/modify',
+            bookingUrl: alaric.booking_url || 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html',
+            modifyUrl: alaric.modify_url || 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html',
         };
     };
 
