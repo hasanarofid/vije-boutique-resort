@@ -22,6 +22,15 @@ class EditorialPageController extends Controller
             ->where('status', 'published')
             ->firstOrFail();
 
+        $locale = app()->getLocale();
+        if ($locale !== 'en') {
+            $post->title = TranslationService::translateText($post->title, $locale);
+            $post->content = TranslationService::translateText($post->content, $locale);
+            if ($post->category) {
+                $post->category->name = TranslationService::translateText($post->category->name, $locale);
+            }
+        }
+
         return Inertia::render('PostShow', [
             'post' => $post,
         ]);
@@ -90,6 +99,16 @@ class EditorialPageController extends Controller
         $posts = $path === 'overview/news-stories'
             ? Post::with('category')->where('status', 'published')->latest()->get()
             : [];
+
+        if ($locale !== 'en' && $posts instanceof \Illuminate\Support\Collection) {
+            $posts->transform(function ($post) use ($locale) {
+                $post->title = TranslationService::translateText($post->title, $locale);
+                if ($post->category) {
+                    $post->category->name = TranslationService::translateText($post->category->name, $locale);
+                }
+                return $post;
+            });
+        }
 
         return Inertia::render('EditorialPage', [
             'pageData' => $pageData,
