@@ -42,6 +42,7 @@ const navigation = computed(() => {
     { name: 'Artikel & Stories', href: route('admin.posts.index'), icon: Sparkles, current: route().current('admin.posts.*') },
     { name: 'Website & Hero CMS', href: route('admin.pages.index'), icon: Compass, current: route().current('admin.pages.*') },
     { name: 'UTM Tracking', href: route('admin.utm-tracking.index'), icon: Compass, current: route().current('admin.utm-tracking.*') },
+    { name: 'Languages & Locale', href: route('admin.languages.index'), icon: Compass, current: route().current('admin.languages.*') },
   ];
 
   if (userRoles.value.includes('finance') || isSuperAdmin.value) {

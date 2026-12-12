@@ -1,7 +1,11 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import { Link } from '@inertiajs/vue3';
-import { Menu, X, Calendar, Compass, UtensilsCrossed, Image as ImageIcon, MapPin, Info } from 'lucide-vue-next';
+import { Menu, X, ChevronDown, Calendar, Compass, UtensilsCrossed, Image as ImageIcon, MapPin, Info } from 'lucide-vue-next';
+import { useLocale } from '@/composables/useLocale';
+
+const { currentLocale, languages, t, switchLanguage } = useLocale();
+const langDropdownOpen = ref(false);
 
 defineProps({
   user: Object
@@ -47,16 +51,57 @@ const navLinks = [
     ]"
   >
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex items-center justify-between">
-      <!-- Left: Hamburger Menu Button (Kempinski Style) -->
-      <button 
-        @click="mobileMenuOpen = !mobileMenuOpen"
-        class="p-2 -ml-1 rounded-lg focus:outline-none transition-colors"
-        :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
-        aria-label="Toggle menu"
-      >
-        <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
-        <X v-else class="w-6 h-6" />
-      </button>
+      <!-- Left: Hamburger Menu Button + Language Dropdown (Kempinski Style) -->
+      <div class="flex items-center space-x-3 sm:space-x-5">
+        <button 
+          @click="mobileMenuOpen = !mobileMenuOpen"
+          class="p-2 -ml-1 rounded-lg focus:outline-none transition-colors"
+          :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
+          aria-label="Toggle menu"
+        >
+          <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
+          <X v-else class="w-6 h-6" />
+        </button>
+
+        <!-- Language Dropdown -->
+        <div class="relative">
+          <button
+            @click="langDropdownOpen = !langDropdownOpen"
+            class="inline-flex items-center space-x-1 text-xs sm:text-[13px] tracking-[0.15em] uppercase font-medium py-1.5 px-2 rounded-md transition-colors focus:outline-none"
+            :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
+            aria-label="Select language"
+          >
+            <span>{{ currentLocale.toUpperCase() }}</span>
+            <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="langDropdownOpen ? 'rotate-180' : ''" />
+          </button>
+
+          <transition
+            enter-active-class="transition duration-150 ease-out"
+            enter-from-class="opacity-0 -translate-y-1"
+            enter-to-class="opacity-100 translate-y-0"
+            leave-active-class="transition duration-100 ease-in"
+            leave-from-class="opacity-100 translate-y-0"
+            leave-to-class="opacity-0 -translate-y-1"
+          >
+            <div
+              v-if="langDropdownOpen"
+              @mouseleave="langDropdownOpen = false"
+              class="absolute left-0 mt-2 w-40 bg-[#FAF8F5] border border-[#E6DEC9] rounded-lg shadow-xl py-1.5 z-50 text-luxury-charcoal"
+            >
+              <button
+                v-for="lang in languages"
+                :key="lang.code"
+                @click="langDropdownOpen = false; switchLanguage(lang.code)"
+                class="w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-[#F4EFE6] transition-colors"
+                :class="lang.code === currentLocale ? 'font-semibold text-luxury-gold' : 'text-luxury-charcoal/80'"
+              >
+                <span>{{ lang.native_name }}</span>
+                <span class="text-[10px] uppercase tracking-wider opacity-60">{{ lang.code }}</span>
+              </button>
+            </div>
+          </transition>
+        </div>
+      </div>
 
       <!-- Center: Brand Logo -->
       <a href="#" class="flex items-center space-x-2.5 sm:space-x-3 group">
@@ -88,7 +133,7 @@ const navLinks = [
           href="#booking"
           class="inline-flex items-center justify-center px-4 sm:px-5 lg:px-6 py-2 sm:py-2.5 text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
         >
-          Book
+          {{ t('Book') }}
         </a>
       </div>
 
@@ -128,7 +173,7 @@ const navLinks = [
         <div class="flex flex-col space-y-6">
           <div class="pb-4 flex items-center justify-between border-b border-[#E6DEC9]">
             <div class="flex flex-col">
-              <span class="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-mono font-medium">Navigasi Resort</span>
+              <span class="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-mono font-medium">{{ t('Resort Navigation') }}</span>
               <span class="text-[10px] uppercase tracking-wider text-luxury-charcoal/50 mt-0.5">Ubud, Bali — Indonesia</span>
             </div>
             <button
@@ -148,7 +193,7 @@ const navLinks = [
               @click="mobileMenuOpen = false"
               class="py-4 text-xs sm:text-sm tracking-[0.2em] uppercase font-medium text-luxury-charcoal hover:text-luxury-gold transition-colors flex items-center justify-between group"
             >
-              <span class="group-hover:translate-x-1.5 transition-transform duration-300">{{ link.name }}</span>
+              <span class="group-hover:translate-x-1.5 transition-transform duration-300">{{ t(link.name) }}</span>
               <component :is="link.icon" class="w-4 h-4 text-luxury-gold/70 group-hover:text-luxury-gold transition-colors" />
             </a>
           </nav>
@@ -160,7 +205,7 @@ const navLinks = [
             @click="mobileMenuOpen = false"
             class="w-full text-center py-3.5 bg-luxury-gold text-luxury-charcoal uppercase tracking-[0.2em] text-xs font-semibold hover:bg-luxury-bronze hover:text-white transition-all shadow-sm"
           >
-            Book Your Stay
+            {{ t('Book Your Stay') }}
           </a>
         </div>
       </aside>

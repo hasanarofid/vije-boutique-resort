@@ -10,14 +10,22 @@ use App\Http\Controllers\Admin\UtmTrackingController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\FinanceController;
+use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-// Landing Page & Public Legal Compliance Pages (Vije Boutique Resort)
+// Landing Page & Multi-Language Switcher (Kempinski Style: /en, /fr, /zh)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/lang/{code}', function (string $code) {
+    session(['locale' => $code]);
+    return redirect('/' . $code . '/');
+})->where('code', '[a-z]{2}(-[a-z]{2})?')->name('locale.switch');
+Route::get('/{locale}', [HomeController::class, 'index'])
+    ->where('locale', 'en|fr|zh|id|ja|de|es|ar|ko|ru')
+    ->name('home.locale');
 Route::post('/bookings', [GuestBookingController::class, 'store'])->name('guest.bookings.store');
 
 Route::get('/terms', function () {
@@ -108,6 +116,11 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
     Route::resource('pages', PageController::class)->except(['show']);
     Route::get('/finance', [FinanceController::class, 'index'])->name('finance.index');
     Route::get('/utm-tracking', [UtmTrackingController::class, 'index'])->name('utm-tracking.index');
+    Route::get('/languages', [LanguageController::class, 'index'])->name('languages.index');
+    Route::post('/languages', [LanguageController::class, 'store'])->name('languages.store');
+    Route::patch('/languages/{language}/toggle', [LanguageController::class, 'toggle'])->name('languages.toggle');
+    Route::patch('/languages/{language}/default', [LanguageController::class, 'setDefault'])->name('languages.default');
+    Route::delete('/languages/{language}', [LanguageController::class, 'destroy'])->name('languages.destroy');
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');

@@ -15,8 +15,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Seed Roles and Permissions
+        // 1. Seed Roles, Permissions & Languages
         $this->call(RoleAndPermissionSeeder::class);
+        $this->call(LanguageSeeder::class);
 
         // 2. Seed Default Super Admin User
         $superAdmin = User::updateOrCreate(

@@ -29,8 +29,26 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $locale = app()->getLocale();
+        $langPath = lang_path("{$locale}.json");
+        $translations = file_exists($langPath) ? (json_decode(file_get_contents($langPath), true) ?? []) : [];
+
+        $languages = [];
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('languages')) {
+                $languages = \App\Models\Language::where('is_active', true)
+                    ->orderBy('sort_order')
+                    ->get(['code', 'name', 'native_name', 'is_default']);
+            }
+        } catch (\Throwable) {
+            $languages = [];
+        }
+
         return [
             ...parent::share($request),
+            'locale' => $locale,
+            'languages' => $languages,
+            'translations' => $translations,
             'auth' => [
                 'user' => $request->user(),
             ],
