@@ -3,6 +3,7 @@ import { ref, onMounted, computed } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { getVideoEmbedUrl } from '@/utils/videoEmbed';
+import RichTextEditor from '@/Components/Admin/RichTextEditor.vue';
 import { ArrowLeft, Bold, Italic, Underline, List, ListOrdered, Quote, Link2, Image as ImageIcon } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -14,6 +15,26 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  languages: {
+    type: Array,
+    default: () => [
+      { code: 'en', name: 'English', native_name: 'English' },
+      { code: 'fr', name: 'French', native_name: 'Français' },
+      { code: 'zh', name: 'Chinese', native_name: '中文' },
+    ],
+  },
+});
+
+const activeLang = ref('en');
+const initialTranslations = {};
+(props.languages || []).forEach((l) => {
+  if (l.code !== 'en') {
+    const existing = props.post?.translations?.[l.code] || {};
+    initialTranslations[l.code] = {
+      title: existing.title || '',
+      content: existing.content || '',
+    };
+  }
 });
 
 const isEditing = !!props.post;
@@ -58,6 +79,7 @@ const form = useForm({
   meta_description: props.post?.meta_description || '',
   featured_image: null,
   video_url: props.post?.video_url || '',
+  translations: initialTranslations,
 });
 
 const videoEmbedUrl = computed(() => getVideoEmbedUrl(form.video_url));
@@ -126,9 +148,34 @@ const submit = () => {
 
       <form @submit.prevent="submit" class="space-y-6">
         <div class="bg-white rounded-2xl p-6 md:p-8 border border-[#E6DEC9] space-y-5">
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Judul Artikel</label>
-            <input v-model="form.title" type="text" required placeholder="Contoh: Menemukan Ketenangan di Lembah Ubud" class="w-full rounded-xl border-[#D9CEB2] text-base font-serif focus:border-[#C5A059] focus:ring-[#C5A059]" />
+          <!-- Language Tabs (EN Default + Auto/Manual Translations) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DEC9] pb-3">
+            <div class="flex flex-wrap gap-2">
+              <button
+                v-for="lang in languages"
+                :key="lang.code"
+                type="button"
+                @click="activeLang = lang.code"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-colors"
+                :class="activeLang === lang.code
+                  ? 'bg-[#1C2826] text-[#C5A059] border-[#1C2826]'
+                  : 'bg-[#FAF8F5] text-[#1C2826]/70 border-[#E6DEC9] hover:border-[#C5A059]'"
+              >
+                {{ lang.code.toUpperCase() }} — {{ lang.native_name }}
+              </button>
+            </div>
+            <span v-if="activeLang !== 'en'" class="text-[11px] text-[#1C2826]/60 italic">
+              Kosongkan jika ingin auto-translate otomatis dari EN saat disimpan.
+            </span>
+          </div>
+
+          <div v-if="activeLang === 'en'">
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Judul Artikel (EN Default)</label>
+            <input v-model="form.title" type="text" required placeholder="Contoh: Morning Serenity in Ubud" class="w-full rounded-xl border-[#D9CEB2] text-base font-serif focus:border-[#C5A059] focus:ring-[#C5A059]" />
+          </div>
+          <div v-else>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Judul Artikel ({{ activeLang.toUpperCase() }})</label>
+            <input v-model="form.translations[activeLang].title" type="text" placeholder="Kosongkan untuk auto-translate..." class="w-full rounded-xl border-[#D9CEB2] text-base font-serif focus:border-[#C5A059] focus:ring-[#C5A059]" />
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -191,8 +238,8 @@ const submit = () => {
           </div>
 
           <!-- Blogger-style Free WYSIWYG Rich Text Editor -->
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Konten Artikel</label>
+          <div v-show="activeLang === 'en'">
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">Konten Artikel (EN Default)</label>
             <div class="border border-[#D9CEB2] rounded-xl overflow-hidden bg-white">
               <div class="flex flex-wrap items-center gap-1 p-2 bg-[#FAF8F5] border-b border-[#E6DEC9]">
                 <button type="button" @click="execCmd('bold')" class="p-2 rounded-lg hover:bg-[#E6DEC9]/60" title="Bold"><Bold class="w-4 h-4" /></button>
@@ -217,6 +264,14 @@ const submit = () => {
                 class="min-h-[320px] p-5 text-sm leading-relaxed text-[#222222] focus:outline-none prose max-w-none"
               ></div>
             </div>
+          </div>
+
+          <!-- Translation Rich Text Editor for Non-EN Languages -->
+          <div v-if="activeLang !== 'en' && form.translations[activeLang]">
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1.5">
+              Konten Artikel ({{ activeLang.toUpperCase() }})
+            </label>
+            <RichTextEditor v-model="form.translations[activeLang].content" min-height="320px" />
           </div>
         </div>
 

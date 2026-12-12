@@ -24,8 +24,9 @@ class EditorialPageController extends Controller
 
         $locale = app()->getLocale();
         if ($locale !== 'en') {
-            $post->title = TranslationService::translateText($post->title, $locale);
-            $post->content = TranslationService::translateText($post->content, $locale);
+            $stored = $post->translations[$locale] ?? [];
+            $post->title = !empty($stored['title']) ? $stored['title'] : TranslationService::translateText($post->title, $locale);
+            $post->content = !empty($stored['content']) ? $stored['content'] : TranslationService::translateText($post->content, $locale);
             if ($post->category) {
                 $post->category->name = TranslationService::translateText($post->category->name, $locale);
             }
@@ -102,7 +103,8 @@ class EditorialPageController extends Controller
 
         if ($locale !== 'en' && $posts instanceof \Illuminate\Support\Collection) {
             $posts->transform(function ($post) use ($locale) {
-                $post->title = TranslationService::translateText($post->title, $locale);
+                $stored = $post->translations[$locale] ?? [];
+                $post->title = !empty($stored['title']) ? $stored['title'] : TranslationService::translateText($post->title, $locale);
                 if ($post->category) {
                     $post->category->name = TranslationService::translateText($post->category->name, $locale);
                 }

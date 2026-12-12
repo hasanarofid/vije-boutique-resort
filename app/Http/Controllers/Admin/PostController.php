@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Language;
 use App\Models\Post;
+use App\Services\TranslationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -29,7 +31,8 @@ class PostController extends Controller
     public function create()
     {
         return Inertia::render('Admin/Posts/CreateEdit', [
-            'categories' => Category::all()
+            'categories' => Category::all(),
+            'languages' => Language::where('is_active', true)->orderBy('sort_order')->get(['code', 'name', 'native_name']),
         ]);
     }
 
@@ -46,6 +49,7 @@ class PostController extends Controller
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
             'status' => 'required|in:draft,published',
             'is_featured' => 'required|boolean',
+            'translations' => 'nullable|array',
         ]);
 
         $validated['slug'] = Str::slug($validated['slug']);
@@ -53,6 +57,12 @@ class PostController extends Controller
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('posts', 'public');
         }
+
+        $validated['translations'] = $this->buildTranslations(
+            $validated['title'],
+            $validated['content'],
+            $request->input('translations', [])
+        );
 
         Post::create($validated);
 
@@ -66,7 +76,8 @@ class PostController extends Controller
     {
         return Inertia::render('Admin/Posts/CreateEdit', [
             'post' => $post,
-            'categories' => Category::all()
+            'categories' => Category::all(),
+            'languages' => Language::where('is_active', true)->orderBy('sort_order')->get(['code', 'name', 'native_name']),
         ]);
     }
 
@@ -85,6 +96,7 @@ class PostController extends Controller
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
             'status' => 'required|in:draft,published',
             'is_featured' => 'required|boolean',
+            'translations' => 'nullable|array',
         ]);
 
         $validated['slug'] = Str::slug($validated['slug']);
@@ -100,9 +112,38 @@ class PostController extends Controller
             unset($validated['image']);
         }
 
+        $validated['translations'] = $this->buildTranslations(
+            $validated['title'],
+            $validated['content'],
+            $request->input('translations', [])
+        );
+
         $post->update($validated);
 
         return redirect()->route('admin.posts.index')->with('success', 'Postingan berhasil diperbarui.');
+    }
+
+    /**
+     * Preserve manual translations or auto-generate missing ones for active languages.
+     */
+    protected function buildTranslations(string $title, string $content, array $inputTranslations): array
+    {
+        $result = [];
+        $activeCodes = Language::where('is_active', true)
+            ->where('code', '!=', 'en')
+            ->pluck('code');
+
+        foreach ($activeCodes as $code) {
+            $manualTitle = trim((string) ($inputTranslations[$code]['title'] ?? ''));
+            $manualContent = trim((string) ($inputTranslations[$code]['content'] ?? ''));
+
+            $result[$code] = [
+                'title' => $manualTitle !== '' ? $manualTitle : TranslationService::translateText($title, $code),
+                'content' => $manualContent !== '' ? $manualContent : TranslationService::translateText($content, $code),
+            ];
+        }
+
+        return $result;
     }
 
     /**

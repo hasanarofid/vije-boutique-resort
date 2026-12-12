@@ -15,11 +15,13 @@ class Post extends Model
         'content',
         'image',
         'status',
-        'is_featured'
+        'is_featured',
+        'translations',
     ];
 
     protected $casts = [
         'is_featured' => 'boolean',
+        'translations' => 'array',
     ];
 
     protected $appends = ['image_url'];
