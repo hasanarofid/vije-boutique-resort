@@ -11,12 +11,17 @@ class NavigationMenu extends Model
     protected $fillable = [
         'parent_id',
         'title',
+        'subtitle',
         'url',
+        'blocks',
+        'is_layout_locked',
         'is_active',
         'sort_order',
     ];
 
     protected $casts = [
+        'blocks' => 'array',
+        'is_layout_locked' => 'boolean',
         'is_active' => 'boolean',
     ];
 

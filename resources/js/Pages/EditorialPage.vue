@@ -2,6 +2,8 @@
 import { onMounted, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useAlaricBooking, pushDataLayer } from '@/composables/useAlaricBooking';
+import { getVideoEmbedUrl } from '@/utils/videoEmbed';
+import LuxuryNavbar from '@/Components/Hotel/LuxuryNavbar.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 
 const props = defineProps({
@@ -51,37 +53,11 @@ const handleBookClick = () => {
     <Head :title="`${pageData.title} — Vije Boutique Resort`" />
 
     <div class="min-h-screen bg-[#FAF8F5] text-[#1C2826] flex flex-col font-sans">
-        <!-- Quiet Luxury Top Navigation -->
-        <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6DEC9]">
-            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-                <Link href="/" class="font-serif text-2xl tracking-[0.18em] uppercase text-[#1C2826]">
-                    VIJE
-                </Link>
-
-                <nav class="hidden lg:flex items-center gap-8 text-xs tracking-[0.16em] uppercase text-[#2B3023]">
-                    <Link href="/overview/our-heritage" class="hover:text-[#C5A059] transition-colors duration-300">Overview</Link>
-                    <Link href="/overview/news-stories" class="hover:text-[#C5A059] transition-colors duration-300">News &amp; Stories</Link>
-                    <Link href="/offers/romantic-escape" class="hover:text-[#C5A059] transition-colors duration-300">Exclusive Offers</Link>
-                    <Link href="/suites-villas/suite-garden-view" class="hover:text-[#C5A059] transition-colors duration-300">Suites &amp; Villas</Link>
-                    <Link href="/restaurant/menu" class="hover:text-[#C5A059] transition-colors duration-300">Restaurant</Link>
-                    <Link href="/wellness/spa" class="hover:text-[#C5A059] transition-colors duration-300">Wellness</Link>
-                    <Link href="/experiences/curate-your-stay" class="hover:text-[#C5A059] transition-colors duration-300">Experiences</Link>
-                </nav>
-
-                <a
-                    :href="bookingHref"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click="handleBookClick"
-                    class="px-6 py-2.5 bg-[#1C2826] text-[#FAF8F5] text-xs tracking-[0.18em] uppercase hover:bg-[#C5A059] hover:text-[#1C2826] transition-all duration-500"
-                >
-                    Book Now
-                </a>
-            </div>
-        </header>
+        <!-- Unified Front-Page Header -->
+        <LuxuryNavbar :solid="true" />
 
         <!-- Editorial Hero & Storytelling -->
-        <main class="flex-1">
+        <main class="flex-1 pt-20">
             <section class="max-w-5xl mx-auto px-6 py-20 md:py-28 text-center">
                 <p class="text-xs tracking-[0.25em] uppercase text-[#C5A059] mb-4">
                     {{ pageData.category }}
@@ -116,6 +92,29 @@ const handleBookClick = () => {
                         Return Home
                     </Link>
                 </div>
+            </section>
+
+            <!-- Dynamic WordPress-like Content Blocks -->
+            <section v-if="pageData.blocks && pageData.blocks.length > 0" class="max-w-4xl mx-auto px-6 pb-20 space-y-10">
+                <template v-for="blk in pageData.blocks" :key="blk.id">
+                    <div v-if="blk.type === 'text'" class="bg-white border border-[#E6DEC9] p-8 md:p-10 space-y-3">
+                        <h2 v-if="blk.heading" class="font-serif text-2xl md:text-3xl text-[#1C2826] font-light">{{ blk.heading }}</h2>
+                        <p class="text-sm md:text-base text-[#1C2826]/80 leading-relaxed whitespace-pre-line">{{ blk.body }}</p>
+                    </div>
+
+                    <figure v-else-if="blk.type === 'image'" class="space-y-2.5">
+                        <img v-if="blk.url" :src="blk.url" :alt="blk.caption || pageData.title" class="w-full max-h-[520px] object-cover border border-[#E6DEC9]" />
+                        <figcaption v-if="blk.caption" class="text-xs text-center text-[#1C2826]/60 italic">{{ blk.caption }}</figcaption>
+                    </figure>
+
+                    <div v-else-if="blk.type === 'video'" class="space-y-2.5">
+                        <div v-if="getVideoEmbedUrl(blk.url)" class="aspect-video w-full overflow-hidden border border-[#E6DEC9] bg-black">
+                            <iframe :src="getVideoEmbedUrl(blk.url)" class="w-full h-full" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                        </div>
+                        <video v-else-if="blk.url" :src="blk.url" controls class="w-full max-h-[520px] border border-[#E6DEC9]"></video>
+                        <p v-if="blk.caption" class="text-xs text-center text-[#1C2826]/60 italic">{{ blk.caption }}</p>
+                    </div>
+                </template>
             </section>
 
             <!-- Published Articles Grid (News & Stories) -->

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\NavigationMenu;
 use App\Models\Post;
 use App\Services\TranslationService;
 use Illuminate\Http\Request;
@@ -33,17 +34,52 @@ class EditorialPageController extends Controller
         $path = trim(implode('/', array_filter([$category, $slug, $subslug])), '/');
         $pages = $this->getPageCatalog();
 
-        if (!isset($pages[$path])) {
+        $menuRecord = NavigationMenu::where('url', '/' . $path)
+            ->where('is_active', true)
+            ->with('parent')
+            ->first();
+
+        if (!isset($pages[$path]) && !$menuRecord) {
             abort(404);
         }
 
-        $pageData = $pages[$path];
+        $pageData = $pages[$path] ?? [
+            'category' => $menuRecord->parent?->title ?? 'Vije Boutique Resort',
+            'title' => $menuRecord->title,
+            'subtitle' => $menuRecord->subtitle ?: "Discover {$menuRecord->title} at Vije Boutique Resort, Ubud — Bali.",
+            'description' => '',
+            'event' => 'view_page',
+            'cta_label' => 'Reserve Your Stay',
+        ];
+
+        if ($menuRecord) {
+            $pageData['title'] = $menuRecord->title;
+            if ($menuRecord->subtitle) {
+                $pageData['subtitle'] = $menuRecord->subtitle;
+            }
+            $pageData['blocks'] = $menuRecord->blocks ?? [];
+        }
+
         $locale = app()->getLocale();
         if ($locale !== 'en') {
             foreach (['category', 'title', 'subtitle', 'description', 'cta_label'] as $field) {
                 if (!empty($pageData[$field])) {
                     $pageData[$field] = TranslationService::translateText($pageData[$field], $locale);
                 }
+            }
+            if (!empty($pageData['blocks']) && is_array($pageData['blocks'])) {
+                $pageData['blocks'] = array_map(function ($blk) use ($locale) {
+                    if (!empty($blk['heading'])) {
+                        $blk['heading'] = TranslationService::translateText($blk['heading'], $locale);
+                    }
+                    if (!empty($blk['body'])) {
+                        $blk['body'] = TranslationService::translateText($blk['body'], $locale);
+                    }
+                    if (!empty($blk['caption'])) {
+                        $blk['caption'] = TranslationService::translateText($blk['caption'], $locale);
+                    }
+                    return $blk;
+                }, $pageData['blocks']);
             }
         }
 

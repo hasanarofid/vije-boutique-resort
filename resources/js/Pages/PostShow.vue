@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
 import { getVideoEmbedUrl } from '@/utils/videoEmbed';
+import LuxuryNavbar from '@/Components/Hotel/LuxuryNavbar.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 
 const props = defineProps({
@@ -29,22 +30,9 @@ const videoEmbedUrl = computed(() => getVideoEmbedUrl(props.post.video_url));
   </Head>
 
   <div class="min-h-screen bg-[#FAF8F5] text-[#1C2826] flex flex-col font-sans">
-    <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6DEC9]">
-      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" class="font-serif text-2xl tracking-[0.18em] uppercase text-[#1C2826]">VIJE</Link>
-        <a
-          :href="getBookingHref()"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="trackBookNow(`/overview/news-stories/${post.slug}`, post.title)"
-          class="px-6 py-2.5 bg-[#1C2826] text-[#FAF8F5] text-xs tracking-[0.18em] uppercase hover:bg-[#C5A059] hover:text-[#1C2826] transition-all duration-500"
-        >
-          Book Now
-        </a>
-      </div>
-    </header>
+    <LuxuryNavbar :solid="true" />
 
-    <main class="flex-1 max-w-4xl mx-auto px-6 py-16 md:py-24 w-full">
+    <main class="flex-1 max-w-4xl mx-auto px-6 pt-28 pb-20 w-full">
       <p class="text-xs tracking-[0.25em] uppercase text-[#C5A059] mb-3">
         {{ post.category?.name || 'News & Stories' }}
       </p>

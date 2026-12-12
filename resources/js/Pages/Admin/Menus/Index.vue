@@ -1,6 +1,6 @@
 <script setup>
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
 
 const props = defineProps({
   mainMenus: Array,
@@ -114,10 +114,19 @@ const deleteSubMenu = (id) => {
               class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#FAF8F5]/50"
             >
               <div class="min-w-0">
-                <p class="text-sm font-medium text-[#1C2826] truncate">{{ sub.title }}</p>
+                <p class="text-sm font-medium text-[#1C2826] truncate">
+                  {{ sub.title }}
+                  <span v-if="sub.is_layout_locked" class="ml-1 text-[10px] text-amber-700" title="Tata Letak Dikunci">🔒</span>
+                </p>
                 <p class="text-xs font-mono text-[#1C2826]/50 truncate">{{ sub.url }}</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
+                <Link
+                  :href="route('admin.menus.sub.edit', sub.id)"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#FAF8F5] border border-[#E6DEC9] text-[#1C2826] hover:border-[#C5A059]"
+                >
+                  Edit Halaman
+                </Link>
                 <button
                   @click="toggleSubMenu(sub)"
                   class="px-2.5 py-1 rounded-full text-[11px] font-medium border"

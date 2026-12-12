@@ -124,7 +124,9 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
     Route::delete('/languages/{language}', [LanguageController::class, 'destroy'])->name('languages.destroy');
     Route::get('/menus', [NavigationMenuController::class, 'index'])->name('menus.index');
     Route::post('/menus/sub', [NavigationMenuController::class, 'storeSubMenu'])->name('menus.sub.store');
+    Route::get('/menus/sub/{menu}/edit', [NavigationMenuController::class, 'editSubMenu'])->name('menus.sub.edit');
     Route::patch('/menus/sub/{menu}', [NavigationMenuController::class, 'updateSubMenu'])->name('menus.sub.update');
+    Route::patch('/menus/sub/{menu}/lock', [NavigationMenuController::class, 'toggleLock'])->name('menus.sub.lock');
     Route::delete('/menus/sub/{menu}', [NavigationMenuController::class, 'destroySubMenu'])->name('menus.sub.destroy');
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');

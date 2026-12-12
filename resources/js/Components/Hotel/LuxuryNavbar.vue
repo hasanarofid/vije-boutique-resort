@@ -7,8 +7,12 @@ import { useLocale } from '@/composables/useLocale';
 const { currentLocale, languages, t, switchLanguage } = useLocale();
 const langDropdownOpen = ref(false);
 
-defineProps({
-  user: Object
+const props = defineProps({
+  user: Object,
+  solid: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const isScrolled = ref(false);
@@ -22,8 +26,25 @@ const handleScroll = () => {
   }
 };
 
+const currentPath = computed(() => {
+  if (typeof window !== 'undefined') {
+    return window.location.pathname.replace(/\/$/, '') || '/';
+  }
+  return '/';
+});
+
+const isSubActive = (url) => {
+  if (!url) return false;
+  const cleanUrl = url.replace(/\/$/, '');
+  return currentPath.value === cleanUrl || currentPath.value.startsWith(cleanUrl + '/');
+};
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll);
+  const activeParent = drawerMenus.value.find((m) => m.children?.some((s) => isSubActive(s.url)));
+  if (activeParent) {
+    openMenuId.value = activeParent.id;
+  }
 });
 
 onUnmounted(() => {
@@ -111,7 +132,7 @@ const drawerMenus = computed(() => {
   <header 
     :class="[
       'fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-sans',
-      (isScrolled || mobileMenuOpen)
+      (isScrolled || mobileMenuOpen || props.solid)
         ? 'bg-[#FAF8F5] md:bg-luxury-offwhite/95 md:backdrop-blur-md border-b border-luxury-sand/50 py-3.5 sm:py-4 shadow-sm text-luxury-charcoal' 
         : 'bg-gradient-to-b from-black/70 via-black/30 to-transparent py-5 sm:py-6 text-white'
     ]"
@@ -122,7 +143,7 @@ const drawerMenus = computed(() => {
         <button 
           @click="mobileMenuOpen = !mobileMenuOpen"
           class="p-2 -ml-1 rounded-lg focus:outline-none transition-colors"
-          :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
+          :class="(isScrolled || mobileMenuOpen || props.solid) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
           aria-label="Toggle menu"
         >
           <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
@@ -134,7 +155,7 @@ const drawerMenus = computed(() => {
           <button
             @click="langDropdownOpen = !langDropdownOpen"
             class="inline-flex items-center space-x-1 text-xs sm:text-[13px] tracking-[0.15em] uppercase font-medium py-1.5 px-2 rounded-md transition-colors focus:outline-none"
-            :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
+            :class="(isScrolled || mobileMenuOpen || props.solid) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
             aria-label="Select language"
           >
             <span>{{ currentLocale.toUpperCase() }}</span>
@@ -170,23 +191,23 @@ const drawerMenus = computed(() => {
       </div>
 
       <!-- Center: Brand Logo -->
-      <a href="#" class="flex items-center space-x-2.5 sm:space-x-3 group">
+      <a href="/" class="flex items-center space-x-2.5 sm:space-x-3 group">
         <img 
           src="/images/vije-logo.webp" 
           alt="Vije Boutique Resort" 
           class="h-9 sm:h-10 lg:h-12 w-auto object-contain transition-all duration-300 group-hover:scale-105"
-          :class="(isScrolled || mobileMenuOpen) ? 'brightness-0 opacity-90' : 'brightness-100'"
+          :class="(isScrolled || mobileMenuOpen || props.solid) ? 'brightness-0 opacity-90' : 'brightness-100'"
         />
         <div class="flex flex-col">
           <span 
             class="font-serif text-lg sm:text-xl lg:text-2xl font-light tracking-widest uppercase transition-colors" 
-            :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-charcoal' : 'text-white'"
+            :class="(isScrolled || mobileMenuOpen || props.solid) ? 'text-luxury-charcoal' : 'text-white'"
           >
             Vije
           </span>
           <span 
             class="text-[7.5px] sm:text-[8px] lg:text-[9px] uppercase tracking-[0.3em] font-medium transition-colors" 
-            :class="(isScrolled || mobileMenuOpen) ? 'text-luxury-gold' : 'text-luxury-sand'"
+            :class="(isScrolled || mobileMenuOpen || props.solid) ? 'text-luxury-gold' : 'text-luxury-sand'"
           >
             Boutique Resort
           </span>
@@ -276,9 +297,13 @@ const drawerMenus = computed(() => {
                   :key="sub.id"
                   :href="sub.url"
                   @click="mobileMenuOpen = false"
-                  class="py-1.5 text-xs tracking-[0.12em] text-luxury-charcoal/80 hover:text-luxury-gold hover:translate-x-1 transition-all"
+                  class="py-1.5 px-2.5 rounded-md text-xs tracking-[0.12em] transition-all flex items-center justify-between"
+                  :class="isSubActive(sub.url)
+                    ? 'bg-[#C5A059]/15 text-[#C5A059] font-semibold'
+                    : 'text-luxury-charcoal/80 hover:text-luxury-gold hover:translate-x-1'"
                 >
-                  {{ sub.title }}
+                  <span>{{ sub.title }}</span>
+                  <span v-if="isSubActive(sub.url)" class="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
                 </a>
               </div>
             </div>
