@@ -1,5 +1,8 @@
 <script setup>
 import { Check, ArrowRight, Maximize2, Users, BedDouble, Wifi, Sparkles } from 'lucide-vue-next';
+import { useLocale } from '@/composables/useLocale';
+
+const { t } = useLocale();
 
 defineProps({
   villas: {
@@ -16,14 +19,14 @@ defineProps({
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-20">
         <span class="text-xs uppercase tracking-[0.3em] text-luxury-gold font-medium block mb-3">
-          SANCTUARIES OF TIMELINESS
+          {{ t('SANCTUARIES OF TIMELINESS') }}
         </span>
         <h2 class="font-serif text-4xl lg:text-5xl font-light tracking-wide text-luxury-charcoal mb-6">
-          Suites & Private Villas
+          {{ t('Suites & Private Villas') }}
         </h2>
         <div class="w-16 h-[1px] bg-luxury-gold/50 mx-auto mb-6"></div>
         <p class="text-luxury-charcoal/70 text-sm lg:text-base leading-relaxed font-light">
-          Each residence is crafted with organic stone, teak wood, and natural light — blending seamlessly into the lush greenery and calming ocean breezes of Bali.
+          {{ t('Villas Subtitle') }}
         </p>
       </div>
 

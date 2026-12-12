@@ -196,7 +196,7 @@ const testimonials = [
         
         <div class="space-y-6">
           <p class="font-serif text-2xl md:text-3xl text-luxury-charcoal font-light italic leading-relaxed">
-            "{{ testimonials[0].quote }}"
+            "{{ t(testimonials[0].quote) }}"
           </p>
           <div>
             <span class="font-serif text-lg text-luxury-charcoal font-medium block">{{ testimonials[0].author }}</span>

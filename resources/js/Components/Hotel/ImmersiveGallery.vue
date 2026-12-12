@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from 'vue';
 import { Maximize2, X } from 'lucide-vue-next';
+import { useLocale } from '@/composables/useLocale';
+
+const { t } = useLocale();
 
 const galleryImages = [
   {
@@ -58,10 +61,10 @@ const closeLightbox = () => {
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-16">
         <span class="text-xs uppercase tracking-[0.3em] text-luxury-gold font-medium block mb-3">
-          EDITORIAL IMPRESSIONS
+          {{ t('EDITORIAL IMPRESSIONS') }}
         </span>
         <h2 class="font-serif text-4xl lg:text-5xl font-light tracking-wide text-luxury-charcoal mb-4">
-          Resort Gallery
+          {{ t('Resort Gallery') }}
         </h2>
         <div class="w-16 h-[1px] bg-luxury-gold/50 mx-auto"></div>
       </div>

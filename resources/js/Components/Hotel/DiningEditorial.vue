@@ -1,5 +1,8 @@
 <script setup>
 import { Utensils, Coffee, Wine, Clock } from 'lucide-vue-next';
+import { useLocale } from '@/composables/useLocale';
+
+const { t } = useLocale();
 
 const diningVenues = [
   {
@@ -30,14 +33,14 @@ const diningVenues = [
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-20">
         <span class="text-xs uppercase tracking-[0.3em] text-luxury-gold font-medium block mb-3">
-          EPICUREAN EXCELLENCE
+          {{ t('EPICUREAN EXCELLENCE') }}
         </span>
         <h2 class="font-serif text-4xl lg:text-5xl font-light tracking-wide text-luxury-charcoal mb-6">
-          Culinary Experiences
+          {{ t('Culinary Experiences') }}
         </h2>
         <div class="w-16 h-[1px] bg-luxury-gold/50 mx-auto mb-6"></div>
         <p class="text-luxury-charcoal/70 text-sm lg:text-base leading-relaxed font-light">
-          From sunrise floating breakfasts to beachfront candlelit dinners, savor exceptional flavors inspired by Bali’s rich soil and ocean bounty.
+          {{ t('Dining Subtitle') }}
         </p>
       </div>
 
@@ -61,13 +64,13 @@ const diningVenues = [
           <div class="p-8 lg:p-10 flex-1 flex flex-col justify-between space-y-6">
             <div>
               <span class="text-[10px] uppercase tracking-[0.25em] text-luxury-gold font-semibold block mb-1">
-                {{ venue.tagline }}
+                {{ t(venue.tagline) }}
               </span>
               <h3 class="font-serif text-3xl font-light text-luxury-charcoal mb-4">
                 {{ venue.name }}
               </h3>
               <p class="text-luxury-charcoal/70 text-xs lg:text-sm leading-relaxed font-light">
-                {{ venue.desc }}
+                {{ t(venue.desc) }}
               </p>
             </div>
 

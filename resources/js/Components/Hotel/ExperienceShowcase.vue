@@ -1,5 +1,8 @@
 <script setup>
 import { Sparkles, Sun, Heart, Waves, Compass } from 'lucide-vue-next';
+import { useLocale } from '@/composables/useLocale';
+
+const { t } = useLocale();
 
 const experiences = [
   {
@@ -45,14 +48,14 @@ const experiences = [
       <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 pb-8 border-b border-luxury-sand/40">
         <div class="max-w-2xl">
           <span class="text-xs uppercase tracking-[0.3em] text-luxury-gold font-medium block mb-3">
-            BEYOND ACCOMMODATION
+            {{ t('BEYOND ACCOMMODATION') }}
           </span>
           <h2 class="font-serif text-4xl lg:text-5xl font-light tracking-wide text-luxury-charcoal">
-            Curated Resort Experiences
+            {{ t('Curated Resort Experiences') }}
           </h2>
         </div>
         <p class="text-luxury-charcoal/70 text-sm max-w-md mt-4 lg:mt-0 leading-relaxed font-light">
-          We invite you to experience the art of slow living through thoughtfully curated moments of luxury, wellness, and serenity.
+          {{ t('Experiences Subtitle') }}
         </p>
       </div>
 
@@ -72,23 +75,23 @@ const experiences = [
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60"></div>
             <div class="absolute top-4 left-4 bg-luxury-gold/90 text-luxury-charcoal px-3 py-1 text-[9px] uppercase tracking-[0.25em] font-semibold">
-              {{ item.category }}
+              {{ t(item.category) }}
             </div>
           </div>
 
           <div class="p-8 flex-1 flex flex-col justify-between space-y-4">
             <div>
               <h3 class="font-serif text-2xl text-luxury-charcoal font-light mb-3 group-hover:text-luxury-gold transition-colors">
-                {{ item.title }}
+                {{ t(item.title) }}
               </h3>
               <p class="text-luxury-charcoal/70 text-xs leading-relaxed font-light">
-                {{ item.desc }}
+                {{ t(item.desc) }}
               </p>
             </div>
 
             <div class="pt-4 border-t border-luxury-sand/30 flex items-center justify-between">
               <span class="text-[10px] uppercase tracking-[0.2em] font-medium text-luxury-gold">
-                Inquire Experience
+                {{ t('Inquire Experience') }}
               </span>
               <component :is="item.icon" class="w-4 h-4 text-luxury-gold" />
             </div>

@@ -1,8 +1,10 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import { useAlaricBooking, pushDataLayer } from '@/composables/useAlaricBooking';
+import { useLocale } from '@/composables/useLocale';
 
 const { getModifyHref } = useAlaricBooking();
+const { currentLocale, t } = useLocale();
 </script>
 
 <template>
@@ -10,42 +12,42 @@ const { getModifyHref } = useAlaricBooking();
     <div class="max-w-7xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 md:grid-cols-3 gap-12 text-xs tracking-[0.12em]">
       <!-- Column 1 -->
       <div class="flex flex-col gap-3.5 uppercase">
-        <Link href="/overview/news-stories" class="hover:text-[#C5A059] transition-colors">What's New?</Link>
-        <Link href="/overview/our-heritage" class="hover:text-[#C5A059] transition-colors">Our Heritage</Link>
-        <Link href="/getting-here" class="hover:text-[#C5A059] transition-colors">Getting Here</Link>
-        <Link href="/contact-us" class="hover:text-[#C5A059] transition-colors">Contact Us</Link>
+        <Link :href="`/${currentLocale}/overview/news-stories`" class="hover:text-[#C5A059] transition-colors">{{ t("What's New?") }}</Link>
+        <Link :href="`/${currentLocale}/overview/our-heritage`" class="hover:text-[#C5A059] transition-colors">{{ t('Our Heritage') }}</Link>
+        <Link :href="`/${currentLocale}/getting-here`" class="hover:text-[#C5A059] transition-colors">{{ t('Getting Here') }}</Link>
+        <Link :href="`/${currentLocale}/contact-us`" class="hover:text-[#C5A059] transition-colors">{{ t('Contact Us') }}</Link>
       </div>
 
       <!-- Column 2 -->
       <div class="flex flex-col gap-3.5 uppercase">
-        <Link href="/price-match-promise" class="hover:text-[#C5A059] transition-colors">Price Match Promise</Link>
+        <Link :href="`/${currentLocale}/price-match-promise`" class="hover:text-[#C5A059] transition-colors">{{ t('Price Match Promise') }}</Link>
         <a
           :href="getModifyHref()"
           target="_blank"
           rel="noopener noreferrer"
           class="text-[#C5A059] hover:underline"
         >
-          Modify or cancel your booking
+          {{ t('Modify or cancel your booking') }}
         </a>
-        <Link href="/careers" class="hover:text-[#C5A059] transition-colors">Careers</Link>
+        <Link :href="`/${currentLocale}/careers`" class="hover:text-[#C5A059] transition-colors">{{ t('Careers') }}</Link>
       </div>
 
       <!-- Column 3: Email Subscription & Social Media -->
       <div class="space-y-5">
         <div>
-          <p class="uppercase text-[#C5A059] mb-2 font-medium">Email Subscription</p>
+          <p class="uppercase text-[#C5A059] mb-2 font-medium">{{ t('Email Subscription') }}</p>
           <p class="text-[#FAF8F5]/65 normal-case tracking-normal mb-3">
-            {{ $page.props.footer?.newsletter_title || 'Receive quiet stories and seasonal privileges.' }}
+            {{ t($page.props.footer?.newsletter_title || 'Receive quiet stories and seasonal privileges.') }}
           </p>
           <form @submit.prevent="pushDataLayer('submit_newsletter', { page: 'home' })" class="flex gap-2">
             <input
               type="email"
               required
-              placeholder="Your email address"
+              :placeholder="t('Your email address')"
               class="flex-1 bg-[#121212] border border-[#2B3023] rounded-lg px-3 py-2.5 text-xs text-[#FAF8F5] placeholder-[#FAF8F5]/40 focus:outline-none focus:border-[#C5A059]"
             />
             <button type="submit" class="px-5 py-2.5 bg-[#C5A059] text-[#1C2826] uppercase tracking-wider text-[11px] font-semibold rounded-lg hover:bg-[#D9CEB2] transition-colors">
-              Join
+              {{ t('Join') }}
             </button>
           </form>
         </div>
