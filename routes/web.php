@@ -18,8 +18,12 @@ use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-// Landing Page & Multi-Language Switcher (Kempinski Style: /en, /fr, /zh)
-Route::get('/', [HomeController::class, 'index'])->name('home');
+// Landing Page & Multi-Language Switcher (Kempinski Style: auto-redirect / -> /en/ while preserving UTM query params)
+Route::get('/', function (\Illuminate\Http\Request $request) {
+    $locale = app()->getLocale() ?: 'en';
+    $qs = $request->getQueryString();
+    return redirect('/' . $locale . ($qs ? '?' . $qs : ''));
+})->name('home');
 Route::get('/lang/{code}', function (\Illuminate\Http\Request $request, string $code) {
     session(['locale' => $code]);
     $redirect = $request->query('redirect');
