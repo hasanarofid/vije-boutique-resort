@@ -2,8 +2,10 @@
 import { ref, computed } from 'vue';
 import { Calendar, Users, Home, Search, ArrowRight, User, Mail, Phone, CreditCard, Sparkles, MessageSquare } from 'lucide-vue-next';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
+import { useLocale } from '@/composables/useLocale';
 
 const { getBookingHref, trackBookNow } = useAlaricBooking();
+const { t } = useLocale();
 
 const props = defineProps({
   rooms: {
@@ -92,8 +94,8 @@ const handleBookingSubmit = () => {
             <Sparkles class="w-3.5 h-3.5" />
             <span>Direct Reservation Channel</span>
           </div>
-          <h3 class="font-serif text-2xl lg:text-3xl text-[#1C2826]">Reservasi Langsung Resort</h3>
-          <p class="text-xs text-[#1C2826]/70 font-light mt-0.5">Dapatkan jaminan tarif terbaik tanpa komisi pihak ketiga</p>
+          <h3 class="font-serif text-2xl lg:text-3xl text-[#1C2826]">{{ t('Reservasi Langsung Resort') }}</h3>
+          <p class="text-xs text-[#1C2826]/70 font-light mt-0.5">{{ t('Best Rate Guarantee') }}</p>
         </div>
 
         <div v-if="selectedRoom" class="text-left sm:text-right bg-[#F4EFE6] px-4 py-2.5 rounded-2xl border border-[#E6DEC9]">

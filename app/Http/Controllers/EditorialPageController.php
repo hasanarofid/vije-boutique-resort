@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Services\TranslationService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -37,6 +38,15 @@ class EditorialPageController extends Controller
         }
 
         $pageData = $pages[$path];
+        $locale = app()->getLocale();
+        if ($locale !== 'en') {
+            foreach (['category', 'title', 'subtitle', 'description', 'cta_label'] as $field) {
+                if (!empty($pageData[$field])) {
+                    $pageData[$field] = TranslationService::translateText($pageData[$field], $locale);
+                }
+            }
+        }
+
         $posts = $path === 'overview/news-stories'
             ? Post::with('category')->where('status', 'published')->latest()->get()
             : [];

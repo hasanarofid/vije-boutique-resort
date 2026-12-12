@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Room;
 use App\Models\Setting;
+use App\Services\TranslationService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -14,6 +15,7 @@ class HomeController extends Controller
      */
     public function index()
     {
+        $locale = app()->getLocale();
         $settings = [
             'site_name' => 'Vije Boutique Resort',
             'site_description' => 'Quiet Luxury Boutique Resort in Bali with Exclusive Suites, Private Pool Villas, and Direct Booking Engine',
@@ -21,6 +23,13 @@ class HomeController extends Controller
         ];
 
         $rooms = Room::where('is_available', true)->get();
+
+        if ($locale !== 'en') {
+            $rooms->transform(function ($room) use ($locale) {
+                $room->description = TranslationService::translateText($room->description, $locale);
+                return $room;
+            });
+        }
 
         return Inertia::render('Welcome', [
             'settings' => $settings,

@@ -120,34 +120,34 @@ const testimonials = [
     <!-- 2. Editorial Introduction Section -->
     <section id="about" class="py-24 lg:py-32 px-6 lg:px-12 max-w-6xl mx-auto text-center">
       <span class="text-xs uppercase tracking-[0.35em] text-luxury-bronze font-medium block mb-3">
-        SANCTUARY OF CALM
+        {{ t('SANCTUARY OF CALM') }}
       </span>
       <h2 class="font-serif text-3xl md:text-5xl lg:text-6xl text-luxury-charcoal font-light leading-tight mb-8">
-        An intimate retreat designed for those who appreciate the beauty of slow living.
+        {{ t('Intro Heading') }}
       </h2>
       <div class="w-16 h-[1px] bg-luxury-gold/50 mx-auto mb-10"></div>
       <p class="text-luxury-charcoal/80 text-sm md:text-base lg:text-lg max-w-3xl mx-auto font-light leading-relaxed mb-16">
-        Nestled along Bali’s tranquil coast, Vije Boutique Resort marries traditional Balinese craftsmanship with understated contemporary luxury. Every suite and villa is oriented toward nature, offering sweeping sea vistas, lush tropical gardens, and complete privacy.
+        {{ t('Intro Body') }}
       </p>
 
       <!-- Grid Highlights -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
         <div class="p-8 border border-luxury-sand/60 bg-white/50 backdrop-blur-sm space-y-3">
           <div class="w-10 h-10 rounded-full bg-luxury-ivory border border-luxury-sand flex items-center justify-center text-luxury-gold font-serif text-lg">01</div>
-          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">Bespoke Butler Service</h3>
-          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">Dedicated 24-hour personal butler attending to your every preference with quiet discretion.</p>
+          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">{{ t('Bespoke Butler Service') }}</h3>
+          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">{{ t('Bespoke Butler Desc') }}</p>
         </div>
 
         <div class="p-8 border border-luxury-sand/60 bg-white/50 backdrop-blur-sm space-y-3">
           <div class="w-10 h-10 rounded-full bg-luxury-ivory border border-luxury-sand flex items-center justify-center text-luxury-gold font-serif text-lg">02</div>
-          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">Private Ocean Plunge Pools</h3>
-          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">Each sanctuary features an exclusive infinity plunge pool gazing onto sunset horizon.</p>
+          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">{{ t('Private Ocean Plunge Pools') }}</h3>
+          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">{{ t('Private Ocean Desc') }}</p>
         </div>
 
         <div class="p-8 border border-luxury-sand/60 bg-white/50 backdrop-blur-sm space-y-3">
           <div class="w-10 h-10 rounded-full bg-luxury-ivory border border-luxury-sand flex items-center justify-center text-luxury-gold font-serif text-lg">03</div>
-          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">Organic Architecture</h3>
-          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">Hand-carved teak, local volcanic stone, and open-air pavilions in harmony with nature.</p>
+          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">{{ t('Organic Architecture') }}</h3>
+          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">{{ t('Organic Architecture Desc') }}</p>
         </div>
       </div>
     </section>
@@ -158,14 +158,14 @@ const testimonials = [
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
           <div class="space-y-3">
             <span class="text-xs uppercase tracking-[0.35em] text-luxury-bronze font-medium block">
-              ACCOMMODATIONS
+              {{ t('ACCOMMODATIONS') }}
             </span>
             <h2 class="font-serif text-4xl md:text-5xl text-luxury-charcoal font-light">
-              Suites & Private Villas
+              {{ t('Suites & Private Villas') }}
             </h2>
           </div>
           <p class="text-xs lg:text-sm text-luxury-charcoal/70 max-w-md font-light mt-4 md:mt-0">
-            Thoughtfully crafted residences where indoor comfort flows effortlessly into lush outdoor tropical greenery.
+            {{ t('Suites Subtitle') }}
           </p>
         </div>
 
@@ -214,13 +214,13 @@ const testimonials = [
 
       <div class="relative z-10 max-w-3xl mx-auto px-6 space-y-8">
         <span class="text-xs uppercase tracking-[0.4em] text-luxury-sand font-medium block">
-          YOUR PRIVATE ESCAPE AWAITS
+          {{ t('YOUR PRIVATE ESCAPE AWAITS') }}
         </span>
         <h2 class="font-serif text-4xl md:text-6xl font-light text-white leading-tight">
-          Reserve Your Stay at Vije Boutique Resort
+          {{ t('Reserve Your Stay at Vije Boutique Resort') }}
         </h2>
         <p class="text-luxury-ivory/80 text-sm md:text-base font-light max-w-xl mx-auto leading-relaxed">
-          Book directly with us to enjoy exclusive best rate guarantees, complimentary breakfast, and personalized concierge planning.
+          {{ t('CTA Subtitle') }}
         </p>
 
         <div class="pt-4">
@@ -228,7 +228,7 @@ const testimonials = [
             href="#booking"
             class="inline-block px-10 py-4 bg-luxury-gold text-luxury-charcoal uppercase tracking-[0.25em] text-xs font-semibold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-2xl"
           >
-            Book Your Stay Now
+            {{ t('Book Your Stay Now') }}
           </a>
         </div>
       </div>
