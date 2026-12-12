@@ -34,13 +34,35 @@ const form = useForm({
   blocks: Array.isArray(props.menu.blocks) ? JSON.parse(JSON.stringify(props.menu.blocks)) : [],
 });
 
+const uploadingBlockIdx = ref(null);
+
+const uploadImageForBlock = async (idx, event) => {
+  const file = event.target?.files?.[0];
+  if (!file) return;
+
+  uploadingBlockIdx.value = idx;
+  const fd = new FormData();
+  fd.append('image', file);
+
+  try {
+    const res = await window.axios.post(route('admin.menus.upload-image'), fd, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    if (res.data?.url) {
+      form.blocks[idx].url = res.data.url;
+    }
+  } finally {
+    uploadingBlockIdx.value = null;
+  }
+};
+
 const addBlock = (type) => {
   if (form.is_layout_locked) return;
   const id = 'blk_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
   if (type === 'text') {
-    form.blocks.push({ id, type: 'text', heading: 'New Section Heading', body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' });
+    form.blocks.push({ id, type: 'text', heading: 'New Section Heading', body: '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>' });
   } else if (type === 'image') {
-    form.blocks.push({ id, type: 'image', url: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1600&q=80', caption: '' });
+    form.blocks.push({ id, type: 'image', url: '', caption: '' });
   } else if (type === 'video') {
     form.blocks.push({ id, type: 'video', url: '', caption: '' });
   }
@@ -271,9 +293,27 @@ const savePage = () => {
               <RichTextEditor v-model="blk.body" min-height="180px" />
             </div>
 
-            <!-- Image Block Inputs -->
-            <div v-else-if="blk.type === 'image'" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <input v-model="blk.url" type="text" placeholder="URL Gambar (https://...)" class="w-full rounded-xl border-[#E6DEC9] bg-[#FAF8F5] text-sm font-mono" />
+            <!-- Image Block Inputs (File Upload Only) -->
+            <div v-else-if="blk.type === 'image'" class="space-y-3">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <img
+                  v-if="blk.url"
+                  :src="blk.url"
+                  :alt="blk.caption || 'Preview'"
+                  class="w-36 h-24 object-cover rounded-xl border border-[#E6DEC9] shrink-0"
+                />
+                <label class="flex-1 w-full cursor-pointer border-2 border-dashed border-[#D9CEB2] hover:border-[#C5A059] rounded-xl p-4 text-center bg-[#FAF8F5] transition-colors">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="hidden"
+                    @change="uploadImageForBlock(idx, $event)"
+                  />
+                  <span class="text-xs font-medium text-[#1C2826]">
+                    {{ uploadingBlockIdx === idx ? 'Mengunggah gambar...' : (blk.url ? 'Klik untuk ganti file gambar (JPG, PNG, WebP, AVIF)' : 'Pilih file gambar dari perangkat (Maks 5MB)') }}
+                  </span>
+                </label>
+              </div>
               <input v-model="blk.caption" type="text" placeholder="Keterangan Gambar (Opsional)" class="w-full rounded-xl border-[#E6DEC9] bg-[#FAF8F5] text-sm" />
             </div>
 

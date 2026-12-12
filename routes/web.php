@@ -127,6 +127,7 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
     Route::get('/menus/sub/{menu}/edit', [NavigationMenuController::class, 'editSubMenu'])->name('menus.sub.edit');
     Route::patch('/menus/sub/{menu}', [NavigationMenuController::class, 'updateSubMenu'])->name('menus.sub.update');
     Route::patch('/menus/sub/{menu}/lock', [NavigationMenuController::class, 'toggleLock'])->name('menus.sub.lock');
+    Route::post('/menus/upload-image', [NavigationMenuController::class, 'uploadBlockImage'])->name('menus.upload-image');
     Route::delete('/menus/sub/{menu}', [NavigationMenuController::class, 'destroySubMenu'])->name('menus.sub.destroy');
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');

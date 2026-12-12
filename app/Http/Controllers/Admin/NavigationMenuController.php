@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\NavigationMenu;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -114,6 +115,19 @@ class NavigationMenuController extends Controller
         $menu->update(['is_layout_locked' => !$menu->is_layout_locked]);
 
         return back()->with('success', $menu->is_layout_locked ? 'Tata letak dikunci.' : 'Tata letak dibuka kembali.');
+    }
+
+    public function uploadBlockImage(Request $request): JsonResponse
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp,avif|max:5120',
+        ]);
+
+        $path = $request->file('image')->store('menus', 'public');
+
+        return response()->json([
+            'url' => '/storage/' . $path,
+        ]);
     }
 
     public function destroySubMenu(NavigationMenu $menu): RedirectResponse
