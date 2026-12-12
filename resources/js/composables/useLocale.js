@@ -22,7 +22,15 @@ export function useLocale() {
     };
 
     const switchLanguage = (code) => {
-        window.location.href = `/lang/${code}`;
+        const rawPath = window.location.pathname || '/';
+        const knownCodes = languages.value.map((l) => l.code);
+        const segments = rawPath.split('/').filter(Boolean);
+        if (segments.length > 0 && (knownCodes.includes(segments[0]) || /^[a-z]{2}$/.test(segments[0]))) {
+            segments.shift();
+        }
+        const rest = segments.length > 0 ? '/' + segments.join('/') : '';
+        const target = `/${code}${rest}`;
+        window.location.href = `/lang/${code}?redirect=${encodeURIComponent(target)}`;
     };
 
     return {

@@ -14,8 +14,9 @@ class EditorialPageController extends Controller
     /**
      * Render a published News & Stories article by pretty slug.
      */
-    public function showPost(string $slug): Response
+    public function showPost(Request $request): Response
     {
+        $slug = (string) $request->route('slug');
         $post = Post::with('category')
             ->where('slug', $slug)
             ->where('status', 'published')
@@ -29,8 +30,11 @@ class EditorialPageController extends Controller
     /**
      * Render any of the 42 sub-pages defined in PRD V2 using a unified Quiet Luxury template.
      */
-    public function show(Request $request, string $category, ?string $slug = null, ?string $subslug = null): Response
+    public function show(Request $request): Response
     {
+        $category = (string) $request->route('category');
+        $slug = $request->route('slug');
+        $subslug = $request->route('subslug');
         $path = trim(implode('/', array_filter([$category, $slug, $subslug])), '/');
         $pages = $this->getPageCatalog();
 

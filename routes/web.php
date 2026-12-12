@@ -20,8 +20,12 @@ use Inertia\Inertia;
 
 // Landing Page & Multi-Language Switcher (Kempinski Style: /en, /fr, /zh)
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/lang/{code}', function (string $code) {
+Route::get('/lang/{code}', function (\Illuminate\Http\Request $request, string $code) {
     session(['locale' => $code]);
+    $redirect = $request->query('redirect');
+    if ($redirect && str_starts_with($redirect, '/')) {
+        return redirect($redirect);
+    }
     return redirect('/' . $code . '/');
 })->where('code', '[a-z]{2}(-[a-z]{2})?')->name('locale.switch');
 Route::get('/{locale}', [HomeController::class, 'index'])
@@ -37,10 +41,18 @@ Route::get('/privacy', function () {
     return Inertia::render('Privacy');
 })->name('privacy');
 
-// PRD V2: Pretty Link for News & Stories Articles
+// PRD V2: Pretty Link for News & Stories Articles (Localized + Non-localized)
+Route::get('/{locale}/overview/news-stories/{slug}', [EditorialPageController::class, 'showPost'])
+    ->where('locale', 'en|fr|zh|id|ja|de|es|ar|ko|ru')
+    ->name('posts.public.show.locale');
 Route::get('/overview/news-stories/{slug}', [EditorialPageController::class, 'showPost'])->name('posts.public.show');
 
-// PRD V2: 42 Editorial & Marketing Sub-Pages (Clean URLs)
+// PRD V2: 42 Editorial & Marketing Sub-Pages (Clean SEO URLs with Locale Prefix)
+Route::get('/{locale}/{category}/{slug?}/{subslug?}', [EditorialPageController::class, 'show'])
+    ->where('locale', 'en|fr|zh|id|ja|de|es|ar|ko|ru')
+    ->where('category', 'overview|offers|suites-villas|restaurant|wellness|experiences|getting-here|contact-us|price-match-promise|careers')
+    ->name('editorial.show.locale');
+
 Route::get('/{category}/{slug?}/{subslug?}', [EditorialPageController::class, 'show'])
     ->where('category', 'overview|offers|suites-villas|restaurant|wellness|experiences|getting-here|contact-us|price-match-promise|careers')
     ->name('editorial.show');

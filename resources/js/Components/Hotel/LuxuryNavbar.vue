@@ -191,7 +191,7 @@ const drawerMenus = computed(() => {
       </div>
 
       <!-- Center: Brand Logo -->
-      <a href="/" class="flex items-center space-x-2.5 sm:space-x-3 group">
+      <a :href="'/' + currentLocale" class="flex items-center space-x-2.5 sm:space-x-3 group">
         <img 
           src="/images/vije-logo.webp" 
           alt="Vije Boutique Resort" 

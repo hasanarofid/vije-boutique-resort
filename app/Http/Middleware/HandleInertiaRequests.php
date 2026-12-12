@@ -66,7 +66,7 @@ class HandleInertiaRequests extends Middleware
                                     'title' => $locale === 'en'
                                         ? $child->title
                                         : \App\Services\TranslationService::translateText($child->title, $locale),
-                                    'url' => $child->url,
+                                    'url' => '/' . $locale . '/' . ltrim((string) $child->url, '/'),
                                 ];
                             })->values(),
                         ];
