@@ -11,6 +11,9 @@ import LuxuryFooter from '@/Components/Hotel/LuxuryFooter.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 import BookingConfirmationModal from '@/Components/Hotel/BookingConfirmationModal.vue';
 import { ArrowDown, Quote, MapPin, Compass, ShieldCheck, Sparkles, Phone, Mail } from 'lucide-vue-next';
+import { useLocale } from '@/composables/useLocale';
+
+const { t } = useLocale();
 
 const props = defineProps({
   settings: Object,
@@ -76,11 +79,11 @@ const testimonials = [
           BALI, INDONESIA
         </span>
         <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-wide leading-tight mb-6 text-white drop-shadow-sm">
-          Where Luxury Meets Serenity
+          {{ t('Where Luxury Meets Serenity') }}
         </h1>
         <div class="w-20 h-[1px] bg-luxury-gold/70 mx-auto mb-8"></div>
         <p class="text-luxury-ivory/90 text-sm md:text-base lg:text-lg max-w-2xl mx-auto font-light leading-relaxed mb-10">
-          An intimate sanctuary designed for travelers who appreciate the beauty of slow living, timeless elegance, and unhurried calm.
+          {{ t('Hero Subtitle') }}
         </p>
         
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -88,20 +91,20 @@ const testimonials = [
             href="#villas"
             class="px-8 py-3.5 bg-luxury-gold text-luxury-charcoal uppercase tracking-[0.25em] text-xs font-semibold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-lg"
           >
-            Explore Residences
+            {{ t('Explore Residences') }}
           </a>
           <a 
             href="#booking"
             class="px-8 py-3.5 border border-white/40 hover:border-luxury-gold text-white hover:text-luxury-gold uppercase tracking-[0.25em] text-xs font-semibold backdrop-blur-sm transition-all duration-300"
           >
-            Book Your Stay
+            {{ t('Book Your Stay') }}
           </a>
         </div>
       </div>
 
       <!-- Scroll Indicator -->
       <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center text-white/60 text-[10px] uppercase tracking-[0.3em] space-y-2">
-        <span>Scroll</span>
+        <span>{{ t('Scroll') }}</span>
         <ArrowDown class="w-4 h-4 animate-bounce text-luxury-gold" />
       </div>
     </section>

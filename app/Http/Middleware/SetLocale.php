@@ -13,7 +13,7 @@ class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->route('locale');
+        $locale = $request->route('locale') ?: $request->segment(1);
 
         if ($locale && $this->isSupported($locale)) {
             $request->session()->put('locale', $locale);
