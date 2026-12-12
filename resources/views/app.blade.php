@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title inertia>{{ \App\Models\Setting::getValue('seo_meta_title', config('app.name', 'Vije Boutique Resort')) }}</title>
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+        <link rel="shortcut icon" href="/favicon.png">
         <meta name="description" content="{{ \App\Models\Setting::getValue('seo_meta_description', 'Vije Boutique Resort — Quiet Luxury Sanctuary in Ubud, Bali.') }}">
         <meta property="og:type" content="website">
         <meta property="og:title" content="{{ \App\Models\Setting::getValue('seo_meta_title', 'Vije Boutique Resort') }}">
