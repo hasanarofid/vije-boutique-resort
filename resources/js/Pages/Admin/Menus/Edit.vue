@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { getVideoEmbedUrl } from '@/utils/videoEmbed';
+import RichTextEditor from '@/Components/Admin/RichTextEditor.vue';
 import {
   ArrowLeft,
   Lock,
@@ -151,7 +152,7 @@ const savePage = () => {
           <template v-for="blk in form.blocks" :key="blk.id">
             <div v-if="blk.type === 'text'" class="bg-white border border-[#E6DEC9] p-8 space-y-3">
               <h3 v-if="blk.heading" class="font-serif text-2xl text-[#1C2826]">{{ blk.heading }}</h3>
-              <p class="text-sm text-[#1C2826]/80 leading-relaxed whitespace-pre-line">{{ blk.body }}</p>
+              <div class="prose max-w-none text-sm text-[#1C2826]/80 leading-relaxed" v-html="blk.body"></div>
             </div>
 
             <figure v-else-if="blk.type === 'image'" class="space-y-2">
@@ -267,7 +268,7 @@ const savePage = () => {
             <!-- Text Block Inputs -->
             <div v-if="blk.type === 'text'" class="space-y-3">
               <input v-model="blk.heading" type="text" placeholder="Judul Seksi" class="w-full rounded-xl border-[#E6DEC9] bg-[#FAF8F5] text-sm font-medium" />
-              <textarea v-model="blk.body" rows="4" placeholder="Isi paragraf..." class="w-full rounded-xl border-[#E6DEC9] bg-[#FAF8F5] text-sm"></textarea>
+              <RichTextEditor v-model="blk.body" min-height="180px" />
             </div>
 
             <!-- Image Block Inputs -->

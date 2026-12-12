@@ -99,7 +99,7 @@ const handleBookClick = () => {
                 <template v-for="blk in pageData.blocks" :key="blk.id">
                     <div v-if="blk.type === 'text'" class="bg-white border border-[#E6DEC9] p-8 md:p-10 space-y-3">
                         <h2 v-if="blk.heading" class="font-serif text-2xl md:text-3xl text-[#1C2826] font-light">{{ blk.heading }}</h2>
-                        <p class="text-sm md:text-base text-[#1C2826]/80 leading-relaxed whitespace-pre-line">{{ blk.body }}</p>
+                        <div class="prose max-w-none text-sm md:text-base text-[#1C2826]/80 leading-relaxed" v-html="blk.body"></div>
                     </div>
 
                     <figure v-else-if="blk.type === 'image'" class="space-y-2.5">
