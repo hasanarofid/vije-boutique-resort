@@ -11,10 +11,13 @@ import {
   ExternalLink, 
   Menu, 
   X,
+  ChevronDown,
   ChevronRight,
   ShieldCheck,
   Compass,
   Sparkles,
+  Globe,
+  BarChart3,
   Bell
 } from 'lucide-vue-next';
 
@@ -22,6 +25,20 @@ const page = usePage();
 const currentUser = computed(() => page.props.auth?.user || { name: 'Administrator', email: 'admin@vijeboutiqueresort.com' });
 
 const isMobileSidebarOpen = ref(false);
+const openGroups = ref({
+  'Resort & Booking': false,
+  'Custom Halaman Depan': false,
+  'Marketing & Finance': false,
+});
+
+const toggleGroup = (name) => {
+  openGroups.value[name] = !openGroups.value[name];
+};
+
+const isGroupOpen = (item) => {
+  if (openGroups.value[item.name]) return true;
+  return item.children?.some(c => c.current) || false;
+};
 
 const userRoles = computed(() => currentUser.value?.roles?.map(r => r.name) || []);
 const isSuperAdmin = computed(() => userRoles.value.includes('super_admin') || currentUser.value?.username === 'superadmin');
@@ -35,20 +52,39 @@ const navigation = computed(() => {
     ];
   }
 
+  const marketingChildren = [
+    { name: 'UTM Tracking', href: route('admin.utm-tracking.index'), current: route().current('admin.utm-tracking.*') },
+  ];
+  if (userRoles.value.includes('finance') || isSuperAdmin.value) {
+    marketingChildren.push({ name: 'Alaric & Finance', href: route('admin.finance.index'), current: route().current('admin.finance.*') });
+  }
+
   const items = [
     { name: 'Overview', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
-    { name: 'Rooms & Villas', href: route('admin.rooms.index'), icon: BedDouble, current: route().current('admin.rooms.*') },
-    { name: 'Reservations', href: route('admin.bookings.index'), icon: CalendarCheck, current: route().current('admin.bookings.*') },
-    { name: 'Artikel & Stories', href: route('admin.posts.index'), icon: Sparkles, current: route().current('admin.posts.*') },
-    { name: 'Website & Hero CMS', href: route('admin.pages.index'), icon: Compass, current: route().current('admin.pages.*') },
-    { name: 'Menu & Navigasi', href: route('admin.menus.index'), icon: Compass, current: route().current('admin.menus.*') },
-    { name: 'UTM Tracking', href: route('admin.utm-tracking.index'), icon: Compass, current: route().current('admin.utm-tracking.*') },
-    { name: 'Languages & Locale', href: route('admin.languages.index'), icon: Compass, current: route().current('admin.languages.*') },
+    {
+      name: 'Resort & Booking',
+      icon: BedDouble,
+      children: [
+        { name: 'Rooms & Villas', href: route('admin.rooms.index'), current: route().current('admin.rooms.*') },
+        { name: 'Reservations', href: route('admin.bookings.index'), current: route().current('admin.bookings.*') },
+      ],
+    },
+    {
+      name: 'Custom Halaman Depan',
+      icon: Globe,
+      children: [
+        { name: 'Website & Hero CMS', href: route('admin.pages.index'), current: route().current('admin.pages.*') },
+        { name: 'Menu & Navigasi', href: route('admin.menus.index'), current: route().current('admin.menus.*') },
+        { name: 'Artikel & Stories', href: route('admin.posts.index'), current: route().current('admin.posts.*') },
+        { name: 'Languages & Locale', href: route('admin.languages.index'), current: route().current('admin.languages.*') },
+      ],
+    },
+    {
+      name: 'Marketing & Finance',
+      icon: BarChart3,
+      children: marketingChildren,
+    },
   ];
-
-  if (userRoles.value.includes('finance') || isSuperAdmin.value) {
-    items.push({ name: 'Alaric & Finance', href: route('admin.finance.index'), icon: ShieldCheck, current: route().current('admin.finance.*') });
-  }
 
   if (isAdmin.value) {
     items.push({ name: 'User & Roles', href: route('admin.users.index'), icon: Users, current: route().current('admin.users.*') });
@@ -88,20 +124,56 @@ const logout = () => {
         <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
           <div class="px-3 py-2 text-[10px] tracking-[0.2em] font-mono text-[#C5A059]/70 uppercase">Management</div>
           
-          <Link
-            v-for="item in navigation"
-            :key="item.name"
-            :href="item.href"
-            :class="[
-              item.current 
-                ? 'bg-[#2B3023] text-[#C5A059] font-medium border-l-2 border-[#C5A059]' 
-                : 'text-[#FAF8F5]/70 hover:bg-[#2B3023]/60 hover:text-[#FAF8F5]',
-              'flex items-center gap-3.5 px-3.5 py-3 rounded-r-xl text-xs transition-all duration-200 group'
-            ]"
-          >
-            <component :is="item.icon" :class="[item.current ? 'text-[#C5A059]' : 'text-[#FAF8F5]/50 group-hover:text-[#FAF8F5]', 'w-4 h-4 shrink-0']" />
-            <span class="tracking-wide">{{ item.name }}</span>
-          </Link>
+          <template v-for="item in navigation" :key="item.name">
+            <div v-if="item.children">
+              <button
+                type="button"
+                @click="toggleGroup(item.name)"
+                :class="[
+                  isGroupOpen(item)
+                    ? 'bg-[#2B3023]/70 text-[#C5A059] font-medium'
+                    : 'text-[#FAF8F5]/70 hover:bg-[#2B3023]/60 hover:text-[#FAF8F5]',
+                  'w-full flex items-center justify-between px-3.5 py-3 rounded-r-xl text-xs transition-all duration-200 group'
+                ]"
+              >
+                <span class="flex items-center gap-3.5">
+                  <component :is="item.icon" :class="[isGroupOpen(item) ? 'text-[#C5A059]' : 'text-[#FAF8F5]/50 group-hover:text-[#FAF8F5]', 'w-4 h-4 shrink-0']" />
+                  <span class="tracking-wide">{{ item.name }}</span>
+                </span>
+                <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="isGroupOpen(item) ? 'rotate-180 text-[#C5A059]' : 'opacity-60'" />
+              </button>
+
+              <div v-if="isGroupOpen(item)" class="mt-1 ml-5 pl-3 border-l border-[#C5A059]/30 space-y-1">
+                <Link
+                  v-for="child in item.children"
+                  :key="child.name"
+                  :href="child.href"
+                  :class="[
+                    child.current
+                      ? 'text-[#C5A059] font-medium bg-[#2B3023]/50'
+                      : 'text-[#FAF8F5]/65 hover:text-[#FAF8F5] hover:bg-[#2B3023]/30',
+                    'block px-3 py-2 rounded-lg text-xs transition-colors'
+                  ]"
+                >
+                  {{ child.name }}
+                </Link>
+              </div>
+            </div>
+
+            <Link
+              v-else
+              :href="item.href"
+              :class="[
+                item.current 
+                  ? 'bg-[#2B3023] text-[#C5A059] font-medium border-l-2 border-[#C5A059]' 
+                  : 'text-[#FAF8F5]/70 hover:bg-[#2B3023]/60 hover:text-[#FAF8F5]',
+                'flex items-center gap-3.5 px-3.5 py-3 rounded-r-xl text-xs transition-all duration-200 group'
+              ]"
+            >
+              <component :is="item.icon" :class="[item.current ? 'text-[#C5A059]' : 'text-[#FAF8F5]/50 group-hover:text-[#FAF8F5]', 'w-4 h-4 shrink-0']" />
+              <span class="tracking-wide">{{ item.name }}</span>
+            </Link>
+          </template>
 
           <Link
             v-if="$page.props.auth?.user?.roles?.some(r => r.name === 'super_admin') || $page.props.auth?.user?.username === 'superadmin'"
@@ -178,19 +250,50 @@ const logout = () => {
           v-if="isMobileSidebarOpen"
           class="bg-[#1C2826] border-b border-[#2B3023] p-4 space-y-2 z-30"
         >
-          <Link
-            v-for="item in navigation"
-            :key="item.name"
-            :href="item.href"
-            @click="isMobileSidebarOpen = false"
-            :class="[
-              item.current ? 'bg-[#2B3023] text-[#C5A059]' : 'text-[#FAF8F5]/80',
-              'flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium'
-            ]"
-          >
-            <component :is="item.icon" class="w-5 h-5 text-[#C5A059]" />
-            <span>{{ item.name }}</span>
-          </Link>
+          <template v-for="item in navigation" :key="item.name">
+            <div v-if="item.children" class="space-y-1">
+              <button
+                type="button"
+                @click="toggleGroup(item.name)"
+                :class="[
+                  isGroupOpen(item) ? 'bg-[#2B3023] text-[#C5A059]' : 'text-[#FAF8F5]/80',
+                  'w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium'
+                ]"
+              >
+                <span class="flex items-center gap-3">
+                  <component :is="item.icon" class="w-5 h-5 text-[#C5A059]" />
+                  <span>{{ item.name }}</span>
+                </span>
+                <ChevronDown class="w-4 h-4 transition-transform" :class="isGroupOpen(item) ? 'rotate-180' : ''" />
+              </button>
+              <div v-if="isGroupOpen(item)" class="pl-8 space-y-1">
+                <Link
+                  v-for="child in item.children"
+                  :key="child.name"
+                  :href="child.href"
+                  @click="isMobileSidebarOpen = false"
+                  :class="[
+                    child.current ? 'text-[#C5A059] font-medium' : 'text-[#FAF8F5]/75',
+                    'block px-3 py-2 rounded-lg text-sm'
+                  ]"
+                >
+                  {{ child.name }}
+                </Link>
+              </div>
+            </div>
+            <Link
+              v-else
+              :href="item.href"
+              @click="isMobileSidebarOpen = false"
+              :class="[
+                item.current ? 'bg-[#2B3023] text-[#C5A059]' : 'text-[#FAF8F5]/80',
+                'flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium'
+              ]"
+            >
+              <component :is="item.icon" class="w-5 h-5 text-[#C5A059]" />
+              <span>{{ item.name }}</span>
+            </Link>
+          </template>
           <Link
             v-if="$page.props.auth?.user?.roles?.some(r => r.name === 'super_admin') || $page.props.auth?.user?.username === 'superadmin'"
             :href="route('admin.settings.index')"
