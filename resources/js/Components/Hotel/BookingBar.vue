@@ -99,7 +99,7 @@ const handleBookingSubmit = () => {
         </div>
 
         <div v-if="selectedRoom" class="text-left sm:text-right bg-[#F4EFE6] px-4 py-2.5 rounded-2xl border border-[#E6DEC9]">
-          <span class="text-[10px] font-mono uppercase text-[#1C2826]/60 block">Estimasi Total ({{ nightsCount }} Malam)</span>
+          <span class="text-[10px] font-mono uppercase text-[#1C2826]/60 block">{{ t('Estimated Total') }} ({{ nightsCount }} {{ t('Nights') }})</span>
           <span class="font-serif text-xl font-bold text-[#1C2826]">Rp {{ Number(calculatedTotal).toLocaleString('id-ID') }}</span>
         </div>
       </div>
@@ -117,7 +117,7 @@ const handleBookingSubmit = () => {
           <div class="flex flex-col space-y-1.5 p-3.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
             <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
               <Calendar class="w-3.5 h-3.5 text-[#C5A059]" />
-              <span>Check In</span>
+              <span>{{ t('Check In') }}</span>
             </label>
             <input 
               type="date" 
@@ -131,7 +131,7 @@ const handleBookingSubmit = () => {
           <div class="flex flex-col space-y-1.5 p-3.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
             <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
               <Calendar class="w-3.5 h-3.5 text-[#C5A059]" />
-              <span>Check Out</span>
+              <span>{{ t('Check Out') }}</span>
             </label>
             <input 
               type="date" 
@@ -145,16 +145,16 @@ const handleBookingSubmit = () => {
           <div class="flex flex-col space-y-1.5 p-3.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
             <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
               <Users class="w-3.5 h-3.5 text-[#C5A059]" />
-              <span>Jumlah Tamu</span>
+              <span>{{ t('Guests') }}</span>
             </label>
             <select 
               v-model="guestsCount"
               class="bg-transparent border-0 p-0 text-xs font-medium text-[#1C2826] focus:ring-0 cursor-pointer"
             >
-              <option :value="1">1 Tamu</option>
-              <option :value="2">2 Tamu</option>
-              <option :value="3">3 Tamu</option>
-              <option :value="4">4-5 Tamu (Family)</option>
+              <option :value="1">1 {{ t('Guest') }}</option>
+              <option :value="2">2 {{ t('Guests') }}</option>
+              <option :value="3">3 {{ t('Guests') }}</option>
+              <option :value="4">4-5 {{ t('Guests') }} ({{ t('Family') }})</option>
             </select>
           </div>
 
@@ -162,7 +162,7 @@ const handleBookingSubmit = () => {
           <div class="flex flex-col space-y-1.5 p-3.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
             <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
               <Home class="w-3.5 h-3.5 text-[#C5A059]" />
-              <span>Pilih Kamar / Villa</span>
+              <span>{{ t('Select Suite / Villa') }}</span>
             </label>
             <select 
               v-model="selectedRoomId"
@@ -180,36 +180,36 @@ const handleBookingSubmit = () => {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <!-- Guest Name -->
           <div>
-            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">Nama Lengkap Tamu *</label>
+            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">{{ t('Full Guest Name') }} *</label>
             <input 
               type="text" 
               v-model="guestName"
               required
-              placeholder="Sesuai KTP / Paspor"
+              :placeholder="t('As shown on ID / Passport')"
               class="w-full h-11 bg-white border border-[#E6DEC9] rounded-xl px-3.5 text-xs text-[#1C2826] placeholder-[#1C2826]/30 focus:outline-none focus:border-[#C5A059]"
             />
           </div>
 
           <!-- Guest Email -->
           <div>
-            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">Alamat Email *</label>
+            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">{{ t('Email Address') }} *</label>
             <input 
               type="email" 
               v-model="guestEmail"
               required
-              placeholder="Untuk pengiriman E-Voucher"
+              :placeholder="t('For reservation confirmation')"
               class="w-full h-11 bg-white border border-[#E6DEC9] rounded-xl px-3.5 text-xs text-[#1C2826] placeholder-[#1C2826]/30 focus:outline-none focus:border-[#C5A059]"
             />
           </div>
 
           <!-- Guest WhatsApp -->
           <div>
-            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">Nomor WhatsApp *</label>
+            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">{{ t('WhatsApp Number') }} *</label>
             <input 
               type="tel" 
               v-model="guestPhone"
               required
-              placeholder="Nomor WA aktif (+62...)"
+              :placeholder="t('Active WhatsApp (+62...)')"
               class="w-full h-11 bg-white border border-[#E6DEC9] rounded-xl px-3.5 text-xs text-[#1C2826] placeholder-[#1C2826]/30 focus:outline-none focus:border-[#C5A059]"
             />
           </div>
@@ -219,18 +219,18 @@ const handleBookingSubmit = () => {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Special Requests -->
           <div>
-            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">Permintaan Khusus (Opsional)</label>
+            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">{{ t('Special Requests (Optional)') }}</label>
             <textarea 
               v-model="specialRequests"
               rows="2"
-              placeholder="Contoh: Honeymoon setup, penjemputan bandara, quiet room..."
+              :placeholder="t('e.g. Honeymoon setup, airport transfer, quiet room...')"
               class="w-full bg-white border border-[#E6DEC9] rounded-xl p-3 text-xs text-[#1C2826] placeholder-[#1C2826]/30 focus:outline-none focus:border-[#C5A059]"
             ></textarea>
           </div>
 
           <!-- Payment Method Selection -->
           <div>
-            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">Metode Pembayaran Online *</label>
+            <label class="block text-xs font-mono text-[#1C2826]/80 uppercase tracking-wider mb-1">{{ t('Preferred Payment Method') }} *</label>
             <div class="grid grid-cols-2 gap-2">
               <label :class="[paymentMethod === 'QRIS' ? 'border-[#C5A059] bg-[#C5A059]/10' : 'border-[#E6DEC9] bg-white', 'p-3 border rounded-xl flex items-center gap-2 cursor-pointer transition-all']">
                 <input type="radio" v-model="paymentMethod" value="QRIS" class="text-[#C5A059] focus:ring-0 cursor-pointer" />
@@ -258,7 +258,7 @@ const handleBookingSubmit = () => {
             :disabled="isSubmitting"
             class="w-full bg-[#1C2826] hover:bg-[#2B3023] text-white py-4 px-6 transition-all duration-300 flex items-center justify-center space-x-2 text-xs uppercase tracking-[0.2em] font-medium rounded-xl shadow-lg cursor-pointer disabled:opacity-50"
           >
-            <span>{{ isSubmitting ? 'Memproses Reservasi...' : 'Konfirmasi & Bayar Reservasi Now' }}</span>
+            <span>{{ isSubmitting ? t('Processing Reservation...') : t('Confirm & Book Now') }}</span>
             <ArrowRight class="w-4 h-4" />
           </button>
         </div>
