@@ -1,6 +1,6 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
-import { Link } from '@inertiajs/vue3';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
 import { Menu, X, ChevronDown, Calendar, Compass, UtensilsCrossed, Image as ImageIcon, MapPin, Info } from 'lucide-vue-next';
 import { useLocale } from '@/composables/useLocale';
 
@@ -30,15 +30,81 @@ onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
 });
 
-const navLinks = [
-  { name: 'Overview', href: '/overview/our-heritage', icon: Info },
-  { name: 'Exclusive Offers', href: '/offers/romantic-escape', icon: Compass },
-  { name: 'Suites & Villas', href: '/suites-villas/suite-garden-view', icon: Compass },
-  { name: 'Restaurant', href: '/restaurant/menu', icon: UtensilsCrossed },
-  { name: 'Wellness', href: '/wellness/spa', icon: Compass },
-  { name: 'Experiences', href: '/experiences/curate-your-stay', icon: ImageIcon },
-  { name: 'News & Stories', href: '/overview/news-stories', icon: Compass },
+const page = usePage();
+const openMenuId = ref(null);
+
+const toggleMainMenu = (id) => {
+  openMenuId.value = openMenuId.value === id ? null : id;
+};
+
+const fallbackMenus = [
+  {
+    id: 1,
+    title: 'Overview',
+    children: [
+      { id: 11, title: 'Our Heritage', url: '/overview/our-heritage' },
+      { id: 12, title: 'Facilities', url: '/overview/facilities' },
+      { id: 13, title: 'Discover Ubud', url: '/overview/discover-ubud' },
+      { id: 14, title: 'News & Stories', url: '/overview/news-stories' },
+    ],
+  },
+  {
+    id: 2,
+    title: 'Exclusive Offers',
+    children: [
+      { id: 21, title: 'Romantic Escape', url: '/offers/romantic-escape' },
+      { id: 22, title: 'Extended Stay', url: '/offers/extended-stay' },
+      { id: 23, title: 'Early Bird', url: '/offers/early-bird' },
+      { id: 24, title: 'Seasonal Offers', url: '/offers/seasonal-offers' },
+    ],
+  },
+  {
+    id: 3,
+    title: 'Suites & Villas',
+    children: [
+      { id: 31, title: 'Suite Garden View', url: '/suites-villas/suite-garden-view' },
+      { id: 32, title: 'Suite Jungle View', url: '/suites-villas/suite-jungle-view' },
+      { id: 33, title: 'Pool Villa Garden View', url: '/suites-villas/pool-villa-garden-view' },
+      { id: 34, title: 'Pool Villa Jungle View', url: '/suites-villas/pool-villa-jungle-view' },
+      { id: 35, title: 'One Bedroom Family Jungle View', url: '/suites-villas/one-bedroom-family-jungle-view' },
+      { id: 36, title: 'Two Bedrooms Royal Family Jungle View', url: '/suites-villas/two-bedrooms-royal-family-jungle-view' },
+    ],
+  },
+  {
+    id: 4,
+    title: 'Restaurant',
+    children: [
+      { id: 41, title: 'Menu', url: '/restaurant/menu' },
+      { id: 42, title: 'Private Dinner Experience', url: '/restaurant/private-dinner-experience' },
+      { id: 43, title: 'Reservation', url: '/restaurant/reservation' },
+    ],
+  },
+  {
+    id: 5,
+    title: 'Wellness',
+    children: [
+      { id: 51, title: 'Spa', url: '/wellness/spa' },
+      { id: 52, title: 'Yoga', url: '/wellness/yoga' },
+      { id: 53, title: 'Energy Healing', url: '/wellness/energy-healing' },
+      { id: 54, title: 'Balinese Purification', url: '/wellness/balinese-purification' },
+    ],
+  },
+  {
+    id: 6,
+    title: 'Experiences',
+    children: [
+      { id: 61, title: 'Celebrations', url: '/experiences/celebrations' },
+      { id: 62, title: 'Explore Bali', url: '/experiences/explore-bali' },
+      { id: 63, title: 'Complimentary Experiences', url: '/experiences/complimentary-experiences' },
+      { id: 64, title: 'Curate Your Stay', url: '/experiences/curate-your-stay' },
+    ],
+  },
 ];
+
+const drawerMenus = computed(() => {
+  const list = page.props?.navigationMenus;
+  return Array.isArray(list) && list.length > 0 ? list : fallbackMenus;
+});
 </script>
 
 <template>
@@ -186,16 +252,36 @@ const navLinks = [
           </div>
 
           <nav class="flex flex-col divide-y divide-[#E6DEC9]/60">
-            <a
-              v-for="link in navLinks"
-              :key="link.name"
-              :href="link.href"
-              @click="mobileMenuOpen = false"
-              class="py-4 text-xs sm:text-sm tracking-[0.2em] uppercase font-medium text-luxury-charcoal hover:text-luxury-gold transition-colors flex items-center justify-between group"
-            >
-              <span class="group-hover:translate-x-1.5 transition-transform duration-300">{{ t(link.name) }}</span>
-              <component :is="link.icon" class="w-4 h-4 text-luxury-gold/70 group-hover:text-luxury-gold transition-colors" />
-            </a>
+            <div v-for="menu in drawerMenus" :key="menu.id" class="py-1">
+              <!-- Main Menu: Accordion Toggle Only (No Direct Link) -->
+              <button
+                type="button"
+                @click="toggleMainMenu(menu.id)"
+                class="w-full py-3.5 text-left text-xs sm:text-sm tracking-[0.2em] uppercase font-medium text-luxury-charcoal hover:text-luxury-gold transition-colors flex items-center justify-between group focus:outline-none"
+              >
+                <span class="group-hover:translate-x-1 transition-transform duration-300">{{ menu.title }}</span>
+                <ChevronDown
+                  class="w-4 h-4 text-luxury-gold/80 transition-transform duration-300"
+                  :class="openMenuId === menu.id ? 'rotate-180' : ''"
+                />
+              </button>
+
+              <!-- Sub-Menu Dropdown -->
+              <div
+                v-if="openMenuId === menu.id && menu.children?.length"
+                class="pb-3 pl-4 flex flex-col space-y-1.5 border-l border-[#C5A059]/40 ml-1 mb-2"
+              >
+                <a
+                  v-for="sub in menu.children"
+                  :key="sub.id"
+                  :href="sub.url"
+                  @click="mobileMenuOpen = false"
+                  class="py-1.5 text-xs tracking-[0.12em] text-luxury-charcoal/80 hover:text-luxury-gold hover:translate-x-1 transition-all"
+                >
+                  {{ sub.title }}
+                </a>
+              </div>
+            </div>
           </nav>
         </div>
 

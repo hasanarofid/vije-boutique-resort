@@ -44,11 +44,44 @@ class HandleInertiaRequests extends Middleware
             $languages = [];
         }
 
+        $navigationMenus = [];
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('navigation_menus')) {
+                $navigationMenus = \App\Models\NavigationMenu::whereNull('parent_id')
+                    ->where('is_active', true)
+                    ->orderBy('sort_order')
+                    ->with(['children' => function ($q) {
+                        $q->where('is_active', true)->orderBy('sort_order')->orderBy('id');
+                    }])
+                    ->get()
+                    ->map(function ($menu) use ($locale) {
+                        return [
+                            'id' => $menu->id,
+                            'title' => $locale === 'en'
+                                ? $menu->title
+                                : \App\Services\TranslationService::translateText($menu->title, $locale),
+                            'children' => $menu->children->map(function ($child) use ($locale) {
+                                return [
+                                    'id' => $child->id,
+                                    'title' => $locale === 'en'
+                                        ? $child->title
+                                        : \App\Services\TranslationService::translateText($child->title, $locale),
+                                    'url' => $child->url,
+                                ];
+                            })->values(),
+                        ];
+                    })->values();
+            }
+        } catch (\Throwable) {
+            $navigationMenus = [];
+        }
+
         return [
             ...parent::share($request),
             'locale' => $locale,
             'languages' => $languages,
             'translations' => $translations,
+            'navigationMenus' => $navigationMenus,
             'auth' => [
                 'user' => $request->user(),
             ],

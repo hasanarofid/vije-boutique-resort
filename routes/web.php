@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\FinanceController;
 use App\Http\Controllers\Admin\LanguageController;
+use App\Http\Controllers\Admin\NavigationMenuController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -121,6 +122,10 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
     Route::patch('/languages/{language}/toggle', [LanguageController::class, 'toggle'])->name('languages.toggle');
     Route::patch('/languages/{language}/default', [LanguageController::class, 'setDefault'])->name('languages.default');
     Route::delete('/languages/{language}', [LanguageController::class, 'destroy'])->name('languages.destroy');
+    Route::get('/menus', [NavigationMenuController::class, 'index'])->name('menus.index');
+    Route::post('/menus/sub', [NavigationMenuController::class, 'storeSubMenu'])->name('menus.sub.store');
+    Route::patch('/menus/sub/{menu}', [NavigationMenuController::class, 'updateSubMenu'])->name('menus.sub.update');
+    Route::delete('/menus/sub/{menu}', [NavigationMenuController::class, 'destroySubMenu'])->name('menus.sub.destroy');
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.status');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
