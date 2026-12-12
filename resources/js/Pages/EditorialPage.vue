@@ -2,8 +2,10 @@
 import { onMounted, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useAlaricBooking, pushDataLayer } from '@/composables/useAlaricBooking';
+import { useLocale } from '@/composables/useLocale';
 import { getVideoEmbedUrl } from '@/utils/videoEmbed';
 import LuxuryNavbar from '@/Components/Hotel/LuxuryNavbar.vue';
+import LuxuryFooter from '@/Components/Hotel/LuxuryFooter.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 
 const props = defineProps({
@@ -22,6 +24,7 @@ const props = defineProps({
 });
 
 const { getBookingHref, getModifyHref, trackBookNow } = useAlaricBooking();
+const { currentLocale, t } = useLocale();
 
 const bookingHref = computed(() =>
     getBookingHref(props.pageData.room_code ? { room_code: props.pageData.room_code } : {})
@@ -86,10 +89,10 @@ const handleBookClick = () => {
                         {{ pageData.cta_label || 'Reserve Your Stay' }}
                     </a>
                     <Link
-                        href="/"
+                        :href="`/${currentLocale}`"
                         class="px-8 py-3.5 border border-[#1C2826]/30 text-[#1C2826] text-xs tracking-[0.2em] uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition-all duration-500"
                     >
-                        Return Home
+                        {{ t('Return Home') }}
                     </Link>
                 </div>
             </section>
@@ -123,7 +126,7 @@ const handleBookClick = () => {
                     <Link
                         v-for="post in posts"
                         :key="post.id"
-                        :href="`/overview/news-stories/${post.slug}`"
+                        :href="`/${currentLocale}/overview/news-stories/${post.slug}`"
                         class="group bg-white rounded-2xl overflow-hidden border border-[#E6DEC9] hover:border-[#C5A059] transition-all duration-500 flex flex-col"
                     >
                         <img
@@ -142,7 +145,7 @@ const handleBookClick = () => {
                                 </h2>
                             </div>
                             <span class="text-xs uppercase tracking-widest text-[#1C2826]/60 group-hover:text-[#1C2826]">
-                                Read Story →
+                                {{ t('Read Story') }} →
                             </span>
                         </div>
                     </Link>
@@ -150,60 +153,7 @@ const handleBookClick = () => {
             </section>
         </main>
 
-        <!-- Quiet Luxury Footer (Client 3-Column Layout) -->
-        <footer class="bg-[#1C2826] text-[#FAF8F5]/80 py-16 px-6">
-            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-xs tracking-[0.12em]">
-                <!-- Column 1 -->
-                <div class="flex flex-col gap-3 uppercase">
-                    <Link href="/overview/news-stories" class="hover:text-[#C5A059] transition-colors">What's New?</Link>
-                    <Link href="/overview/our-heritage" class="hover:text-[#C5A059] transition-colors">Our Heritage</Link>
-                    <Link href="/getting-here" class="hover:text-[#C5A059] transition-colors">Getting Here</Link>
-                    <Link href="/contact-us" class="hover:text-[#C5A059] transition-colors">Contact Us</Link>
-                </div>
-
-                <!-- Column 2 -->
-                <div class="flex flex-col gap-3 uppercase">
-                    <Link href="/price-match-promise" class="hover:text-[#C5A059] transition-colors">Price Match Promise</Link>
-                    <a
-                        :href="modifyHref"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-[#C5A059] hover:underline"
-                    >
-                        Modify or cancel your booking
-                    </a>
-                    <Link href="/careers" class="hover:text-[#C5A059] transition-colors">Careers</Link>
-                </div>
-
-                <!-- Column 3: Email Subscription & Social Media -->
-                <div class="space-y-5">
-                    <div>
-                        <p class="uppercase text-[#C5A059] mb-2">Email Subscription</p>
-                        <p class="text-[#FAF8F5]/65 normal-case tracking-normal mb-3">
-                            {{ $page.props.footer?.newsletter_title || 'Receive quiet stories and seasonal privileges.' }}
-                        </p>
-                        <form @submit.prevent="pushDataLayer('submit_newsletter', { page: currentPath })" class="flex gap-2">
-                            <input
-                                type="email"
-                                required
-                                placeholder="Your email address"
-                                class="flex-1 bg-[#121B19] border border-[#2B3023] rounded-lg px-3 py-2 text-xs text-[#FAF8F5] placeholder-[#FAF8F5]/40 focus:outline-none focus:border-[#C5A059]"
-                            />
-                            <button type="submit" class="px-4 py-2 bg-[#C5A059] text-[#1C2826] uppercase tracking-wider text-[11px] font-medium rounded-lg hover:bg-[#D9CEB2]">
-                                Join
-                            </button>
-                        </form>
-                    </div>
-
-                    <div class="flex flex-wrap gap-4 uppercase pt-1">
-                        <a v-if="$page.props.footer?.instagram" :href="$page.props.footer.instagram" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">Instagram</a>
-                        <a v-if="$page.props.footer?.facebook" :href="$page.props.footer.facebook" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">Facebook</a>
-                        <a v-if="$page.props.footer?.youtube" :href="$page.props.footer.youtube" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">YouTube</a>
-                        <a v-if="$page.props.footer?.whatsapp" :href="$page.props.footer.whatsapp" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">WhatsApp</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
+        <LuxuryFooter />
         <CookieConsentBanner />
     </div>
 </template>
