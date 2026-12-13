@@ -83,7 +83,7 @@ class SettingsController extends Controller
             'footer_instagram' => Setting::getValue('footer_instagram', 'https://www.instagram.com/vijeboutiqueresort/'),
             'footer_facebook' => Setting::getValue('footer_facebook', 'https://www.facebook.com/vijeboutiqueresort/'),
             'footer_youtube' => Setting::getValue('footer_youtube', ''),
-            'footer_whatsapp' => Setting::getValue('footer_whatsapp', ''),
+            'footer_whatsapp' => Setting::getValue('footer_whatsapp', 'https://wa.me/6281138117814'),
         ];
 
         return Inertia::render('Admin/Settings/Index', [

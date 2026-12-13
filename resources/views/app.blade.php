@@ -64,5 +64,21 @@
         <!-- End Google Tag Manager (noscript) -->
         @endif
         @inertia
+        @if (!request()->is('admin*'))
+        <script
+            src="https://static.alaric.id/widget-booking/widget.offers-popup.min.js"
+            data-id="au-vbr-VBRH"
+            data-book-btn="room:Book Now,spa:Buy Spa Now"
+            data-book-btn-color="#a5724e"
+            data-autoslide="disable"
+            data-bottom="20px"
+            data-bottom-mobile="30px"
+            data-toggle-btn="room:Special Offers,spa:Spa Offers,transportation:Transportation Offers,merchandise:Merchandise Offers,fnb:FNB Offers,activity:Activity Offers,extras:Extras Offers"
+            data-toggle-btn-color="#000000"
+            data-show-on-scroll-at="room:25,spa:30,transportation:31,merchandise:32,fnb:33,activity:34,extras:35"
+            data-stack-order="1101"
+            data-map=":room,en:room,fr:room,zh:room,*dining*:fnb,*spa*:spa,*wellness*:spa,*:room"
+        ></script>
+        @endif
     </body>
 </html>

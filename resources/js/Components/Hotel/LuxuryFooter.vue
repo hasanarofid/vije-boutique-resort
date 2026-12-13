@@ -64,7 +64,7 @@ const { currentLocale, t } = useLocale();
             <a :href="$page.props.footer?.instagram || 'https://www.instagram.com/vijeboutiqueresort/'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">Instagram</a>
             <a :href="$page.props.footer?.facebook || 'https://www.facebook.com/vijeboutiqueresort/'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">Facebook</a>
             <a v-if="$page.props.footer?.youtube" :href="$page.props.footer.youtube" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">YouTube</a>
-            <a v-if="$page.props.footer?.whatsapp" :href="$page.props.footer.whatsapp" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">WhatsApp</a>
+            <a :href="$page.props.footer?.whatsapp || 'https://wa.me/6281138117814'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">WhatsApp</a>
           </div>
         </div>
       </div>

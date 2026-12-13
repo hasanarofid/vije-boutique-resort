@@ -100,7 +100,7 @@ class HandleInertiaRequests extends Middleware
                 'instagram' => \App\Models\Setting::getValue('footer_instagram', 'https://www.instagram.com/vijeboutiqueresort/'),
                 'facebook' => \App\Models\Setting::getValue('footer_facebook', 'https://www.facebook.com/vijeboutiqueresort/'),
                 'youtube' => \App\Models\Setting::getValue('footer_youtube', ''),
-                'whatsapp' => \App\Models\Setting::getValue('footer_whatsapp', ''),
+                'whatsapp' => \App\Models\Setting::getValue('footer_whatsapp', 'https://wa.me/6281138117814'),
             ],
         ];
     }
