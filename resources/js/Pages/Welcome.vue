@@ -153,32 +153,7 @@ const testimonials = [
     </section>
 
     <!-- 3. Rooms & Villas Showcase Section -->
-    <section id="villas" class="py-20 bg-[#FAF8F5] border-y border-luxury-sand/50">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
-          <div class="space-y-3">
-            <span class="text-xs uppercase tracking-[0.35em] text-luxury-bronze font-medium block">
-              {{ t('ACCOMMODATIONS') }}
-            </span>
-            <h2 class="font-serif text-4xl md:text-5xl text-luxury-charcoal font-light">
-              {{ t('Suites & Private Villas') }}
-            </h2>
-          </div>
-          <p class="text-xs lg:text-sm text-luxury-charcoal/70 max-w-md font-light mt-4 md:mt-0">
-            {{ t('Suites Subtitle') }}
-          </p>
-        </div>
-
-        <div class="space-y-16">
-          <RoomCardEditorial 
-            v-for="(villa, index) in (props.rooms && props.rooms.length > 0 ? props.rooms : [])" 
-            :key="villa.id"
-            :room="villa"
-            :isReversed="index % 2 !== 0"
-          />
-        </div>
-      </div>
-    </section>
+    <RoomCardEditorial :villas="props.rooms || []" />
 
     <!-- 4. Experience & Wellness Section -->
     <ExperienceShowcase />
