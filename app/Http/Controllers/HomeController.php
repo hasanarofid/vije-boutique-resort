@@ -22,7 +22,10 @@ class HomeController extends Controller
             'whatsapp_number' => '628814959247',
         ];
 
-        $rooms = Room::where('is_available', true)->get();
+        $rooms = Room::where('is_available', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
         if ($locale !== 'en') {
             $rooms->transform(function ($room) use ($locale) {

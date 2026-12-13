@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EditorialPageController;
 use App\Http\Controllers\GuestBookingController;
+use App\Http\Controllers\AlaricController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UtmTrackingController;
@@ -119,6 +120,7 @@ Route::get('/api/alaric/calendar', [AlaricCalendarController::class, 'index'])->
 Route::post('/api/booking-clicks', [UtmTrackingController::class, 'store'])
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->name('api.booking-clicks.store');
+Route::get('/api/alaric/calendar', [AlaricController::class, 'calendar'])->name('api.alaric.calendar');
 
 // Admin CMS & Hotel Management Routes (Admin & Staff Access)
 Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|content_manager'])->prefix('admin')->name('admin.')->group(function () {

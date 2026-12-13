@@ -18,16 +18,21 @@ const fileError = ref('');
 
 const form = useForm({
   name: props.room?.name || '',
-  category: props.room?.category || 'Pool Villa',
+  room_code: props.room?.room_code || '',
+  category: props.room?.category || 'POOL VILLA',
+  view_type: props.room?.view_type || '',
   badge: props.room?.badge || '',
   description: props.room?.description || '',
   price_per_night: props.room?.price_per_night || '',
   size_sqm: props.room?.size_sqm || '',
-  capacity: props.room?.capacity || '2 Guests',
-  bed_type: props.room?.bed_type || 'King Bed',
+  capacity: props.room?.capacity || '2 Adults',
+  max_adults: props.room?.max_adults ?? 2,
+  max_children: props.room?.max_children ?? 0,
+  bed_type: props.room?.bed_type || 'Double Bed',
   image_url: props.room?.image_url || '',
   image_file: null,
   total_units: props.room?.total_units || 1,
+  sort_order: props.room?.sort_order ?? 0,
   is_available: props.room?.is_available ?? true,
 });
 
@@ -100,6 +105,14 @@ const submit = () => {
             <p v-if="form.errors.name" class="text-xs text-rose-600 mt-1">{{ form.errors.name }}</p>
           </div>
           <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Kode Kamar (Alaric / Slug)</label>
+            <input v-model="form.room_code" type="text" placeholder="SGV / SJV / PVG / PVJ" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">View</label>
+            <input v-model="form.view_type" type="text" placeholder="Jungle View / Garden View" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+          </div>
+          <div>
             <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Kategori</label>
             <input v-model="form.category" type="text" required class="w-full rounded-xl border-[#D9CEB2] text-sm" />
           </div>
@@ -124,8 +137,20 @@ const submit = () => {
             <input v-model="form.bed_type" type="text" required class="w-full rounded-xl border-[#D9CEB2] text-sm" />
           </div>
           <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Maks. Dewasa</label>
+            <input v-model="form.max_adults" type="number" min="1" max="20" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Maks. Anak</label>
+            <input v-model="form.max_children" type="number" min="0" max="20" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+          </div>
+          <div>
             <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Total Unit</label>
             <input v-model="form.total_units" type="number" required min="1" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Urutan Tampil</label>
+            <input v-model="form.sort_order" type="number" min="0" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
           </div>
           <div class="flex items-center gap-2 pt-6">
             <input id="is_available" v-model="form.is_available" type="checkbox" class="rounded border-[#D9CEB2] text-[#1C2826]" />

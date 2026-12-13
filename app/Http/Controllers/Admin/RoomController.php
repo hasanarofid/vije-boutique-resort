@@ -13,7 +13,10 @@ class RoomController extends Controller
 {
     public function index()
     {
-        $rooms = Room::withCount('bookings')->latest()->get();
+        $rooms = Room::withCount('bookings')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
         return Inertia::render('Admin/Rooms/Index', [
             'rooms' => $rooms
@@ -36,20 +39,7 @@ class RoomController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'category' => 'required|string|max:255',
-            'badge' => 'nullable|string|max:255',
-            'description' => 'nullable|string',
-            'price_per_night' => 'required|numeric|min:0',
-            'size_sqm' => 'required|string|max:100',
-            'capacity' => 'required|string|max:100',
-            'bed_type' => 'required|string|max:100',
-            'image_url' => 'nullable|string|max:500',
-            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:4096',
-            'total_units' => 'required|integer|min:1',
-            'is_available' => 'boolean',
-        ]);
+        $validated = $this->validateRoom($request);
 
         if ($request->hasFile('image_file')) {
             $path = $request->file('image_file')->store('rooms', 'public');
@@ -66,20 +56,7 @@ class RoomController extends Controller
 
     public function update(Request $request, Room $room)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'category' => 'required|string|max:255',
-            'badge' => 'nullable|string|max:255',
-            'description' => 'nullable|string',
-            'price_per_night' => 'required|numeric|min:0',
-            'size_sqm' => 'required|string|max:100',
-            'capacity' => 'required|string|max:100',
-            'bed_type' => 'required|string|max:100',
-            'image_url' => 'nullable|string|max:500',
-            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:4096',
-            'total_units' => 'required|integer|min:1',
-            'is_available' => 'boolean',
-        ]);
+        $validated = $this->validateRoom($request);
 
         if ($request->hasFile('image_file')) {
             if ($room->image_url && str_starts_with($room->image_url, '/storage/rooms/')) {
@@ -93,6 +70,29 @@ class RoomController extends Controller
         $room->update($validated);
 
         return redirect()->route('admin.rooms.index')->with('success', 'Detail Kamar berhasil diperbarui!');
+    }
+
+    protected function validateRoom(Request $request): array
+    {
+        return $request->validate([
+            'name' => 'required|string|max:255',
+            'room_code' => 'nullable|string|max:50',
+            'category' => 'required|string|max:255',
+            'view_type' => 'nullable|string|max:100',
+            'badge' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'price_per_night' => 'required|numeric|min:0',
+            'size_sqm' => 'required|string|max:100',
+            'capacity' => 'required|string|max:100',
+            'max_adults' => 'nullable|integer|min:1|max:20',
+            'max_children' => 'nullable|integer|min:0|max:20',
+            'bed_type' => 'required|string|max:100',
+            'image_url' => 'nullable|string|max:500',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:4096',
+            'total_units' => 'required|integer|min:1',
+            'is_available' => 'boolean',
+            'sort_order' => 'nullable|integer|min:0',
+        ]);
     }
 
     public function destroy(Room $room)
