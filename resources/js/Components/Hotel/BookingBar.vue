@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { Calendar, Users, Home, Search, ArrowRight, User, Mail, Phone, CreditCard, Sparkles, MessageSquare, Tag } from 'lucide-vue-next';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
 import { useLocale } from '@/composables/useLocale';
@@ -59,6 +59,22 @@ nextDay.setDate(nextDay.getDate() + 4);
 
 checkInDate.value = tomorrow.toISOString().split('T')[0];
 checkOutDate.value = nextDay.toISOString().split('T')[0];
+
+const todayIso = today.toISOString().split('T')[0];
+
+const minCheckOutDate = computed(() => {
+  if (!checkInDate.value) return todayIso;
+  const d = new Date(checkInDate.value);
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().split('T')[0];
+});
+
+watch(checkInDate, (newVal) => {
+  if (!newVal) return;
+  if (!checkOutDate.value || checkOutDate.value <= newVal) {
+    checkOutDate.value = minCheckOutDate.value;
+  }
+});
 
 if (props.rooms && props.rooms.length > 0) {
   selectedRoomId.value = props.rooms[0].id;
@@ -154,6 +170,7 @@ const handleBookingSubmit = () => {
             <input 
               type="date" 
               v-model="checkInDate"
+              :min="todayIso"
               required
               class="bg-transparent border-0 p-0 text-xs font-medium text-[#1C2826] focus:ring-0 cursor-pointer"
             />
@@ -168,6 +185,7 @@ const handleBookingSubmit = () => {
             <input 
               type="date" 
               v-model="checkOutDate"
+              :min="minCheckOutDate"
               required
               class="bg-transparent border-0 p-0 text-xs font-medium text-[#1C2826] focus:ring-0 cursor-pointer"
             />
