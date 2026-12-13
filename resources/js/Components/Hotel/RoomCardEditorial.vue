@@ -50,7 +50,7 @@ defineProps({
           >
             <div class="aspect-[16/10] overflow-hidden bg-luxury-sand/30">
               <img 
-                :src="villa.image" 
+                :src="villa.image_url || villa.image || '/images/rooms/suite-garden-view.jpg'" 
                 :alt="villa.name" 
                 class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
@@ -86,15 +86,15 @@ defineProps({
             <div class="grid grid-cols-3 gap-4 py-4 border-y border-luxury-sand/40 text-xs text-luxury-charcoal/80">
               <div class="flex items-center space-x-2">
                 <Maximize2 class="w-4 h-4 text-luxury-gold shrink-0" />
-                <span>{{ villa.size }}</span>
+                <span>{{ villa.size_sqm || villa.size || '-' }}</span>
               </div>
               <div class="flex items-center space-x-2">
                 <Users class="w-4 h-4 text-luxury-gold shrink-0" />
-                <span>{{ villa.capacity }}</span>
+                <span>{{ villa.capacity || '-' }}</span>
               </div>
               <div class="flex items-center space-x-2">
                 <BedDouble class="w-4 h-4 text-luxury-gold shrink-0" />
-                <span>{{ villa.bed }}</span>
+                <span>{{ villa.bed_type || villa.bed || '-' }}</span>
               </div>
             </div>
 
@@ -109,18 +109,18 @@ defineProps({
             <!-- Price & CTA -->
             <div class="pt-4 flex items-center justify-between">
               <div>
-                <span class="text-[10px] uppercase tracking-widest text-luxury-charcoal/60 block">Starting From</span>
+                <span class="text-[10px] uppercase tracking-widest text-luxury-charcoal/60 block">{{ t('Starting From') }}</span>
                 <span class="font-serif text-2xl text-luxury-charcoal font-medium">
-                  IDR {{ Number(villa.price).toLocaleString('id-ID') }}
+                  IDR {{ Number(villa.price_per_night || villa.price || 0).toLocaleString('id-ID') }}
                 </span>
-                <span class="text-xs text-luxury-charcoal/60"> / night</span>
+                <span class="text-xs text-luxury-charcoal/60"> / {{ t('night') }}</span>
               </div>
 
               <a 
                 :href="`#booking`"
                 class="inline-flex items-center space-x-2 px-6 py-3 bg-luxury-charcoal hover:bg-luxury-gold text-white hover:text-luxury-charcoal transition-all duration-300 text-xs uppercase tracking-[0.2em] font-medium group"
               >
-                <span>Reserve</span>
+                <span>{{ t('Reserve') }}</span>
                 <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
