@@ -42,9 +42,12 @@ return [
     ],
 
     'alaric' => [
-        'booking_url' => env('ALARIC_BOOKING_URL', 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html'),
-        'modify_url' => env('ALARIC_MODIFY_URL', 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html'),
-        'property_id' => env('ALARIC_PROPERTY_ID'),
+        'booking_url' => env('ALARIC_BOOKING_URL', 'https://booking.vijeboutiqueresort.com/rates/index'),
+        'modify_url' => env('ALARIC_MODIFY_URL', 'https://booking.vijeboutiqueresort.com/rates/index'),
+        'property_id' => env('ALARIC_PROPERTY_ID', 'VBRH'),
+        'calendar_url' => env('ALARIC_CALENDAR_URL', 'https://webapi-au.alaric.id/vbr/x/calendar/VBRH'),
+        'calendar_user' => env('ALARIC_CALENDAR_USER'),
+        'calendar_pass' => env('ALARIC_CALENDAR_PASS'),
     ],
 
     'gtm' => [

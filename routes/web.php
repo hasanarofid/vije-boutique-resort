@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlaricCalendarController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EditorialPageController;
@@ -114,6 +115,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/api/alaric/calendar', [AlaricCalendarController::class, 'index'])->name('api.alaric.calendar');
 Route::post('/api/booking-clicks', [UtmTrackingController::class, 'store'])
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->name('api.booking-clicks.store');

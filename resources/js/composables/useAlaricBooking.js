@@ -34,12 +34,57 @@ export function useAlaricBooking() {
 
     const getAlaricUrls = () => {
         const alaric = page.props?.alaric || {};
-        const demoFallback = 'https://www.booking.com/hotel/id/vije-boutique-resort-ubud.id.html';
-        const isPlaceholder = (url) => !url || url.includes('example.com');
+        const liveUrl = 'https://booking.vijeboutiqueresort.com/rates/index';
+        const isPlaceholder = (url) => !url || url.includes('example.com') || url.includes('booking.com/hotel');
         return {
-            bookingUrl: isPlaceholder(alaric.booking_url) ? demoFallback : alaric.booking_url,
-            modifyUrl: isPlaceholder(alaric.modify_url) ? demoFallback : alaric.modify_url,
+            bookingUrl: isPlaceholder(alaric.booking_url) ? liveUrl : alaric.booking_url,
+            modifyUrl: isPlaceholder(alaric.modify_url) ? liveUrl : alaric.modify_url,
+            propertyId: alaric.property_id || 'VBRH',
         };
+    };
+
+    const formatDateDmy = (isoDate) => {
+        if (!isoDate || typeof isoDate !== 'string') return '';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    };
+
+    /**
+     * Submit reservation search via POST to Alaric Booking Engine (BookingForm[...] format).
+     */
+    const submitAlaricPost = ({ checkIn, checkOut, adults = 2, offerCode = '', hotelCode = null } = {}) => {
+        if (typeof document === 'undefined') return;
+        const { bookingUrl, propertyId } = getAlaricUrls();
+        const currentParams = new URLSearchParams(window.location.search);
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = bookingUrl;
+        form.target = '_blank';
+        form.style.display = 'none';
+
+        const fields = {
+            'BookingForm[hotel]': hotelCode || propertyId,
+            'BookingForm[checkin]': formatDateDmy(checkIn),
+            'BookingForm[checkout]': formatDateDmy(checkOut),
+            'BookingForm[adults]': String(adults),
+            'BookingForm[offer_code]': offerCode ? String(offerCode).trim() : '',
+            'BookingForm[utm_source]': currentParams.get('utm_source') || 'vije_website',
+            'BookingForm[utm_source_session_id]': currentParams.get('gclid') || currentParams.get('fbclid') || '',
+        };
+
+        Object.entries(fields).forEach(([name, value]) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = name;
+            input.value = value;
+            form.appendChild(input);
+        });
+
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
     };
 
     /**
@@ -117,6 +162,7 @@ export function useAlaricBooking() {
     return {
         getBookingHref,
         getModifyHref,
+        submitAlaricPost,
         trackBookNow,
         pushDataLayer,
     };

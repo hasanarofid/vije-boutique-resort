@@ -1,10 +1,10 @@
 <script setup>
-import { ref, computed } from 'vue';
-import { Calendar, Users, Home, Search, ArrowRight, User, Mail, Phone, CreditCard, Sparkles, MessageSquare } from 'lucide-vue-next';
+import { ref, computed, onMounted } from 'vue';
+import { Calendar, Users, Home, Search, ArrowRight, User, Mail, Phone, CreditCard, Sparkles, MessageSquare, Tag } from 'lucide-vue-next';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
 import { useLocale } from '@/composables/useLocale';
 
-const { getBookingHref, trackBookNow } = useAlaricBooking();
+const { getBookingHref, submitAlaricPost, trackBookNow } = useAlaricBooking();
 const { t } = useLocale();
 
 const props = defineProps({
@@ -25,6 +25,27 @@ const guestEmail = ref('');
 const guestPhone = ref('');
 const paymentMethod = ref('QRIS');
 const specialRequests = ref('');
+const offerCode = ref('');
+const calendarDates = ref({});
+
+onMounted(async () => {
+  try {
+    const res = await fetch('/api/alaric/calendar', { headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.dates && typeof json.dates === 'object') {
+        calendarDates.value = json.dates;
+      }
+    }
+  } catch {
+    // Keep silent fallback to static room price
+  }
+});
+
+const liveCheckInStatus = computed(() => {
+  if (!checkInDate.value || !calendarDates.value) return null;
+  return calendarDates.value[checkInDate.value] || null;
+});
 
 const isSubmitting = ref(false);
 const errorMessage = ref('');
@@ -78,7 +99,13 @@ const handleBookingSubmit = () => {
     targetUrl,
   });
 
-  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+  submitAlaricPost({
+    checkIn: checkInDate.value,
+    checkOut: checkOutDate.value,
+    adults: guestsCount.value,
+    offerCode: offerCode.value,
+  });
+
   isSubmitting.value = false;
 };
 </script>
@@ -100,7 +127,12 @@ const handleBookingSubmit = () => {
 
         <div v-if="selectedRoom" class="text-left sm:text-right bg-[#F4EFE6] px-4 py-2.5 rounded-2xl border border-[#E6DEC9]">
           <span class="text-[10px] font-mono uppercase text-[#1C2826]/60 block">{{ t('Estimated Total') }} ({{ nightsCount }} {{ t('Nights') }})</span>
-          <span class="font-serif text-xl font-bold text-[#1C2826]">Rp {{ Number(calculatedTotal).toLocaleString('id-ID') }}</span>
+          <span class="font-serif text-xl font-bold text-[#1C2826]">
+            {{ liveCheckInStatus?.formatted_price ? liveCheckInStatus.formatted_price + ' / night' : 'Rp ' + Number(calculatedTotal).toLocaleString('id-ID') }}
+          </span>
+          <span v-if="liveCheckInStatus && !liveCheckInStatus.allotment" class="block text-[10px] text-rose-600 font-medium">
+            Sold out on selected check-in
+          </span>
         </div>
       </div>
 
@@ -173,6 +205,19 @@ const handleBookingSubmit = () => {
                 {{ rm.name }} (Rp {{ Number(rm.price_per_night).toLocaleString('id-ID') }})
               </option>
             </select>
+          </div>
+
+          <!-- Promo / Offer Code -->
+          <div class="lg:col-span-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
+              <Tag class="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+              <input
+                type="text"
+                v-model="offerCode"
+                placeholder="Promo / Offer Code (Optional)"
+                class="w-full bg-transparent border-0 p-0 text-xs text-[#1C2826] placeholder-[#1C2826]/40 focus:ring-0"
+              />
+            </div>
           </div>
         </div>
 

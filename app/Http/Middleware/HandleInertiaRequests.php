@@ -93,6 +93,7 @@ class HandleInertiaRequests extends Middleware
             'alaric' => [
                 'booking_url' => \App\Models\Setting::getValue('alaric_booking_url', config('services.alaric.booking_url')),
                 'modify_url'  => \App\Models\Setting::getValue('alaric_modify_url', config('services.alaric.modify_url')),
+                'property_id' => config('services.alaric.property_id', 'VBRH'),
             ],
             'footer' => [
                 'newsletter_title' => \App\Models\Setting::getValue('footer_newsletter_title', 'Receive quiet stories and seasonal privileges.'),
