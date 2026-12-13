@@ -144,7 +144,10 @@ const handleBookingSubmit = () => {
         <div v-if="selectedRoom" class="text-left sm:text-right bg-[#F4EFE6] px-4 py-2.5 rounded-2xl border border-[#E6DEC9]">
           <span class="text-[10px] font-mono uppercase text-[#1C2826]/60 block">{{ t('Estimated Total') }} ({{ nightsCount }} {{ t('Nights') }})</span>
           <span class="font-serif text-xl font-bold text-[#1C2826]">
-            {{ liveCheckInStatus?.formatted_price ? liveCheckInStatus.formatted_price + ' / night' : 'Rp ' + Number(calculatedTotal).toLocaleString('id-ID') }}
+            Rp {{ Number(calculatedTotal).toLocaleString('id-ID') }}
+          </span>
+          <span v-if="liveCheckInStatus?.formatted_price" class="block text-[10px] font-mono text-[#1C2826]/65 mt-0.5">
+            Alaric live rate from {{ liveCheckInStatus.formatted_price }} / night
           </span>
           <span v-if="liveCheckInStatus && !liveCheckInStatus.allotment" class="block text-[10px] text-rose-600 font-medium">
             Sold out on selected check-in
