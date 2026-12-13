@@ -32,8 +32,9 @@ const { currentLocale, t } = useLocale();
         <Link :href="`/${currentLocale}/careers`" class="hover:text-[#C5A059] transition-colors">{{ t('Careers') }}</Link>
       </div>
 
-      <!-- Column 3: Email Subscription & Social Media -->
+      <!-- Column 3: Social Media (Email Subscription hidden for now) -->
       <div class="space-y-5">
+        <!--
         <div>
           <p class="uppercase text-[#C5A059] mb-2 font-medium">{{ t('Email Subscription') }}</p>
           <p class="text-[#FAF8F5]/65 normal-case tracking-normal mb-3">
@@ -51,12 +52,20 @@ const { currentLocale, t } = useLocale();
             </button>
           </form>
         </div>
+        -->
 
-        <div class="flex flex-wrap gap-5 uppercase pt-1">
-          <a :href="$page.props.footer?.instagram || 'https://instagram.com/vijeboutiqueresort'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">Instagram</a>
-          <a :href="$page.props.footer?.facebook || 'https://facebook.com/vijeboutiqueresort'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">Facebook</a>
-          <a :href="$page.props.footer?.youtube || 'https://youtube.com/@vijeboutiqueresort'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">YouTube</a>
-          <a :href="$page.props.footer?.whatsapp || 'https://wa.me/628814959247'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">WhatsApp</a>
+        <div>
+          <p class="uppercase text-[#C5A059] mb-3 font-medium">{{ t('Connect With Us') }}</p>
+          <p class="text-[#FAF8F5]/65 normal-case tracking-normal mb-4 leading-relaxed">
+            Jalan Suweta, Ubud, Bali<br />
+            reservation@vijeboutiqueresort.com
+          </p>
+          <div class="flex flex-wrap gap-5 uppercase pt-1">
+            <a :href="$page.props.footer?.instagram || 'https://www.instagram.com/vijeboutiqueresort/'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">Instagram</a>
+            <a :href="$page.props.footer?.facebook || 'https://www.facebook.com/vijeboutiqueresort/'" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">Facebook</a>
+            <a v-if="$page.props.footer?.youtube" :href="$page.props.footer.youtube" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">YouTube</a>
+            <a v-if="$page.props.footer?.whatsapp" :href="$page.props.footer.whatsapp" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059] transition-colors">WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>

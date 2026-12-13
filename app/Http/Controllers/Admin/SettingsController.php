@@ -80,10 +80,10 @@ class SettingsController extends Controller
             'finance_api_token' => Setting::getValue('finance_api_token', ''),
 
             'footer_newsletter_title' => Setting::getValue('footer_newsletter_title', 'Receive quiet stories and seasonal privileges.'),
-            'footer_instagram' => Setting::getValue('footer_instagram', 'https://instagram.com/vijeboutiqueresort'),
-            'footer_facebook' => Setting::getValue('footer_facebook', ''),
+            'footer_instagram' => Setting::getValue('footer_instagram', 'https://www.instagram.com/vijeboutiqueresort/'),
+            'footer_facebook' => Setting::getValue('footer_facebook', 'https://www.facebook.com/vijeboutiqueresort/'),
             'footer_youtube' => Setting::getValue('footer_youtube', ''),
-            'footer_whatsapp' => Setting::getValue('footer_whatsapp', 'https://wa.me/628814959247'),
+            'footer_whatsapp' => Setting::getValue('footer_whatsapp', ''),
         ];
 
         return Inertia::render('Admin/Settings/Index', [
