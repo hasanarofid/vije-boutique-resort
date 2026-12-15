@@ -135,6 +135,8 @@ Route::middleware(['auth', 'role:admin|super_admin|reservation_staff|finance|con
     Route::resource('rooms', RoomController::class)->except(['show']);
     Route::resource('posts', PostController::class)->except(['show']);
     Route::resource('pages', PageController::class)->except(['show']);
+    Route::get('/pages/sections/{section}/edit', [PageController::class, 'editSection'])->name('pages.sections.edit');
+    Route::put('/pages/sections/{section}', [PageController::class, 'updateSection'])->name('pages.sections.update');
     Route::get('/finance', [FinanceController::class, 'index'])->name('finance.index');
     Route::get('/utm-tracking', [UtmTrackingController::class, 'index'])->name('utm-tracking.index');
     Route::get('/languages', [LanguageController::class, 'index'])->name('languages.index');

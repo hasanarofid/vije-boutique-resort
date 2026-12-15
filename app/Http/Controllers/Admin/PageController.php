@@ -6,18 +6,26 @@ use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Models\Section;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 
 class PageController extends Controller
 {
     /**
-     * Display a listing of the pages.
+     * Display Home sections separately + pages list for SEO management.
      */
     public function index()
     {
+        $homePage = Page::where('slug', 'home')->first();
+        $homeSections = $homePage
+            ? $homePage->sections()->orderBy('order')->get()
+            : collect();
+
         return Inertia::render('Admin/Pages/Index', [
-            'pages' => Page::withCount('sections')->get()
+            'homePage' => $homePage,
+            'homeSections' => $homeSections,
+            'pages' => Page::withCount('sections')->get(),
         ]);
     }
 
@@ -46,12 +54,12 @@ class PageController extends Controller
     }
 
     /**
-     * Show the form for editing the specified page and its dynamic sections.
+     * Show the form for editing page metadata / SEO.
      */
     public function edit(Page $page)
     {
         return Inertia::render('Admin/Pages/CreateEdit', [
-            'page' => $page->load('sections')
+            'page' => $page->load('sections'),
         ]);
     }
 
@@ -70,23 +78,53 @@ class PageController extends Controller
         $validated['slug'] = Str::slug($validated['slug']);
         $page->update($validated);
 
-        return redirect()->route('admin.pages.edit', $page->id)->with('success', 'Detail halaman berhasil diperbarui.');
+        return redirect()->route('admin.pages.index')->with('success', 'Detail halaman berhasil diperbarui.');
     }
 
     /**
-     * Update a specific layout section in the page.
+     * Edit an individual section (Hero Slider, Testimonials, Editorial, etc.).
      */
-    public function updateSection(Request $request, Page $page, Section $section)
+    public function editSection(Section $section)
+    {
+        return Inertia::render('Admin/Pages/EditSection', [
+            'section' => $section->load('page'),
+        ]);
+    }
+
+    /**
+     * Update an individual section with optional uploaded slide images.
+     */
+    public function updateSection(Request $request, Section $section)
     {
         $validated = $request->validate([
-            'title' => 'nullable|string|max:100',
-            'content' => 'required|array',
+            'title' => 'required|string|max:120',
             'is_active' => 'required|boolean',
+            'order' => 'required|integer|min:0',
+            'content' => 'required|array',
+            'hero_files' => 'nullable|array',
+            'hero_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:8192',
         ]);
 
-        $section->update($validated);
+        $content = $validated['content'];
 
-        return redirect()->back()->with('success', "Bagian '{$section->title}' berhasil diperbarui.");
+        if ($section->key === 'hero' && isset($content['slides']) && is_array($content['slides'])) {
+            $uploadedFiles = $request->file('hero_files', []);
+            foreach ($content['slides'] as $idx => $slide) {
+                if (isset($uploadedFiles[$idx]) && $uploadedFiles[$idx]) {
+                    $path = Storage::disk('public')->putFile('hero', $uploadedFiles[$idx]);
+                    $content['slides'][$idx]['image_url'] = '/storage/' . $path;
+                }
+            }
+        }
+
+        $section->update([
+            'title' => $validated['title'],
+            'is_active' => (bool) $validated['is_active'],
+            'order' => (int) $validated['order'],
+            'content' => $content,
+        ]);
+
+        return redirect()->route('admin.pages.index')->with('success', "Section '{$section->title}' berhasil diperbarui.");
     }
 
     /**

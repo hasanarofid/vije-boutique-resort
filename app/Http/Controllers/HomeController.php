@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Page;
 use App\Models\Room;
 use App\Models\Setting;
 use App\Services\TranslationService;
@@ -34,9 +35,15 @@ class HomeController extends Controller
             });
         }
 
+        $homePage = Page::where('slug', 'home')->first();
+        $sections = $homePage
+            ? $homePage->sections()->orderBy('order')->get()->keyBy('key')
+            : collect();
+
         return Inertia::render('Welcome', [
             'settings' => $settings,
             'rooms' => $rooms,
+            'sections' => $sections,
             'navigation' => [],
         ]);
     }
