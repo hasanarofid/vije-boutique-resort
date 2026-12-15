@@ -28,7 +28,7 @@ const isMobileSidebarOpen = ref(false);
 const openGroups = ref({
   'Resort & Booking': false,
   'Custom Halaman Depan': false,
-  'Marketing & Finance': false,
+  'Marketing & Tracking': false,
 });
 
 const toggleGroup = (name) => {
@@ -55,9 +55,6 @@ const navigation = computed(() => {
   const marketingChildren = [
     { name: 'UTM Tracking', href: route('admin.utm-tracking.index'), current: route().current('admin.utm-tracking.*') },
   ];
-  if (userRoles.value.includes('finance') || isSuperAdmin.value) {
-    marketingChildren.push({ name: 'Alaric & Finance', href: route('admin.finance.index'), current: route().current('admin.finance.*') });
-  }
 
   const items = [
     { name: 'Overview', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
@@ -80,7 +77,7 @@ const navigation = computed(() => {
       ],
     },
     {
-      name: 'Marketing & Finance',
+      name: 'Marketing & Tracking',
       icon: BarChart3,
       children: marketingChildren,
     },
