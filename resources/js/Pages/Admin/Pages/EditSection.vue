@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { ArrowLeft, Plus, Trash2, UploadCloud, Save } from 'lucide-vue-next';
@@ -21,6 +21,8 @@ const offerPages = {
   'seasonal-offers': 'Seasonal Offers',
 };
 const offerFiles = ref([]);
+const maxOfferPhotoBytes = 300 * 1024;
+const hasOversizeOfferPhoto = computed(() => offerFiles.value.some((file) => file && file.size > maxOfferPhotoBytes));
 
 // Build initial content per section type
 const buildInitialContent = () => {
@@ -168,6 +170,7 @@ const removeTestimonial = (idx) => {
 };
 
 const submit = () => {
+  if (key === 'exclusive_offers' && hasOversizeOfferPhoto.value) return;
   form.hero_files = heroFiles.value;
   form.offer_files = offerFiles.value;
   form.transform((data) => ({ ...data, _method: 'PUT' })).post(
@@ -346,9 +349,12 @@ const submit = () => {
               </select>
             </label>
             <img v-if="item.image_url" :src="item.image_url" alt="Foto penawaran saat ini" class="aspect-[3/2] w-40 rounded object-cover" />
-            <label class="block text-sm">Foto (maks. 8 MB)
-              <input :key="item" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="mt-1 block w-full text-sm" @change="offerFiles[idx] = $event.target.files?.[0] || null" />
+            <label class="block text-sm">Foto (maks. 300 KB per file)
+              <input :key="item" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="mt-1 block w-full text-sm"
+                :aria-invalid="offerFiles[idx]?.size > maxOfferPhotoBytes" :aria-describedby="offerFiles[idx]?.size > maxOfferPhotoBytes ? `offer-photo-error-${idx}` : undefined"
+                @change="offerFiles[idx] = $event.target.files?.[0] || null" />
             </label>
+            <p v-if="offerFiles[idx]?.size > maxOfferPhotoBytes" :id="`offer-photo-error-${idx}`" role="alert" class="text-sm text-red-700">Foto lebih dari 300 KB. Kompres atau pilih foto lain sebelum menyimpan.</p>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <label class="inline-flex items-center gap-2 text-sm"><input v-model="item.is_active" type="checkbox" /> Publikasikan kartu</label>
               <button type="button" class="text-sm font-semibold text-red-700" @click="removeOffer(idx)">Hapus kartu</button>
@@ -468,7 +474,7 @@ const submit = () => {
           </Link>
           <button
             type="submit"
-            :disabled="form.processing"
+            :disabled="form.processing || (key === 'exclusive_offers' && hasOversizeOfferPhoto)"
             class="px-7 py-3 bg-[#1C2826] hover:bg-[#2B3023] text-[#FAF8F5] rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center gap-2 disabled:opacity-60"
           >
             <Save class="w-4 h-4 text-[#C5A059]" />

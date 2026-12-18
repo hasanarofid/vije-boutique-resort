@@ -125,7 +125,8 @@ class PageController extends Controller
                 'content.items.*.image_url' => ['nullable', 'string', 'max:255', 'regex:~^/(?:storage/offers|images)/[A-Za-z0-9._/-]+\.(?:jpg|jpeg|png|webp|avif)$~i', 'not_regex:~(?:^|/)\.\.(?:/|$)~'],
                 'content.items.*.is_active' => 'required|boolean',
                 'offer_files' => 'nullable|array|max:3',
-                'offer_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:8192',
+                // Keep three optimized photos plus form data below Nginx's default 1 MiB request limit.
+                'offer_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:300',
             ])['content'] ?? [];
 
             foreach ($content['items'] ?? [] as $idx => $item) {
