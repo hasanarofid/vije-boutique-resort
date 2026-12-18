@@ -137,17 +137,19 @@ const drawerMenus = computed(() => {
         : 'bg-gradient-to-b from-black/70 via-black/30 to-transparent py-5 sm:py-6 text-white'
     ]"
   >
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
       <!-- Left: Hamburger Menu Button + Language Dropdown (Kempinski Style) -->
-      <div class="flex items-center space-x-3 sm:space-x-5">
+      <div class="flex items-center gap-1 sm:gap-5">
         <button 
+          type="button"
           @click="mobileMenuOpen = !mobileMenuOpen"
-          class="p-2 -ml-1 rounded-lg focus:outline-none transition-colors"
+          class="grid h-11 w-11 shrink-0 -ml-1 place-items-center rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-12 sm:w-12"
           :class="(isScrolled || mobileMenuOpen || props.solid) ? 'text-luxury-charcoal hover:text-luxury-gold' : 'text-white hover:text-luxury-sand'"
           aria-label="Toggle menu"
+          :aria-expanded="mobileMenuOpen"
         >
-          <Menu v-if="!mobileMenuOpen" class="w-6 h-6" />
-          <X v-else class="w-6 h-6" />
+          <Menu v-if="!mobileMenuOpen" class="h-8 w-8 sm:h-9 sm:w-9" :stroke-width="1.5" aria-hidden="true" />
+          <X v-else class="h-8 w-8 sm:h-9 sm:w-9" :stroke-width="1.5" aria-hidden="true" />
         </button>
 
         <!-- Language Dropdown -->
@@ -191,31 +193,17 @@ const drawerMenus = computed(() => {
       </div>
 
       <!-- Center: Brand Logo -->
-      <a :href="'/' + currentLocale" class="flex items-center space-x-2.5 sm:space-x-3 group">
+      <a :href="'/' + currentLocale" class="group rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
         <img 
-          src="/images/vije-logo.webp" 
+          src="/images/vije-logo-web-1.png"
           alt="Vije Boutique Resort" 
           class="h-9 sm:h-10 lg:h-12 w-auto object-contain transition-all duration-300 group-hover:scale-105"
           :class="(isScrolled || mobileMenuOpen || props.solid) ? 'brightness-0 opacity-90' : 'brightness-100'"
         />
-        <div class="flex flex-col">
-          <span 
-            class="font-serif text-lg sm:text-xl lg:text-2xl font-light tracking-widest uppercase transition-colors" 
-            :class="(isScrolled || mobileMenuOpen || props.solid) ? 'text-luxury-charcoal' : 'text-white'"
-          >
-            Vije
-          </span>
-          <span 
-            class="text-[7.5px] sm:text-[8px] lg:text-[9px] uppercase tracking-[0.3em] font-medium transition-colors" 
-            :class="(isScrolled || mobileMenuOpen || props.solid) ? 'text-luxury-gold' : 'text-luxury-sand'"
-          >
-            Boutique Resort
-          </span>
-        </div>
       </a>
 
       <!-- Right: Book Your Stay -->
-      <div class="flex items-center">
+      <div class="flex items-center justify-self-end">
         <a 
           href="#booking"
           class="inline-flex items-center justify-center px-4 sm:px-5 lg:px-6 py-2 sm:py-2.5 text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
