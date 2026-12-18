@@ -9,7 +9,6 @@ import DiningEditorial from '@/Components/Hotel/DiningEditorial.vue';
 import ImmersiveGallery from '@/Components/Hotel/ImmersiveGallery.vue';
 import LuxuryFooter from '@/Components/Hotel/LuxuryFooter.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
-import BookingConfirmationModal from '@/Components/Hotel/BookingConfirmationModal.vue';
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 import { useLocale } from '@/composables/useLocale';
 
@@ -30,14 +29,6 @@ const props = defineProps({
 
 const pageData = usePage();
 const user = pageData.props.auth?.user;
-
-const isConfirmationModalOpen = ref(false);
-const confirmedBooking = ref(null);
-
-const handleBookingSuccess = (bookingData) => {
-  confirmedBooking.value = bookingData;
-  isConfirmationModalOpen.value = true;
-};
 
 // Hero Slider (Kempinski-style) sourced from CMS `hero` section
 const defaultSlides = [
@@ -270,10 +261,7 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
 
     <!-- Floating Direct Booking Reservation Section (#booking) -->
     <div class="relative -mt-16 z-30">
-      <BookingBar
-        :rooms="props.rooms"
-        @bookingSuccess="handleBookingSuccess"
-      />
+      <BookingBar />
     </div>
 
     <!-- 2. Editorial Introduction Section -->
@@ -391,11 +379,5 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
     <LuxuryFooter />
     <CookieConsentBanner />
 
-    <!-- Direct Booking Confirmation E-Voucher Modal -->
-    <BookingConfirmationModal
-      :isOpen="isConfirmationModalOpen"
-      :booking="confirmedBooking"
-      @close="isConfirmationModalOpen = false"
-    />
   </div>
 </template>
