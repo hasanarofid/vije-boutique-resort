@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
-import { Head, usePage } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import LuxuryNavbar from '@/Components/Hotel/LuxuryNavbar.vue';
 import BookingBar from '@/Components/Hotel/BookingBar.vue';
 import RoomCardEditorial from '@/Components/Hotel/RoomCardEditorial.vue';
@@ -12,7 +12,7 @@ import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 import { useLocale } from '@/composables/useLocale';
 
-const { t } = useLocale();
+const { currentLocale, t } = useLocale();
 
 const props = defineProps({
   settings: Object,
@@ -101,6 +101,15 @@ onUnmounted(() => {
 
 // Editorial & Testimonials from CMS
 const editorialSection = computed(() => props.sections?.editorial || null);
+const intro = computed(() => editorialSection.value?.content || {});
+const introLinks = computed(() => {
+  const menus = (pageData.props.navigationMenus || []).flatMap((menu) => menu.children || []);
+  return ['our-heritage', 'discover-ubud'].flatMap((slug) => {
+    const url = `/${currentLocale.value}/overview/${slug}`;
+    const menu = menus.find((item) => item.url?.replace(/\/$/, '') === url);
+    return menu ? [{ ...menu, primary: slug === 'our-heritage' }] : [];
+  });
+});
 const testimonialsSection = computed(() => props.sections?.testimonials || null);
 
 const defaultTestimonials = [
@@ -268,37 +277,28 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
     <section
       v-if="!editorialSection || editorialSection.is_active !== false"
       id="about"
-      class="py-24 lg:py-32 px-6 lg:px-12 max-w-6xl mx-auto text-center"
+      class="mx-auto grid items-center gap-6 px-6 py-14 md:gap-10 lg:px-12 lg:py-20"
+      :class="intro.image_url ? 'max-w-6xl md:grid-cols-2' : 'max-w-3xl text-center'"
+      aria-labelledby="intro-heading"
     >
-      <span class="text-xs uppercase tracking-[0.35em] text-luxury-bronze font-medium block mb-3">
-        {{ t(editorialSection?.content?.eyebrow || 'SANCTUARY OF CALM') }}
-      </span>
-      <h2 class="font-serif text-3xl md:text-5xl lg:text-6xl text-luxury-charcoal font-light leading-tight mb-8">
-        {{ t(editorialSection?.content?.title || 'Intro Heading') }}
-      </h2>
-      <div class="w-16 h-[1px] bg-luxury-gold/50 mx-auto mb-10"></div>
-      <p class="text-luxury-charcoal/80 text-sm md:text-base lg:text-lg max-w-3xl mx-auto font-light leading-relaxed mb-16">
-        {{ t(editorialSection?.content?.description || 'Intro Body') }}
-      </p>
-
-      <!-- Grid Highlights -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-        <div class="p-8 border border-luxury-sand/60 bg-white/50 backdrop-blur-sm space-y-3">
-          <div class="w-10 h-10 rounded-full bg-luxury-ivory border border-luxury-sand flex items-center justify-center text-luxury-gold font-serif text-lg">01</div>
-          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">{{ t('Bespoke Butler Service') }}</h3>
-          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">{{ t('Bespoke Butler Desc') }}</p>
-        </div>
-
-        <div class="p-8 border border-luxury-sand/60 bg-white/50 backdrop-blur-sm space-y-3">
-          <div class="w-10 h-10 rounded-full bg-luxury-ivory border border-luxury-sand flex items-center justify-center text-luxury-gold font-serif text-lg">02</div>
-          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">{{ t('Private Ocean Plunge Pools') }}</h3>
-          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">{{ t('Private Ocean Desc') }}</p>
-        </div>
-
-        <div class="p-8 border border-luxury-sand/60 bg-white/50 backdrop-blur-sm space-y-3">
-          <div class="w-10 h-10 rounded-full bg-luxury-ivory border border-luxury-sand flex items-center justify-center text-luxury-gold font-serif text-lg">03</div>
-          <h3 class="font-serif text-xl text-luxury-charcoal font-medium">{{ t('Organic Architecture') }}</h3>
-          <p class="text-xs text-luxury-charcoal/70 leading-relaxed font-light">{{ t('Organic Architecture Desc') }}</p>
+      <img v-if="intro.image_url" :src="intro.image_url" :alt="t(intro.image_alt || '')" loading="lazy" decoding="async"
+        class="aspect-[3/2] w-full object-cover" />
+      <div class="space-y-4">
+        <p class="text-xs font-medium uppercase tracking-[0.25em] text-luxury-charcoal/75">
+          {{ t(intro.eyebrow || 'Bentuyung · Ubud, Bali') }}
+        </p>
+        <h2 id="intro-heading" class="font-serif text-3xl font-light leading-tight text-luxury-charcoal lg:text-5xl">
+          {{ t(intro.title || 'A Quiet Corner of Ubud') }}
+        </h2>
+        <p class="text-sm leading-relaxed text-luxury-charcoal/80 md:text-base">
+          {{ t(intro.description || 'Discover the story of Vije Boutique Resort in Bentuyung and explore the culture and landscapes of Ubud.') }}
+        </p>
+        <div v-if="introLinks.length" class="flex flex-wrap gap-x-5 gap-y-2 pt-2" :class="{ 'justify-center': !intro.image_url }">
+          <Link v-for="link in introLinks" :key="link.id" :href="link.url"
+            class="inline-flex min-h-11 items-center border border-luxury-forest px-4 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            :class="link.primary ? 'bg-luxury-forest text-white hover:bg-luxury-charcoal' : 'text-luxury-forest hover:bg-luxury-sand/40'">
+            {{ link.title }}
+          </Link>
         </div>
       </div>
     </section>
