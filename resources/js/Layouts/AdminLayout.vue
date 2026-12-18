@@ -72,6 +72,7 @@ const navigation = computed(() => {
       children: [
         { name: 'Website & Hero CMS', href: route('admin.pages.index'), current: route().current('admin.pages.*') },
         { name: 'Menu & Navigasi', href: route('admin.menus.index'), current: route().current('admin.menus.*') },
+        { name: 'Exclusive Offers', href: route('admin.exclusive-offers.edit'), current: route().current('admin.exclusive-offers.edit') },
         { name: 'Artikel & Stories', href: route('admin.posts.index'), current: route().current('admin.posts.*') },
         { name: 'Languages & Locale', href: route('admin.languages.index'), current: route().current('admin.languages.*') },
       ],

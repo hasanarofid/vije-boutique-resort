@@ -14,9 +14,20 @@ const props = defineProps({
 
 const key = props.section.key;
 const raw = props.section.content || {};
+const offerPages = {
+  'romantic-escape': 'Romantic Escape',
+  'extended-stay': 'Extended Stay',
+  'early-bird': 'Early Bird',
+  'seasonal-offers': 'Seasonal Offers',
+};
+const offerFiles = ref([]);
 
 // Build initial content per section type
 const buildInitialContent = () => {
+  if (key === 'exclusive_offers') {
+    return { description: raw.description || '', items: raw.items || [] };
+  }
+
   if (key === 'hero') {
     const slides = Array.isArray(raw.slides) && raw.slides.length
       ? raw.slides.map((s) => ({
@@ -99,7 +110,14 @@ const form = useForm({
   order: props.section.order ?? 1,
   content: buildInitialContent(),
   hero_files: [],
+  offer_files: [],
 });
+
+const addOffer = () => form.content.items.push({ title: '', description: '', slug: '', image_url: '', is_active: false });
+const removeOffer = (idx) => {
+  form.content.items.splice(idx, 1);
+  offerFiles.value.splice(idx, 1);
+};
 
 const addHeroSlide = () => {
   form.content.slides.push({
@@ -151,6 +169,7 @@ const removeTestimonial = (idx) => {
 
 const submit = () => {
   form.hero_files = heroFiles.value;
+  form.offer_files = offerFiles.value;
   form.transform((data) => ({ ...data, _method: 'PUT' })).post(
     route('admin.pages.sections.update', props.section.id),
     { forceFormData: true }
@@ -297,6 +316,47 @@ const submit = () => {
             <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Deskripsi Narasi</label>
             <textarea v-model="form.content.description" rows="4" class="w-full rounded-xl border-[#D9CEB2] text-sm"></textarea>
           </div>
+        </div>
+
+        <div v-else-if="key === 'exclusive_offers'" class="space-y-5 rounded-2xl border border-[#E6DEC9] bg-white p-6 md:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6DEC9] pb-3">
+            <div>
+              <h2 class="font-serif text-xl text-[#1C2826]">Penawaran homepage</h2>
+              <p class="text-sm text-[#2B3023]">Maksimal tiga penawaran. Isi hanya promo yang sudah dikonfirmasi; tarif dan ketersediaan tetap di Alaric.</p>
+            </div>
+            <button type="button" :disabled="form.content.items.length >= 3" class="rounded-lg bg-[#C5A059] px-4 py-2 text-sm font-semibold disabled:opacity-50" @click="addOffer">Tambah penawaran</button>
+          </div>
+          <label class="block text-sm">
+            Pengantar section
+            <textarea v-model="form.content.description" maxlength="300" rows="2" class="mt-1 block w-full rounded-xl border-[#D9CEB2]"></textarea>
+          </label>
+          <p v-if="!form.content.items.length" class="text-sm text-[#2B3023]">Belum ada penawaran. Section tidak tampil di website saat kosong.</p>
+          <fieldset v-for="(item, idx) in form.content.items" :key="idx" class="space-y-3 rounded-xl border border-[#D9CEB2] bg-[#FAF8F5] p-4">
+            <legend class="px-2 font-semibold">Penawaran {{ idx + 1 }}</legend>
+            <label class="block text-sm">Judul
+              <input v-model="item.title" required maxlength="100" class="mt-1 block w-full rounded-xl border-[#D9CEB2]" />
+            </label>
+            <label class="block text-sm">Deskripsi singkat
+              <textarea v-model="item.description" required maxlength="220" rows="2" class="mt-1 block w-full rounded-xl border-[#D9CEB2]"></textarea>
+            </label>
+            <label class="block text-sm">Halaman detail
+              <select v-model="item.slug" required class="mt-1 block w-full rounded-xl border-[#D9CEB2]">
+                <option value="" disabled>Pilih halaman</option>
+                <option v-for="(label, slug) in offerPages" :key="slug" :value="slug">{{ label }}</option>
+              </select>
+            </label>
+            <img v-if="item.image_url" :src="item.image_url" alt="Foto penawaran saat ini" class="aspect-[3/2] w-40 rounded object-cover" />
+            <label class="block text-sm">Foto (maks. 8 MB)
+              <input :key="item" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="mt-1 block w-full text-sm" @change="offerFiles[idx] = $event.target.files?.[0] || null" />
+            </label>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 text-sm"><input v-model="item.is_active" type="checkbox" /> Publikasikan kartu</label>
+              <button type="button" class="text-sm font-semibold text-red-700" @click="removeOffer(idx)">Hapus kartu</button>
+            </div>
+          </fieldset>
+          <ul v-if="form.hasErrors" role="alert" class="list-disc space-y-1 pl-5 text-sm text-red-700">
+            <li v-for="(error, field) in form.errors" :key="field">{{ error }}</li>
+          </ul>
         </div>
 
         <!-- 3. FEATURES / HIGHLIGHTS EDITOR -->

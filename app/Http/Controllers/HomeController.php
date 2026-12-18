@@ -40,6 +40,16 @@ class HomeController extends Controller
             ? $homePage->sections()->orderBy('order')->get()->keyBy('key')
             : collect();
 
+        if ($offers = $sections->get('exclusive_offers')) {
+            if (!$offers->is_active) {
+                $sections->forget('exclusive_offers');
+            } else {
+                $content = $offers->content;
+                $content['items'] = collect($content['items'] ?? [])->whereStrict('is_active', true)->values()->all();
+                $offers->content = $content;
+            }
+        }
+
         return Inertia::render('Welcome', [
             'settings' => $settings,
             'rooms' => $rooms,

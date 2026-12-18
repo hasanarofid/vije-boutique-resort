@@ -91,6 +91,13 @@ class PageController extends Controller
         ]);
     }
 
+    public function editExclusiveOffers()
+    {
+        $home = Page::where('slug', 'home')->firstOrFail();
+
+        return $this->editSection($home->sections()->where('key', 'exclusive_offers')->firstOrFail());
+    }
+
     /**
      * Update an individual section with optional uploaded slide images.
      */
@@ -106,6 +113,32 @@ class PageController extends Controller
         ]);
 
         $content = $validated['content'];
+
+        if ($section->key === 'exclusive_offers') {
+            $content = $request->validate([
+                'content.description' => 'nullable|string|max:300',
+                'content.items' => 'nullable|array|max:3',
+                'content.items.*' => 'required|array:title,description,slug,image_url,is_active',
+                'content.items.*.title' => 'required|string|max:100',
+                'content.items.*.description' => 'required|string|max:220',
+                'content.items.*.slug' => 'required|in:romantic-escape,extended-stay,early-bird,seasonal-offers|distinct',
+                'content.items.*.image_url' => ['nullable', 'string', 'max:255', 'regex:~^/(?:storage/offers|images)/[A-Za-z0-9._/-]+\.(?:jpg|jpeg|png|webp|avif)$~i', 'not_regex:~(?:^|/)\.\.(?:/|$)~'],
+                'content.items.*.is_active' => 'required|boolean',
+                'offer_files' => 'nullable|array|max:3',
+                'offer_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:8192',
+            ])['content'] ?? [];
+
+            foreach ($content['items'] ?? [] as $idx => $item) {
+                if ($file = $request->file("offer_files.$idx")) {
+                    $path = Storage::disk('public')->putFile('offers', $file);
+                    if (!$path) {
+                        throw \Illuminate\Validation\ValidationException::withMessages(["offer_files.$idx" => 'Foto gagal disimpan.']);
+                    }
+                    $content['items'][$idx]['image_url'] = '/storage/' . $path;
+                }
+                $content['items'][$idx]['is_active'] = (bool) $item['is_active'];
+            }
+        }
 
         if ($section->key === 'hero' && isset($content['slides']) && is_array($content['slides'])) {
             $uploadedFiles = $request->file('hero_files', []);
@@ -124,7 +157,9 @@ class PageController extends Controller
             'content' => $content,
         ]);
 
-        return redirect()->route('admin.pages.index')->with('success', "Section '{$section->title}' berhasil diperbarui.");
+        $route = $section->key === 'exclusive_offers' ? 'admin.exclusive-offers.edit' : 'admin.pages.index';
+
+        return redirect()->route($route)->with('success', "Section '{$section->title}' berhasil diperbarui.");
     }
 
     /**

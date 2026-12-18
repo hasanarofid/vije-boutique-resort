@@ -111,6 +111,8 @@ const introLinks = computed(() => {
   });
 });
 const testimonialsSection = computed(() => props.sections?.testimonials || null);
+const offersSection = computed(() => props.sections?.exclusive_offers);
+const offers = computed(() => offersSection.value?.content?.items || []);
 
 const defaultTestimonials = [
   {
@@ -299,6 +301,25 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
             :class="link.primary ? 'bg-luxury-forest text-white hover:bg-luxury-charcoal' : 'text-luxury-forest hover:bg-luxury-sand/40'">
             {{ link.title }}
           </Link>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="offers.length" id="exclusive-offers" aria-labelledby="exclusive-offers-title" class="border-y border-luxury-sand/60 bg-luxury-ivory py-14 lg:py-20">
+      <div class="mx-auto max-w-6xl px-6 lg:px-12">
+        <div class="mb-7 max-w-2xl space-y-3">
+          <h2 id="exclusive-offers-title" class="font-serif text-4xl font-light text-luxury-charcoal lg:text-5xl">{{ t(offersSection.title) }}</h2>
+          <p v-if="offersSection.content.description" class="text-sm leading-relaxed text-luxury-charcoal/80 md:text-base">{{ t(offersSection.content.description) }}</p>
+        </div>
+        <div class="grid gap-5 md:gap-6" :class="[offers.length > 1 && 'grid-flow-col auto-cols-[85%] snap-x snap-mandatory overflow-x-auto pb-3 md:grid-flow-row md:auto-cols-auto md:grid-cols-2', offers.length === 3 && 'lg:grid-cols-3']">
+          <article v-for="offer in offers" :key="offer.slug" class="flex min-w-0 snap-start flex-col border border-luxury-sand bg-luxury-offwhite" :class="offers.length === 1 && offer.image_url ? 'md:grid md:grid-cols-2 md:items-center' : ''">
+            <img v-if="offer.image_url" :src="offer.image_url" alt="" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover" />
+            <div class="flex flex-1 flex-col gap-3 p-6">
+              <h3 class="font-serif text-2xl text-luxury-charcoal">{{ t(offer.title) }}</h3>
+              <p class="flex-1 text-sm leading-relaxed text-luxury-charcoal/80">{{ t(offer.description) }}</p>
+              <Link :href="`/${currentLocale}/offers/${offer.slug}`" :aria-label="`${t('View Offer')}: ${t(offer.title)}`" class="inline-flex min-h-11 items-center self-start border-b border-luxury-gold text-xs font-semibold uppercase tracking-widest text-luxury-forest hover:text-luxury-bronze focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{{ t('View Offer') }}</Link>
+            </div>
+          </article>
         </div>
       </div>
     </section>

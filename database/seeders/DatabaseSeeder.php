@@ -95,6 +95,7 @@ class DatabaseSeeder extends Seeder
         // 7. Seed Settings & Pages
         $this->call(SettingSeeder::class);
         $this->call(PageAndSectionSeeder::class);
+        $this->call(ExclusiveOffersSeeder::class);
 
         // 8. Seed Categories & News & Stories Articles
         $wellnessCat = Category::updateOrCreate(['slug' => 'wellness-rituals'], ['name' => 'Wellness & Rituals']);
