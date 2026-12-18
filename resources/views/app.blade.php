@@ -71,6 +71,7 @@
             data-book-btn="room:Book Now,spa:Buy Spa Now"
             data-book-btn-color="#a5724e"
             data-autoslide="disable"
+            data-style="left: auto; right: 20px;"
             data-bottom="20px"
             data-bottom-mobile="30px"
             data-toggle-btn="room:Special Offers,spa:Spa Offers,transportation:Transportation Offers,merchandise:Merchandise Offers,fnb:FNB Offers,activity:Activity Offers,extras:Extras Offers"
