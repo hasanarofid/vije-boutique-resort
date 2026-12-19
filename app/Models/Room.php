@@ -9,6 +9,29 @@ class Room extends Model
 {
     use HasFactory;
 
+    public const EDITORIAL_SLUGS = [
+        'SGV' => 'suite-garden-view',
+        'SJV' => 'suite-jungle-view',
+        'PVG' => 'pool-villa-garden-view',
+        'PVJ' => 'pool-villa-jungle-view',
+        '1BFJV' => 'one-bedroom-family-jungle-view',
+        '2BRFJV' => 'two-bedrooms-royal-family-jungle-view',
+    ];
+
+    public const ALARIC_ROOM_IDS = [
+        'SGV' => 'DRGB', 'SJV' => 'SRRV', 'PVG' => 'PPGV',
+        'PVJ' => 'PRPV', '1BFJV' => 'PRS', '2BRFJV' => 'TBRF',
+    ];
+
+    public const FEATURED_CODES = ['SJV', 'PVJ', '1BFJV'];
+
+    public function featuredPosition(): ?int
+    {
+        $position = array_search($this->room_code, self::FEATURED_CODES, true);
+
+        return $position === false ? null : $position + 1;
+    }
+
     protected $fillable = [
         'wp_post_id',
         'name',
@@ -47,5 +70,10 @@ class Room extends Model
     public function bookings()
     {
         return $this->hasMany(Booking::class);
+    }
+
+    public function editorialPath(): string
+    {
+        return '/suites-villas/' . (self::EDITORIAL_SLUGS[$this->room_code] ?? $this->slug);
     }
 }

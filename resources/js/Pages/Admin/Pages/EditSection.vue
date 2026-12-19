@@ -263,7 +263,7 @@ const submit = () => {
                 @drop.prevent="onHeroDrop($event, idx)"
                 class="border-2 border-dashed border-[#D9CEB2] rounded-xl p-4 text-center bg-white hover:border-[#C5A059] transition-colors"
               >
-                <input :id="`hero-file-${idx}`" type="file" accept="image/*" class="hidden" @change="onHeroFileChange($event, idx)" />
+                <input :id="`hero-file-${idx}`" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onHeroFileChange($event, idx)" />
                 <label :for="`hero-file-${idx}`" class="cursor-pointer block space-y-2">
                   <img v-if="heroPreviews[idx]" :src="heroPreviews[idx]" class="w-full h-44 object-cover rounded-xl border border-[#E6DEC9]" />
                   <div class="flex flex-col items-center gap-1 py-2">
@@ -350,7 +350,7 @@ const submit = () => {
             </label>
             <img v-if="item.image_url" :src="item.image_url" alt="Foto penawaran saat ini" class="aspect-[3/2] w-40 rounded object-cover" />
             <label class="block text-sm">Foto (maks. 300 KB per file)
-              <input :key="item" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="mt-1 block w-full text-sm"
+              <input :key="item" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm"
                 :aria-invalid="offerFiles[idx]?.size > maxOfferPhotoBytes" :aria-describedby="offerFiles[idx]?.size > maxOfferPhotoBytes ? `offer-photo-error-${idx}` : undefined"
                 @change="offerFiles[idx] = $event.target.files?.[0] || null" />
             </label>

@@ -82,6 +82,9 @@ class HandleInertiaRequests extends Middleware
             'languages' => $languages,
             'translations' => $translations,
             'navigationMenus' => $navigationMenus,
+            'optimizedUploads' => fn () => is_file(storage_path('app/images-webp.json'))
+                ? json_decode(file_get_contents(storage_path('app/images-webp.json')), true, flags: JSON_THROW_ON_ERROR)
+                : [],
             'auth' => [
                 'user' => $request->user(),
             ],

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\NavigationMenu;
 use App\Models\Post;
+use App\Models\Room;
 use App\Services\TranslationService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -53,14 +54,25 @@ class EditorialPageController extends Controller
             ->with('parent')
             ->first();
 
-        if (!isset($pages[$path]) && !$menuRecord) {
+        $room = null;
+        if ($category === 'suites-villas' && $slug && !$subslug) {
+            $code = array_search($slug, Room::EDITORIAL_SLUGS, true);
+            $room = Room::where($code === false ? 'slug' : 'room_code', $code === false ? $slug : $code)->first();
+
+            abort_if(($code !== false && !$room) || ($room && !$room->is_available), 404);
+            if ($room && $room->editorialPath() !== '/' . $path) {
+                abort(404);
+            }
+        }
+
+        if (!isset($pages[$path]) && !$menuRecord && !$room) {
             abort(404);
         }
 
         $pageData = $pages[$path] ?? [
-            'category' => $menuRecord->parent?->title ?? 'Vije Boutique Resort',
-            'title' => $menuRecord->title,
-            'subtitle' => $menuRecord->subtitle ?: "Discover {$menuRecord->title} at Vije Boutique Resort, Ubud — Bali.",
+            'category' => $room ? 'Suites & Villas' : ($menuRecord->parent?->title ?? 'Vije Boutique Resort'),
+            'title' => $menuRecord?->title ?? $room->name,
+            'subtitle' => $menuRecord ? ($menuRecord->subtitle ?: "Discover {$menuRecord->title} at Vije Boutique Resort, Ubud — Bali.") : '',
             'description' => '',
             'event' => 'view_page',
             'cta_label' => 'Reserve Your Stay',
@@ -72,6 +84,13 @@ class EditorialPageController extends Controller
                 $pageData['subtitle'] = $menuRecord->subtitle;
             }
             $pageData['blocks'] = $menuRecord->blocks ?? [];
+        }
+
+        if ($room) {
+            $pageData['event'] = 'view_room';
+            $pageData['room_code'] = $room->room_code;
+            $pageData['description'] = $room->description;
+            $pageData['subtitle'] = implode(' · ', array_filter([$room->size_sqm, $room->capacity, $room->bed_type]));
         }
 
         $locale = app()->getLocale();
@@ -116,6 +135,12 @@ class EditorialPageController extends Controller
             'pageData' => $pageData,
             'currentPath' => '/' . $path,
             'posts' => $posts,
+            'room' => $room ? [
+                'image_url' => $room->image_url,
+                'gallery' => $room->gallery ?? [],
+                'max_adults' => $room->max_adults,
+                'alaric_room_id' => Room::ALARIC_ROOM_IDS[$room->room_code] ?? null,
+            ] : null,
         ]);
     }
 
@@ -193,62 +218,6 @@ class EditorialPageController extends Controller
                 'description' => 'Discover limited-time packages crafted for Nyepi, Galungan, and year-end retreats.',
                 'event' => 'view_offer',
                 'cta_label' => 'View Seasonal Rates',
-            ],
-
-            // Suites & Villas (6)
-            'suites-villas/suite-garden-view' => [
-                'category' => 'Suites & Villas',
-                'title' => 'Suite Garden View',
-                'subtitle' => '65 sqm • Private Terrace • Tropical Courtyard',
-                'description' => 'Bathed in warm natural light, our Garden View Suite opens onto manicured Balinese flora with handcrafted teak furnishings.',
-                'event' => 'view_room',
-                'room_code' => 'SGV',
-                'cta_label' => 'Book Suite Garden View',
-            ],
-            'suites-villas/suite-jungle-view' => [
-                'category' => 'Suites & Villas',
-                'title' => 'Suite Jungle View',
-                'subtitle' => '70 sqm • Elevated Balcony • Rainforest Canopy',
-                'description' => 'Wake to the gentle chorus of the Ubud rainforest from an expansive timber deck.',
-                'event' => 'view_room',
-                'room_code' => 'SJV',
-                'cta_label' => 'Book Suite Jungle View',
-            ],
-            'suites-villas/pool-villa-garden-view' => [
-                'category' => 'Suites & Villas',
-                'title' => 'Pool Villa Garden View',
-                'subtitle' => '120 sqm • Private Plunge Pool • Walled Sanctuary',
-                'description' => 'A secluded haven featuring a private stone plunge pool, outdoor rain shower, and shaded daybed.',
-                'event' => 'view_room',
-                'room_code' => 'PVG',
-                'cta_label' => 'Book Pool Villa Garden',
-            ],
-            'suites-villas/pool-villa-jungle-view' => [
-                'category' => 'Suites & Villas',
-                'title' => 'Pool Villa Jungle View',
-                'subtitle' => '135 sqm • Infinity Plunge Pool • Valley Horizon',
-                'description' => 'Suspended above the emerald ravine, offering uninterrupted jungle vistas and complete privacy.',
-                'event' => 'view_room',
-                'room_code' => 'PVJ',
-                'cta_label' => 'Book Pool Villa Jungle',
-            ],
-            'suites-villas/one-bedroom-family-jungle-view' => [
-                'category' => 'Suites & Villas',
-                'title' => 'One Bedroom Family Jungle View',
-                'subtitle' => '160 sqm • Living Pavilion • Private Pool',
-                'description' => 'Designed for small families seeking generous living space, connecting terraces, and serene jungle views.',
-                'event' => 'view_room',
-                'room_code' => '1BFJV',
-                'cta_label' => 'Book Family Jungle Villa',
-            ],
-            'suites-villas/two-bedrooms-royal-family-jungle-view' => [
-                'category' => 'Suites & Villas',
-                'title' => 'Two Bedrooms Royal Family Jungle View',
-                'subtitle' => '240 sqm • Two Master Suites • Private Infinity Pool',
-                'description' => 'Our flagship residence for families or close companions, complete with dining pavilion and dedicated butler service.',
-                'event' => 'view_room',
-                'room_code' => '2BRFJV',
-                'cta_label' => 'Book Royal Family Villa',
             ],
 
             // Restaurant (3)

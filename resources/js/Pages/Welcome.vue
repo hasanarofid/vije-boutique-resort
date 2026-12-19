@@ -11,8 +11,10 @@ import LuxuryFooter from '@/Components/Hotel/LuxuryFooter.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 import { useLocale } from '@/composables/useLocale';
+import { useOptimizedImages } from '@/composables/useOptimizedImages';
 
 const { currentLocale, t } = useLocale();
+const { imageSource, imageSrcset } = useOptimizedImages();
 
 const props = defineProps({
   settings: Object,
@@ -74,6 +76,7 @@ const heroSlides = computed(() => {
 });
 
 const activeSlideIndex = ref(0);
+const visitedSlides = ref(new Set([0]));
 const isHeroPaused = ref(false);
 let heroTimer = null;
 
@@ -82,6 +85,7 @@ const currentSlide = computed(() => heroSlides.value[activeSlideIndex.value] || 
 const goToSlide = (idx) => {
   const total = heroSlides.value.length;
   activeSlideIndex.value = ((idx % total) + total) % total;
+  visitedSlides.value.add(activeSlideIndex.value);
 };
 
 const nextSlide = () => goToSlide(activeSlideIndex.value + 1);
@@ -160,8 +164,12 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
         :class="idx === activeSlideIndex ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none z-0'"
       >
         <img
-          :src="slide.image_url || '/images/hero/hero-1-jungle-sanctuary.jpg'"
-          :alt="slide.title || 'Vije Boutique Resort'"
+          v-if="visitedSlides.has(idx)"
+          :src="imageSource(slide.image_url || defaultSlides[0].image_url)"
+          :srcset="imageSrcset(slide.image_url || defaultSlides[0].image_url)"
+          sizes="100vw"
+          :fetchpriority="idx === 0 ? 'high' : 'auto'"
+          alt=""
           class="w-full h-full object-cover object-center transition-transform duration-[7000ms] ease-out"
           :class="idx === activeSlideIndex ? 'scale-105' : 'scale-100'"
         />
@@ -283,7 +291,7 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
       :class="intro.image_url ? 'max-w-6xl md:grid-cols-2' : 'max-w-3xl text-center'"
       aria-labelledby="intro-heading"
     >
-      <img v-if="intro.image_url" :src="intro.image_url" :alt="t(intro.image_alt || '')" loading="lazy" decoding="async"
+      <img v-if="intro.image_url" :src="imageSource(intro.image_url)" :alt="t(intro.image_alt || '')" loading="lazy" decoding="async"
         class="aspect-[3/2] w-full object-cover" />
       <div class="space-y-4">
         <p class="text-xs font-medium uppercase tracking-[0.25em] text-luxury-charcoal/75">
@@ -313,7 +321,7 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
         </div>
         <div class="grid gap-5 md:gap-6" :class="[offers.length > 1 && 'grid-flow-col auto-cols-[85%] snap-x snap-mandatory overflow-x-auto pb-3 md:grid-flow-row md:auto-cols-auto md:grid-cols-2', offers.length === 3 && 'lg:grid-cols-3']">
           <article v-for="offer in offers" :key="offer.slug" class="flex min-w-0 snap-start flex-col border border-luxury-sand bg-luxury-offwhite" :class="offers.length === 1 && offer.image_url ? 'md:grid md:grid-cols-2 md:items-center' : ''">
-            <img v-if="offer.image_url" :src="offer.image_url" alt="" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover" />
+            <img v-if="offer.image_url" :src="imageSource(offer.image_url)" alt="" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover" />
             <div class="flex flex-1 flex-col gap-3 p-6">
               <h3 class="font-serif text-2xl text-luxury-charcoal">{{ t(offer.title) }}</h3>
               <p class="flex-1 text-sm leading-relaxed text-luxury-charcoal/80">{{ t(offer.description) }}</p>

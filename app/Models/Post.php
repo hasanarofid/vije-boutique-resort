@@ -14,6 +14,7 @@ class Post extends Model
         'slug',
         'content',
         'image',
+        'featured_image',
         'status',
         'is_featured',
         'translations',

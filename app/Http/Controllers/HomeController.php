@@ -26,7 +26,7 @@ class HomeController extends Controller
         $rooms = Room::where('is_available', true)
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->get();
+            ->get(['id', 'name', 'slug', 'room_code', 'category', 'description', 'image_url']);
 
         if ($locale !== 'en') {
             $rooms->transform(function ($room) use ($locale) {
@@ -52,7 +52,8 @@ class HomeController extends Controller
 
         return Inertia::render('Welcome', [
             'settings' => $settings,
-            'rooms' => $rooms,
+            'rooms' => $rooms->sortBy(fn (Room $room) => $room->featuredPosition() ?? PHP_INT_MAX)->values()
+                ->map(fn (Room $room) => [...$room->toArray(), 'path' => $room->editorialPath()]),
             'sections' => $sections,
             'navigation' => [],
         ]);

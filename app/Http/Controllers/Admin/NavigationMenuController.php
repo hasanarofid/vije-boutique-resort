@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\ImageOptimizer;
 use App\Models\NavigationMenu;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -120,10 +121,10 @@ class NavigationMenuController extends Controller
     public function uploadBlockImage(Request $request): JsonResponse
     {
         $request->validate([
-            'image' => 'required|image|mimes:jpeg,png,jpg,webp,avif|max:5120',
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
-        $path = $request->file('image')->store('menus', 'public');
+        $path = app(ImageOptimizer::class)->store($request->file('image'), 'menus', 'image');
 
         return response()->json([
             'url' => '/storage/' . $path,

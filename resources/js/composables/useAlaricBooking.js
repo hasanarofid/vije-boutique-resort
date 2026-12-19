@@ -117,6 +117,13 @@ export function useAlaricBooking() {
         return buildAlaricUrl(getAlaricUrls().bookingUrl, extraParams);
     };
 
+    const getRoomSearchHref = (extraParams) => {
+        const { bookingUrl, propertyId } = getAlaricUrls();
+        // Alaric's legacy rates/index GET redirects without the selected dates.
+        const offersUrl = bookingUrl.replace(/\/rates\/index\/?(?=[?#]|$)/, '/offers');
+        return buildAlaricUrl(offersUrl, { hotel: propertyId, ...extraParams });
+    };
+
     const getModifyHref = (extraParams = {}) => {
         return buildAlaricUrl(getAlaricUrls().modifyUrl, extraParams);
     };
@@ -161,6 +168,7 @@ export function useAlaricBooking() {
 
     return {
         getBookingHref,
+        getRoomSearchHref,
         getModifyHref,
         submitAlaricPost,
         trackBookNow,

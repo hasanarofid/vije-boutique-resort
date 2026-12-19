@@ -144,7 +144,7 @@ const submit = () => {
                             >
                                 <input
                                     type="file"
-                                    accept="image/jpeg,image/png,image/webp,image/avif"
+                                    accept="image/jpeg,image/png,image/webp"
                                     @change="onFileChange"
                                     class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                 />
@@ -155,7 +155,7 @@ const submit = () => {
                                     class="max-h-40 rounded-lg object-cover mb-3 border border-[#E6DEC9]"
                                 />
                                 <p class="text-xs text-[#2B3023]/70">
-                                    Drag &amp; drop gambar di sini, atau <span class="text-[#C5A059] font-medium underline">pilih file</span> (JPG, PNG, WebP, AVIF • Maks 4MB)
+                                    Pilih atau seret gambar (maks. 4 MB). Gunakan JPG atau PNG untuk kompatibilitas pratinjau sosial.
                                 </p>
                             </div>
                         </div>

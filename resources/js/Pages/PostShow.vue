@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
+import { useOptimizedImages } from '@/composables/useOptimizedImages';
 import { getVideoEmbedUrl } from '@/utils/videoEmbed';
 import LuxuryNavbar from '@/Components/Hotel/LuxuryNavbar.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
@@ -14,6 +15,7 @@ const props = defineProps({
 });
 
 const { getBookingHref, trackBookNow } = useAlaricBooking();
+const { imageSource } = useOptimizedImages();
 const ogTitle = props.post.meta_title || `${props.post.title} — Vije Boutique Resort`;
 const ogDescription = props.post.meta_description || props.post.title;
 const ogImage = props.post.featured_image || '';
@@ -43,8 +45,8 @@ const videoEmbedUrl = computed(() => getVideoEmbedUrl(props.post.video_url));
         <iframe :src="videoEmbedUrl" class="w-full h-full" allowfullscreen allow="autoplay; encrypted-media"></iframe>
       </div>
       <img
-        v-else-if="post.featured_image"
-        :src="post.featured_image"
+        v-else-if="post.featured_image || post.image_url"
+        :src="imageSource(post.featured_image || post.image_url)"
         :alt="post.title"
         class="w-full max-h-[460px] object-cover rounded-2xl mb-10 border border-[#E6DEC9]"
       />

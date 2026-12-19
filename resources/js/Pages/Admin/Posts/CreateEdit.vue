@@ -46,13 +46,13 @@ const fileError = ref('');
 const handleFile = (file) => {
   fileError.value = '';
   if (!file) return;
-  const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+  const allowed = ['image/jpeg', 'image/png', 'image/webp'];
   if (!allowed.includes(file.type)) {
-    fileError.value = 'Format gambar harus JPG, PNG, WebP, atau AVIF.';
+    fileError.value = 'Format gambar harus JPG, PNG, atau WebP.';
     return;
   }
-  if (file.size > 4 * 1024 * 1024) {
-    fileError.value = 'Ukuran gambar maksimal 4MB.';
+  if (file.size > 2 * 1024 * 1024) {
+    fileError.value = 'Ukuran gambar maksimal 2 MB.';
     return;
   }
   form.featured_image = file;
@@ -72,6 +72,7 @@ const onDrop = (e) => {
 
 const form = useForm({
   title: props.post?.title || '',
+  is_featured: !!props.post?.is_featured,
   category_id: props.post?.category_id || '',
   status: props.post?.status || 'published',
   content: props.post?.content || '',
@@ -209,13 +210,13 @@ const submit = () => {
             >
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/avif"
+                accept="image/jpeg,image/png,image/webp"
                 @change="onFileChange"
                 class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               <img v-if="previewUrl" :src="previewUrl" alt="Featured Preview" class="max-h-44 rounded-lg object-cover mb-3 border border-[#E6DEC9]" />
               <p class="text-xs text-[#2B3023]/70">
-                Drag &amp; drop gambar di sini, atau <span class="text-[#C5A059] font-medium underline">pilih file</span> (JPG, PNG, WebP, AVIF • Maks 4MB)
+                Pilih atau seret gambar JPG, PNG, atau WebP (maks. 2 MB). Gambar disimpan sebagai WebP.
               </p>
             </div>
             <p v-if="fileError || form.errors.featured_image" class="text-xs text-rose-600 mt-1.5">

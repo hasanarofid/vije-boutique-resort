@@ -5,6 +5,7 @@ import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { ArrowLeft, UploadCloud } from 'lucide-vue-next';
 
 const props = defineProps({
+  featuredPosition: { type: Number, default: null },
   room: {
     type: Object,
     default: null,
@@ -39,9 +40,9 @@ const form = useForm({
 const handleFile = (file) => {
   fileError.value = '';
   if (!file) return;
-  const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+  const allowed = ['image/jpeg', 'image/png', 'image/webp'];
   if (!allowed.includes(file.type)) {
-    fileError.value = 'Format gambar harus JPG, PNG, WebP, atau AVIF.';
+    fileError.value = 'Format gambar harus JPG, PNG, atau WebP.';
     return;
   }
   if (file.size > 4 * 1024 * 1024) {
@@ -81,7 +82,7 @@ const submit = () => {
     <Head :title="isEditing ? 'Edit Kamar / Villa — Vije Admin' : 'Tambah Kamar / Villa — Vije Admin'" />
 
     <div class="max-w-4xl mx-auto space-y-6 text-left">
-      <div class="flex items-center justify-between bg-[#1C2826] text-[#FAF8F5] p-6 rounded-3xl border border-[#2B3023]">
+      <div class="flex flex-wrap items-center justify-between gap-4 border border-luxury-sand bg-luxury-forest p-6 text-luxury-offwhite">
         <div>
           <span class="text-[10px] font-mono tracking-widest text-[#C5A059] uppercase">Accommodations Inventory</span>
           <h1 class="font-serif text-2xl sm:text-3xl text-[#FAF8F5]">
@@ -97,7 +98,7 @@ const submit = () => {
         </Link>
       </div>
 
-      <form @submit.prevent="submit" class="bg-white rounded-2xl p-6 md:p-8 border border-[#E6DEC9] space-y-5">
+      <form @submit.prevent="submit" class="space-y-5 border border-luxury-sand bg-white p-6 md:p-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="md:col-span-2">
             <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Nama Kamar / Villa</label>
@@ -105,8 +106,10 @@ const submit = () => {
             <p v-if="form.errors.name" class="text-xs text-rose-600 mt-1">{{ form.errors.name }}</p>
           </div>
           <div>
-            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Kode Kamar (Alaric / Slug)</label>
-            <input v-model="form.room_code" type="text" placeholder="SGV / SJV / PVG / PVJ" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            <label for="room_code" class="mb-1 block text-xs uppercase tracking-wider text-luxury-charcoal">Kode kamar internal</label>
+            <input id="room_code" v-model="form.room_code" type="text" maxlength="50" placeholder="SGV / SJV / PVG / PVJ" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            <p v-if="room?.wp_post_id" class="mt-1 text-xs">Sumber WordPress #{{ room.wp_post_id }}</p>
+            <p v-if="form.errors.room_code" class="mt-1 text-xs text-rose-700">{{ form.errors.room_code }}</p>
           </div>
           <div>
             <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">View</label>
@@ -149,12 +152,13 @@ const submit = () => {
             <input v-model="form.total_units" type="number" required min="1" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
           </div>
           <div>
-            <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Urutan Tampil</label>
-            <input v-model="form.sort_order" type="number" min="0" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            <label for="sort_order" class="mb-1 block text-xs uppercase tracking-wider text-luxury-charcoal">Urutan tampil</label>
+            <input id="sort_order" v-model="form.sort_order" type="number" min="0" class="w-full rounded-xl border-[#D9CEB2] text-sm" />
+            <p class="mt-1 text-xs">{{ featuredPosition ? `Tipe ini diprioritaskan di posisi ${featuredPosition}.` : 'Mengatur posisi setelah tiga tipe pilihan awal.' }}</p>
           </div>
           <div class="flex items-center gap-2 pt-6">
             <input id="is_available" v-model="form.is_available" type="checkbox" class="rounded border-[#D9CEB2] text-[#1C2826]" />
-            <label for="is_available" class="text-xs uppercase tracking-wider text-[#2B3023]">Tersedia untuk Reservasi</label>
+            <label for="is_available" class="text-sm text-luxury-charcoal">Tampilkan di situs. Ini bukan status ketersediaan harian.</label>
           </div>
 
           <!-- Drag & Drop Foto Kamar -->
@@ -171,19 +175,26 @@ const submit = () => {
             >
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/avif"
+                aria-label="Pilih foto utama kamar"
+                accept="image/jpeg,image/png,image/webp"
                 @change="onFileChange"
                 class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               <img v-if="previewUrl" :src="previewUrl" alt="Room Preview" class="max-h-48 rounded-lg object-cover mb-3 border border-[#E6DEC9]" />
               <UploadCloud v-else class="w-8 h-8 text-[#C5A059] mb-2" />
               <p class="text-xs text-[#2B3023]/70">
-                Drag &amp; drop foto kamar di sini, atau <span class="text-[#C5A059] font-medium underline">pilih file</span> (JPG, PNG, WebP, AVIF • Maks 4MB)
+                Pilih atau seret foto JPG, PNG, atau WebP (maks. 4 MB). Foto disimpan sebagai WebP.
               </p>
             </div>
             <p v-if="fileError || form.errors.image_file" class="text-xs text-rose-600 mt-1.5">
               {{ fileError || form.errors.image_file }}
             </p>
+            <div v-if="room?.gallery?.length" class="mt-4">
+              <p class="mb-2 text-xs uppercase tracking-wider text-luxury-charcoal">Galeri tersimpan</p>
+              <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <img v-for="(image, index) in room.gallery" :key="image" :src="image" :alt="`${room.name} — ${index + 1}`" loading="lazy" class="aspect-[3/2] w-full object-cover" />
+              </div>
+            </div>
           </div>
 
           <div class="md:col-span-2">

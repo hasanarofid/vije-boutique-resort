@@ -7,6 +7,8 @@ import { getVideoEmbedUrl } from '@/utils/videoEmbed';
 import LuxuryNavbar from '@/Components/Hotel/LuxuryNavbar.vue';
 import LuxuryFooter from '@/Components/Hotel/LuxuryFooter.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
+import BookingBar from '@/Components/Hotel/BookingBar.vue';
+import { useOptimizedImages } from '@/composables/useOptimizedImages';
 
 const props = defineProps({
     pageData: {
@@ -21,14 +23,15 @@ const props = defineProps({
         type: Array,
         default: () => [],
     },
+    room: { type: Object, default: null },
 });
 
 const { getBookingHref, getModifyHref, trackBookNow } = useAlaricBooking();
 const { currentLocale, t } = useLocale();
+const { imageSource, imageSrcset } = useOptimizedImages();
 
-const bookingHref = computed(() =>
-    getBookingHref(props.pageData.room_code ? { room_code: props.pageData.room_code } : {})
-);
+const bookingHref = computed(() => getBookingHref());
+const gallery = computed(() => [...new Set(props.room?.gallery ?? [])].filter((url) => url && url !== props.room?.image_url));
 
 const modifyHref = computed(() => getModifyHref());
 
@@ -57,11 +60,11 @@ const handleBookClick = () => {
 
     <div class="min-h-screen bg-[#FAF8F5] text-[#1C2826] flex flex-col font-sans">
         <!-- Unified Front-Page Header -->
-        <LuxuryNavbar :solid="true" />
+        <LuxuryNavbar :solid="true" :booking-href="room ? '#booking' : `/${currentLocale}#booking`" />
 
         <!-- Editorial Hero & Storytelling -->
         <main class="flex-1 pt-20">
-            <section class="max-w-5xl mx-auto px-6 py-20 md:py-28 text-center">
+            <section class="mx-auto max-w-5xl px-6 text-center" :class="room ? 'py-10 md:py-16' : 'py-20 md:py-28'">
                 <p class="text-xs tracking-[0.25em] uppercase text-[#C5A059] mb-4">
                     {{ pageData.category }}
                 </p>
@@ -80,22 +83,32 @@ const handleBookClick = () => {
 
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <a
-                        :href="bookingHref"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        @click="handleBookClick"
+                        :href="room ? '#booking' : bookingHref"
+                        :target="room ? undefined : '_blank'"
+                        :rel="room ? undefined : 'noopener noreferrer'"
+                        @click="!room && handleBookClick()"
                         class="px-8 py-3.5 bg-[#1C2826] text-[#FAF8F5] text-xs tracking-[0.2em] uppercase hover:bg-[#C5A059] hover:text-[#1C2826] transition-all duration-500"
                     >
-                        {{ pageData.cta_label || 'Reserve Your Stay' }}
+                        {{ room ? t('Check Availability') : (pageData.cta_label || 'Reserve Your Stay') }}
                     </a>
                     <Link
-                        :href="`/${currentLocale}`"
+                        :href="`/${currentLocale}${room ? '#villas' : ''}`"
                         class="px-8 py-3.5 border border-[#1C2826]/30 text-[#1C2826] text-xs tracking-[0.2em] uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition-all duration-500"
                     >
-                        {{ t('Return Home') }}
+                        {{ t(room ? 'Suites & Villas' : 'Return Home') }}
                     </Link>
                 </div>
             </section>
+
+            <div v-if="room" class="space-y-10 pb-14 md:space-y-14">
+                <div v-if="room.image_url" class="mx-auto max-w-6xl px-6">
+                    <img :src="imageSource(room.image_url)" :srcset="imageSrcset(room.image_url)" sizes="(min-width: 1152px) 1104px, 100vw" :alt="pageData.title" fetchpriority="high" class="aspect-[3/2] w-full object-cover md:aspect-[2/1]" />
+                </div>
+                <BookingBar :key="currentPath" :room-name="pageData.title" :room-id="room.alaric_room_id || ''" :max-adults="room.max_adults || 4" :source-page="currentPath" />
+                <div v-if="gallery.length" class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 md:grid-cols-3">
+                    <img v-for="(image, index) in gallery" :key="image" :src="imageSource(image, 960)" :srcset="imageSrcset(image)" sizes="(min-width: 1152px) 357px, (min-width: 768px) 33vw, 50vw" :alt="`${pageData.title} — ${index + 2}`" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover" />
+                </div>
+            </div>
 
             <!-- Dynamic WordPress-like Content Blocks -->
             <section v-if="pageData.blocks && pageData.blocks.length > 0" class="max-w-4xl mx-auto px-6 pb-20 space-y-10">
@@ -106,7 +119,7 @@ const handleBookClick = () => {
                     </div>
 
                     <figure v-else-if="blk.type === 'image'" class="space-y-2.5">
-                        <img v-if="blk.url" :src="blk.url" :alt="blk.caption || pageData.title" class="w-full max-h-[520px] object-cover border border-[#E6DEC9]" />
+                        <img v-if="blk.url" :src="imageSource(blk.url)" :alt="blk.caption || pageData.title" loading="lazy" decoding="async" class="w-full max-h-[520px] object-cover border border-[#E6DEC9]" />
                         <figcaption v-if="blk.caption" class="text-xs text-center text-[#1C2826]/60 italic">{{ blk.caption }}</figcaption>
                     </figure>
 
@@ -130,8 +143,8 @@ const handleBookClick = () => {
                         class="group bg-white rounded-2xl overflow-hidden border border-[#E6DEC9] hover:border-[#C5A059] transition-all duration-500 flex flex-col"
                     >
                         <img
-                            v-if="post.featured_image"
-                            :src="post.featured_image"
+                            v-if="post.featured_image || post.image_url"
+                            :src="imageSource(post.featured_image || post.image_url)"
                             :alt="post.title"
                             class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-700"
                         />

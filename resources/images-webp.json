@@ -1,0 +1,149 @@
+{
+    "/images/hero/hero-1-jungle-sanctuary.jpg": {
+        "960": "/images/hero/hero-1-jungle-sanctuary.jpg-2a2d5032ad-960.webp",
+        "1920": "/images/hero/hero-1-jungle-sanctuary.jpg-2a2d5032ad-1920.webp"
+    },
+    "/images/hero/hero-2-private-pool.jpg": {
+        "960": "/images/hero/hero-2-private-pool.jpg-69441dcfe9-960.webp",
+        "1920": "/images/hero/hero-2-private-pool.jpg-69441dcfe9-1920.webp"
+    },
+    "/images/hero/hero-3-royal-villa.jpg": {
+        "960": "/images/hero/hero-3-royal-villa.jpg-cceef14ca2-960.webp",
+        "1920": "/images/hero/hero-3-royal-villa.jpg-cceef14ca2-1920.webp"
+    },
+    "/images/rooms/family-jungle-view.jpg": {
+        "640": "/images/rooms/family-jungle-view.jpg-d2e199a88d-640.webp",
+        "960": "/images/rooms/family-jungle-view.jpg-d2e199a88d-960.webp",
+        "1080": "/images/rooms/family-jungle-view.jpg-d2e199a88d-1080.webp"
+    },
+    "/images/rooms/one-bedroom-family-jungle-2.jpg": {
+        "640": "/images/rooms/one-bedroom-family-jungle-2.jpg-885c5f96a3-640.webp",
+        "960": "/images/rooms/one-bedroom-family-jungle-2.jpg-885c5f96a3-960.webp",
+        "1400": "/images/rooms/one-bedroom-family-jungle-2.jpg-885c5f96a3-1400.webp"
+    },
+    "/images/rooms/one-bedroom-family-jungle-3.jpg": {
+        "640": "/images/rooms/one-bedroom-family-jungle-3.jpg-0d6c026bc1-640.webp",
+        "960": "/images/rooms/one-bedroom-family-jungle-3.jpg-0d6c026bc1-960.webp",
+        "1400": "/images/rooms/one-bedroom-family-jungle-3.jpg-0d6c026bc1-1400.webp"
+    },
+    "/images/rooms/one-bedroom-family-jungle-4.jpg": {
+        "640": "/images/rooms/one-bedroom-family-jungle-4.jpg-bc81f9ff6f-640.webp",
+        "960": "/images/rooms/one-bedroom-family-jungle-4.jpg-bc81f9ff6f-960.webp",
+        "1400": "/images/rooms/one-bedroom-family-jungle-4.jpg-bc81f9ff6f-1400.webp"
+    },
+    "/images/rooms/one-bedroom-family-jungle.jpg": {
+        "640": "/images/rooms/one-bedroom-family-jungle.jpg-c336f65333-640.webp",
+        "960": "/images/rooms/one-bedroom-family-jungle.jpg-c336f65333-960.webp",
+        "1400": "/images/rooms/one-bedroom-family-jungle.jpg-c336f65333-1400.webp"
+    },
+    "/images/rooms/pool-villa-garden-view-2.jpg": {
+        "640": "/images/rooms/pool-villa-garden-view-2.jpg-0e7bf06835-640.webp",
+        "960": "/images/rooms/pool-villa-garden-view-2.jpg-0e7bf06835-960.webp",
+        "1400": "/images/rooms/pool-villa-garden-view-2.jpg-0e7bf06835-1400.webp"
+    },
+    "/images/rooms/pool-villa-garden-view-3.jpg": {
+        "640": "/images/rooms/pool-villa-garden-view-3.jpg-5b07ef4054-640.webp",
+        "960": "/images/rooms/pool-villa-garden-view-3.jpg-5b07ef4054-960.webp",
+        "1400": "/images/rooms/pool-villa-garden-view-3.jpg-5b07ef4054-1400.webp"
+    },
+    "/images/rooms/pool-villa-garden-view-4.jpg": {
+        "640": "/images/rooms/pool-villa-garden-view-4.jpg-f3a2f51267-640.webp",
+        "960": "/images/rooms/pool-villa-garden-view-4.jpg-f3a2f51267-960.webp",
+        "1400": "/images/rooms/pool-villa-garden-view-4.jpg-f3a2f51267-1400.webp"
+    },
+    "/images/rooms/pool-villa-garden-view.jpg": {
+        "640": "/images/rooms/pool-villa-garden-view.jpg-be68896079-640.webp",
+        "960": "/images/rooms/pool-villa-garden-view.jpg-be68896079-960.webp",
+        "1400": "/images/rooms/pool-villa-garden-view.jpg-be68896079-1400.webp"
+    },
+    "/images/rooms/pool-villa-jungle-view-2.jpg": {
+        "640": "/images/rooms/pool-villa-jungle-view-2.jpg-e736428c40-640.webp",
+        "960": "/images/rooms/pool-villa-jungle-view-2.jpg-e736428c40-960.webp",
+        "1400": "/images/rooms/pool-villa-jungle-view-2.jpg-e736428c40-1400.webp"
+    },
+    "/images/rooms/pool-villa-jungle-view-3.jpg": {
+        "640": "/images/rooms/pool-villa-jungle-view-3.jpg-7666ca19f4-640.webp",
+        "960": "/images/rooms/pool-villa-jungle-view-3.jpg-7666ca19f4-960.webp",
+        "1400": "/images/rooms/pool-villa-jungle-view-3.jpg-7666ca19f4-1400.webp"
+    },
+    "/images/rooms/pool-villa-jungle-view-4.jpg": {
+        "640": "/images/rooms/pool-villa-jungle-view-4.jpg-c6bf704cac-640.webp",
+        "960": "/images/rooms/pool-villa-jungle-view-4.jpg-c6bf704cac-960.webp",
+        "1400": "/images/rooms/pool-villa-jungle-view-4.jpg-c6bf704cac-1400.webp"
+    },
+    "/images/rooms/pool-villa-jungle-view.jpg": {
+        "640": "/images/rooms/pool-villa-jungle-view.jpg-3c5766fef6-640.webp",
+        "960": "/images/rooms/pool-villa-jungle-view.jpg-3c5766fef6-960.webp",
+        "1400": "/images/rooms/pool-villa-jungle-view.jpg-3c5766fef6-1400.webp"
+    },
+    "/images/rooms/private-pool-villa.jpg": {
+        "640": "/images/rooms/private-pool-villa.jpg-7e4ce2beb6-640.webp",
+        "960": "/images/rooms/private-pool-villa.jpg-7e4ce2beb6-960.webp",
+        "1080": "/images/rooms/private-pool-villa.jpg-7e4ce2beb6-1080.webp"
+    },
+    "/images/rooms/royal-family-villa.jpg": {
+        "640": "/images/rooms/royal-family-villa.jpg-537a391a08-640.webp",
+        "960": "/images/rooms/royal-family-villa.jpg-537a391a08-960.webp",
+        "1080": "/images/rooms/royal-family-villa.jpg-537a391a08-1080.webp"
+    },
+    "/images/rooms/suite-garden-view-2.jpg": {
+        "640": "/images/rooms/suite-garden-view-2.jpg-9e9751a425-640.webp",
+        "960": "/images/rooms/suite-garden-view-2.jpg-9e9751a425-960.webp",
+        "1400": "/images/rooms/suite-garden-view-2.jpg-9e9751a425-1400.webp"
+    },
+    "/images/rooms/suite-garden-view-3.jpg": {
+        "640": "/images/rooms/suite-garden-view-3.jpg-5b5b6a2927-640.webp",
+        "960": "/images/rooms/suite-garden-view-3.jpg-5b5b6a2927-960.webp",
+        "1400": "/images/rooms/suite-garden-view-3.jpg-5b5b6a2927-1400.webp"
+    },
+    "/images/rooms/suite-garden-view-4.jpg": {
+        "640": "/images/rooms/suite-garden-view-4.jpg-74725ae88b-640.webp",
+        "960": "/images/rooms/suite-garden-view-4.jpg-74725ae88b-960.webp",
+        "1400": "/images/rooms/suite-garden-view-4.jpg-74725ae88b-1400.webp"
+    },
+    "/images/rooms/suite-garden-view.jpg": {
+        "640": "/images/rooms/suite-garden-view.jpg-e19fb0dbcc-640.webp",
+        "960": "/images/rooms/suite-garden-view.jpg-e19fb0dbcc-960.webp",
+        "1400": "/images/rooms/suite-garden-view.jpg-e19fb0dbcc-1400.webp"
+    },
+    "/images/rooms/suite-jungle-view-2.jpg": {
+        "640": "/images/rooms/suite-jungle-view-2.jpg-701f2c6031-640.webp",
+        "960": "/images/rooms/suite-jungle-view-2.jpg-701f2c6031-960.webp",
+        "1400": "/images/rooms/suite-jungle-view-2.jpg-701f2c6031-1400.webp"
+    },
+    "/images/rooms/suite-jungle-view-3.jpg": {
+        "640": "/images/rooms/suite-jungle-view-3.jpg-6040805ace-640.webp",
+        "960": "/images/rooms/suite-jungle-view-3.jpg-6040805ace-960.webp",
+        "1400": "/images/rooms/suite-jungle-view-3.jpg-6040805ace-1400.webp"
+    },
+    "/images/rooms/suite-jungle-view-4.jpg": {
+        "640": "/images/rooms/suite-jungle-view-4.jpg-27587711e5-640.webp",
+        "960": "/images/rooms/suite-jungle-view-4.jpg-27587711e5-960.webp",
+        "1400": "/images/rooms/suite-jungle-view-4.jpg-27587711e5-1400.webp"
+    },
+    "/images/rooms/suite-jungle-view.jpg": {
+        "640": "/images/rooms/suite-jungle-view.jpg-c664dafe73-640.webp",
+        "960": "/images/rooms/suite-jungle-view.jpg-c664dafe73-960.webp",
+        "1400": "/images/rooms/suite-jungle-view.jpg-c664dafe73-1400.webp"
+    },
+    "/images/rooms/two-bedroom-royal-family-2.jpg": {
+        "640": "/images/rooms/two-bedroom-royal-family-2.jpg-d04fb85342-640.webp",
+        "960": "/images/rooms/two-bedroom-royal-family-2.jpg-d04fb85342-960.webp",
+        "1400": "/images/rooms/two-bedroom-royal-family-2.jpg-d04fb85342-1400.webp"
+    },
+    "/images/rooms/two-bedroom-royal-family-3.jpg": {
+        "640": "/images/rooms/two-bedroom-royal-family-3.jpg-56152ca295-640.webp",
+        "960": "/images/rooms/two-bedroom-royal-family-3.jpg-56152ca295-960.webp",
+        "1400": "/images/rooms/two-bedroom-royal-family-3.jpg-56152ca295-1400.webp"
+    },
+    "/images/rooms/two-bedroom-royal-family-4.jpg": {
+        "640": "/images/rooms/two-bedroom-royal-family-4.jpg-58cd0bb8e6-640.webp",
+        "960": "/images/rooms/two-bedroom-royal-family-4.jpg-58cd0bb8e6-960.webp",
+        "1400": "/images/rooms/two-bedroom-royal-family-4.jpg-58cd0bb8e6-1400.webp"
+    },
+    "/images/rooms/two-bedroom-royal-family.jpg": {
+        "640": "/images/rooms/two-bedroom-royal-family.jpg-0f8b2be2e7-640.webp",
+        "960": "/images/rooms/two-bedroom-royal-family.jpg-0f8b2be2e7-960.webp",
+        "1400": "/images/rooms/two-bedroom-royal-family.jpg-0f8b2be2e7-1400.webp"
+    }
+}

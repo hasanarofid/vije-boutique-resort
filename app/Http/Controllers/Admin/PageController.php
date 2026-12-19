@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Models\Section;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -101,7 +101,7 @@ class PageController extends Controller
     /**
      * Update an individual section with optional uploaded slide images.
      */
-    public function updateSection(Request $request, Section $section)
+    public function updateSection(Request $request, Section $section, ImageOptimizer $images)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:120',
@@ -109,7 +109,7 @@ class PageController extends Controller
             'order' => 'required|integer|min:0',
             'content' => 'required|array',
             'hero_files' => 'nullable|array',
-            'hero_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:8192',
+            'hero_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',
         ]);
 
         $content = $validated['content'];
@@ -126,15 +126,12 @@ class PageController extends Controller
                 'content.items.*.is_active' => 'required|boolean',
                 'offer_files' => 'nullable|array|max:3',
                 // Keep three optimized photos plus form data below Nginx's default 1 MiB request limit.
-                'offer_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp,avif|max:300',
+                'offer_files.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:300',
             ])['content'] ?? [];
 
             foreach ($content['items'] ?? [] as $idx => $item) {
                 if ($file = $request->file("offer_files.$idx")) {
-                    $path = Storage::disk('public')->putFile('offers', $file);
-                    if (!$path) {
-                        throw \Illuminate\Validation\ValidationException::withMessages(["offer_files.$idx" => 'Foto gagal disimpan.']);
-                    }
+                    $path = $images->store($file, 'offers', "offer_files.$idx", 960, 300 * 1024);
                     $content['items'][$idx]['image_url'] = '/storage/' . $path;
                 }
                 $content['items'][$idx]['is_active'] = (bool) $item['is_active'];
@@ -145,7 +142,7 @@ class PageController extends Controller
             $uploadedFiles = $request->file('hero_files', []);
             foreach ($content['slides'] as $idx => $slide) {
                 if (isset($uploadedFiles[$idx]) && $uploadedFiles[$idx]) {
-                    $path = Storage::disk('public')->putFile('hero', $uploadedFiles[$idx]);
+                    $path = $images->store($uploadedFiles[$idx], 'hero', "hero_files.$idx", 1920, quality: 76);
                     $content['slides'][$idx]['image_url'] = '/storage/' . $path;
                 }
             }

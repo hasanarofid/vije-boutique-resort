@@ -9,6 +9,7 @@ const langDropdownOpen = ref(false);
 
 const props = defineProps({
   user: Object,
+  bookingHref: { type: String, default: '#booking' },
   solid: {
     type: Boolean,
     default: false,
@@ -195,7 +196,7 @@ const drawerMenus = computed(() => {
       <!-- Center: Brand Logo -->
       <a :href="'/' + currentLocale" class="group rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
         <img 
-          src="/images/vije-logo-web-1.png"
+          src="/images/vije-logo.webp"
           alt="Vije Boutique Resort" 
           class="h-9 sm:h-10 lg:h-12 w-auto object-contain transition-all duration-300 group-hover:scale-105"
           :class="(isScrolled || mobileMenuOpen || props.solid) ? 'brightness-0 opacity-90' : 'brightness-100'"
@@ -205,7 +206,7 @@ const drawerMenus = computed(() => {
       <!-- Right: Book Your Stay -->
       <div class="flex items-center justify-self-end">
         <a 
-          href="#booking"
+          :href="props.bookingHref"
           class="inline-flex items-center justify-center px-4 sm:px-5 lg:px-6 py-2 sm:py-2.5 text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.2em] font-semibold text-luxury-charcoal bg-luxury-gold hover:bg-luxury-bronze hover:text-white transition-all duration-300 shadow-sm"
         >
           {{ t('Book') }}
@@ -300,7 +301,7 @@ const drawerMenus = computed(() => {
 
         <div class="mt-8 pt-6 border-t border-[#E6DEC9] flex flex-col space-y-3">
           <a
-            href="#booking"
+            :href="props.bookingHref"
             @click="mobileMenuOpen = false"
             class="w-full text-center py-3.5 bg-luxury-gold text-luxury-charcoal uppercase tracking-[0.2em] text-xs font-semibold hover:bg-luxury-bronze hover:text-white transition-all shadow-sm"
           >

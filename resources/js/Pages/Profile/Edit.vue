@@ -118,7 +118,7 @@ const submitProfile = () => {
                     type="file" 
                     ref="avatarInput" 
                     @change="handleAvatarChange" 
-                    accept="image/*" 
+                    accept="image/jpeg,image/png,image/webp"
                     class="hidden" 
                   />
                   <button 

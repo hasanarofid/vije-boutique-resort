@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Language;
 use App\Models\Post;
+use App\Services\ImageOptimizer;
 use App\Services\TranslationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -41,22 +42,20 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
+        $request->merge(['slug' => Str::slug((string) $request->string('slug', (string) $request->string('title')))]);
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'title' => 'required|string|max:150',
-            'slug' => 'required|string|max:150|unique:posts,slug',
+            'slug' => 'required|alpha_dash:ascii|max:150|unique:posts,slug',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'featured_image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
             'status' => 'required|in:draft,published',
             'is_featured' => 'required|boolean',
             'translations' => 'nullable|array',
         ]);
 
-        $validated['slug'] = Str::slug($validated['slug']);
-
-        if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('posts', 'public');
-        }
+        $validated = $this->storeImage($request, $validated);
 
         $validated['translations'] = $this->buildTranslations(
             $validated['title'],
@@ -86,31 +85,22 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
+        $request->merge(['slug' => Str::slug((string) $request->string('slug', $post->slug))]);
         // Support standard PUT/PATCH file upload emulation in Inertia
         // (Inertia handles file uploads via POST. For updates, we often send POST with _method=PUT)
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'title' => 'required|string|max:150',
-            'slug' => 'required|string|max:150|unique:posts,slug,' . $post->id,
+            'slug' => 'required|alpha_dash:ascii|max:150|unique:posts,slug,' . $post->id,
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'featured_image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
             'status' => 'required|in:draft,published',
             'is_featured' => 'required|boolean',
             'translations' => 'nullable|array',
         ]);
 
-        $validated['slug'] = Str::slug($validated['slug']);
-
-        if ($request->hasFile('image')) {
-            // Delete old image if exists
-            if ($post->image && Storage::disk('public')->exists($post->image)) {
-                Storage::disk('public')->delete($post->image);
-            }
-            $validated['image'] = $request->file('image')->store('posts', 'public');
-        } else {
-            // Keep original image
-            unset($validated['image']);
-        }
+        $validated = $this->storeImage($request, $validated);
 
         $validated['translations'] = $this->buildTranslations(
             $validated['title'],
@@ -121,6 +111,18 @@ class PostController extends Controller
         $post->update($validated);
 
         return redirect()->route('admin.posts.index')->with('success', 'Postingan berhasil diperbarui.');
+    }
+
+    private function storeImage(Request $request, array $validated): array
+    {
+        unset($validated['featured_image'], $validated['image']);
+        $field = $request->hasFile('featured_image') ? 'featured_image' : 'image';
+        if ($request->hasFile($field)) {
+            $validated['image'] = app(ImageOptimizer::class)->store($request->file($field), 'posts', $field);
+            $validated['featured_image'] = '/storage/' . $validated['image'];
+        }
+
+        return $validated;
     }
 
     /**

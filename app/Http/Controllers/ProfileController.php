@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\PasswordChangedMail;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -56,7 +57,7 @@ class ProfileController extends Controller
     /**
      * Update Corporate Profile & User Credentials.
      */
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, ImageOptimizer $images): RedirectResponse
     {
         $user = $request->user();
         $isAdmin = $user->hasRole('admin');
@@ -65,7 +66,7 @@ class ProfileController extends Controller
             'name'                => 'required|string|max:100',
             'username'            => 'required|string|max:50|unique:users,username,' . $user->id,
             'email'               => 'required|email|max:100|unique:users,email,' . $user->id,
-            'avatar'              => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:3072',
+            'avatar'              => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
             'phone'               => 'nullable|string|max:20',
             'password'            => 'nullable|string|min:8|confirmed',
             'bank_name'           => 'nullable|string|max:100',
@@ -77,10 +78,12 @@ class ProfileController extends Controller
             $rules['company_name']      = 'required|string|max:100';
             $rules['company_owner']     = 'required|string|max:100';
             $rules['company_copyright'] = 'required|string|max:255';
-            $rules['site_logo']         = 'nullable|image|mimes:png,jpg,jpeg,svg,webp|max:2048';
+            $rules['site_logo']         = 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048';
         }
 
         $validated = $request->validate($rules);
+        $logo = $isAdmin && $request->hasFile('site_logo') ? $images->store($request->file('site_logo'), 'settings', 'site_logo', 640, quality: IMG_WEBP_LOSSLESS) : null;
+        $avatar = $request->hasFile('avatar') ? $images->store($request->file('avatar'), 'avatars', 'avatar', 512) : null;
 
         // Save company settings if Admin
         if ($isAdmin) {
@@ -88,9 +91,8 @@ class ProfileController extends Controller
             Setting::setValue('company_owner', $validated['company_owner'], 'text');
             Setting::setValue('company_copyright', $validated['company_copyright'], 'text');
 
-            if ($request->hasFile('site_logo')) {
-                $path = $request->file('site_logo')->store('settings', 'public');
-                Setting::setValue('site_logo', $path, 'image');
+            if ($logo) {
+                Setting::setValue('site_logo', $logo, 'image');
             }
         }
 
@@ -99,11 +101,8 @@ class ProfileController extends Controller
         $user->username = strtolower($validated['username']);
         $user->email = $validated['email'];
 
-        if ($request->hasFile('avatar')) {
-            if ($user->avatar && !str_starts_with($user->avatar, 'http')) {
-                Storage::disk('public')->delete($user->avatar);
-            }
-            $user->avatar = $request->file('avatar')->store('avatars', 'public');
+        if ($avatar) {
+            $user->avatar = $avatar;
         }
 
         if ($request->filled('phone')) {

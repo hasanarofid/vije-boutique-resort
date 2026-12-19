@@ -35,12 +35,15 @@ const form = useForm({
 });
 
 const uploadingBlockIdx = ref(null);
+const imageErrors = ref({});
 
 const uploadImageForBlock = async (idx, event) => {
   const file = event.target?.files?.[0];
   if (!file) return;
 
   uploadingBlockIdx.value = idx;
+  delete imageErrors.value[form.blocks[idx].id];
+  const block = form.blocks[idx];
   const fd = new FormData();
   fd.append('image', file);
 
@@ -49,10 +52,13 @@ const uploadImageForBlock = async (idx, event) => {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     if (res.data?.url) {
-      form.blocks[idx].url = res.data.url;
+      block.url = res.data.url;
     }
+  } catch (error) {
+    imageErrors.value[block.id] = error.response?.data?.errors?.image?.[0] || 'Gambar gagal diunggah. Coba lagi.';
   } finally {
     uploadingBlockIdx.value = null;
+    event.target.value = '';
   }
 };
 
@@ -305,15 +311,16 @@ const savePage = () => {
                 <label class="flex-1 w-full cursor-pointer border-2 border-dashed border-[#D9CEB2] hover:border-[#C5A059] rounded-xl p-4 text-center bg-[#FAF8F5] transition-colors">
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     class="hidden"
                     @change="uploadImageForBlock(idx, $event)"
                   />
                   <span class="text-xs font-medium text-[#1C2826]">
-                    {{ uploadingBlockIdx === idx ? 'Mengunggah gambar...' : (blk.url ? 'Klik untuk ganti file gambar (JPG, PNG, WebP, AVIF)' : 'Pilih file gambar dari perangkat (Maks 5MB)') }}
+                    {{ uploadingBlockIdx === idx ? 'Mengoptimalkan gambar...' : 'Pilih JPG, PNG, atau WebP (maks. 5 MB). Gambar disimpan sebagai WebP.' }}
                   </span>
                 </label>
               </div>
+              <p v-if="imageErrors[blk.id]" role="alert" class="text-sm text-rose-700">{{ imageErrors[blk.id] }}</p>
               <input v-model="blk.caption" type="text" placeholder="Keterangan Gambar (Opsional)" class="w-full rounded-xl border-[#E6DEC9] bg-[#FAF8F5] text-sm" />
             </div>
 

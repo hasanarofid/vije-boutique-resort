@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -97,7 +96,7 @@ class SettingsController extends Controller
             'seo_meta_title' => ['nullable', 'string', 'max:255'],
             'seo_meta_description' => ['nullable', 'string', 'max:500'],
             'seo_og_image' => ['nullable', 'string', 'max:500'],
-            'seo_og_image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
+            'seo_og_image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'geo_latitude' => ['nullable', 'string', 'max:50'],
             'geo_longitude' => ['nullable', 'string', 'max:50'],
             'geo_address' => ['nullable', 'string', 'max:255'],
@@ -122,11 +121,11 @@ class SettingsController extends Controller
         ]);
 
         if ($request->hasFile('seo_og_image_file')) {
-            $oldImage = Setting::getValue('seo_og_image');
-            if ($oldImage && str_starts_with($oldImage, '/storage/seo/')) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $oldImage));
-            }
+            // Keep social-share JPEG/PNG compatible with external preview crawlers.
             $path = $request->file('seo_og_image_file')->store('seo', 'public');
+            if (!$path) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['seo_og_image_file' => 'Foto gagal disimpan.']);
+            }
             $validated['seo_og_image'] = '/storage/' . $path;
         }
 
