@@ -1,168 +1,242 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
-import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-vue-next';
+import { ref, computed, onMounted, watch } from 'vue';
+import { Calendar, Users, Home, ArrowRight, Sparkles, Tag } from 'lucide-vue-next';
 import { useAlaricBooking } from '@/composables/useAlaricBooking';
 import { useLocale } from '@/composables/useLocale';
-import { bookingDays, nextBookingDay, validStay } from '@/utils/bookingDates';
 
-const { getBookingHref, getRoomSearchHref, submitAlaricPost, trackBookNow } = useAlaricBooking();
-const { currentLocale, t } = useLocale();
+const { getBookingHref, submitAlaricPost, trackBookNow } = useAlaricBooking();
+const { t } = useLocale();
+
 const props = defineProps({
-  roomName: { type: String, default: '' },
-  roomId: { type: String, default: '' },
-  maxAdults: { type: Number, default: 4 },
-  sourcePage: { type: String, default: 'booking_bar' },
+  rooms: {
+    type: Array,
+    default: () => [],
+  },
 });
-const dialog = ref(null);
-const [today] = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Makassar' }).split(' ');
-const checkIn = ref('');
-const checkOut = ref('');
-const guestLimit = computed(() => Math.min(7, Math.max(1, props.maxAdults || 4)));
-const adults = ref(Math.min(2, guestLimit.value));
+
+const checkInDate = ref('');
+const checkOutDate = ref('');
+const guestsCount = ref(2);
+const selectedRoomId = ref('');
 const offerCode = ref('');
-const month = ref(0);
-const valid = computed(() => validStay(checkIn.value, checkOut.value, today));
-const minCheckOut = computed(() => checkIn.value ? nextBookingDay(checkIn.value) : today);
-const calendars = computed(() => [month.value, month.value + 1].map((offset) => bookingDays(today, offset)));
-const dateLabel = (date, options) => new Intl.DateTimeFormat(currentLocale.value, { ...options, timeZone: 'UTC' }).format(new Date(date));
-const dayNames = computed(() => Array.from({ length: 7 }, (_, i) => dateLabel(`2026-01-${12 + i}`, { weekday: 'short' })));
+const calendarDates = ref({});
+const isSubmitting = ref(false);
 
-function selectDay(day) {
-  if (checkIn.value && !checkOut.value && day > checkIn.value) {
-    checkOut.value = day;
-  } else {
-    checkIn.value = day;
-    checkOut.value = '';
+onMounted(async () => {
+  try {
+    const res = await fetch('/api/alaric/calendar', { headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.dates && typeof json.dates === 'object') {
+        calendarDates.value = json.dates;
+      }
+    }
+  } catch {
+    // Keep silent fallback to static room price
   }
-}
-
-function openBooking() {
-  if (!dialog.value.open) dialog.value.showModal();
-}
-
-function handleBookingLink(event) {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (!event.target.closest?.('a[href="#booking"]')) return;
-  event.preventDefault();
-  openBooking();
-}
-
-onMounted(() => {
-  if (props.roomName) return;
-  document.addEventListener('click', handleBookingLink);
-  if (window.location.hash === '#booking') openBooking();
 });
-onUnmounted(() => document.removeEventListener('click', handleBookingLink));
 
-function submitBooking() {
-  if (!valid.value || !Number.isInteger(adults.value) || adults.value < 1 || adults.value > guestLimit.value) return;
-  if (props.roomName) {
-    const targetUrl = getRoomSearchHref({ checkin: checkIn.value, checkout: checkOut.value, adults: adults.value, room: props.roomId, promocode: offerCode.value.trim() });
-    trackBookNow(props.sourcePage, props.roomName, { checkIn: checkIn.value, checkOut: checkOut.value, guestsCount: adults.value, targetUrl });
-    window.location.assign(targetUrl);
-    return;
+const today = new Date();
+const tomorrow = new Date(today);
+tomorrow.setDate(tomorrow.getDate() + 1);
+const nextDay = new Date(today);
+nextDay.setDate(nextDay.getDate() + 4);
+
+checkInDate.value = tomorrow.toISOString().split('T')[0];
+checkOutDate.value = nextDay.toISOString().split('T')[0];
+
+const todayIso = today.toISOString().split('T')[0];
+
+const minCheckOutDate = computed(() => {
+  if (!checkInDate.value) return todayIso;
+  const d = new Date(checkInDate.value);
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().split('T')[0];
+});
+
+watch(checkInDate, (newVal) => {
+  if (!newVal) return;
+  if (!checkOutDate.value || checkOutDate.value <= newVal) {
+    checkOutDate.value = minCheckOutDate.value;
   }
+});
 
-  const targetUrl = getBookingHref({ checkin: checkIn.value, checkout: checkOut.value, group_adults: adults.value });
-  trackBookNow('booking_bar', null, { checkIn: checkIn.value, checkOut: checkOut.value, guestsCount: adults.value, targetUrl });
-  submitAlaricPost({ checkIn: checkIn.value, checkOut: checkOut.value, adults: adults.value, offerCode: offerCode.value });
-}
+watch(
+  () => props.rooms,
+  (list) => {
+    if (list?.length && !selectedRoomId.value) {
+      selectedRoomId.value = list[0].id;
+    }
+  },
+  { immediate: true }
+);
+
+const selectedRoom = computed(() => {
+  return props.rooms.find((r) => r.id === Number(selectedRoomId.value)) || props.rooms[0] || null;
+});
+
+const liveCheckInStatus = computed(() => {
+  if (!checkInDate.value || !calendarDates.value) return null;
+  return calendarDates.value[checkInDate.value] || null;
+});
+
+const nightsCount = computed(() => {
+  if (!checkInDate.value || !checkOutDate.value) return 1;
+  const d1 = new Date(checkInDate.value);
+  const d2 = new Date(checkOutDate.value);
+  const diffDays = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+  return diffDays > 0 ? diffDays : 1;
+});
+
+const calculatedTotal = computed(() => {
+  if (!selectedRoom.value) return 0;
+  return nightsCount.value * Number(selectedRoom.value.price_per_night || 0);
+});
+
+const handleBookingSubmit = () => {
+  isSubmitting.value = true;
+
+  const targetUrl = getBookingHref({
+    checkin: checkInDate.value,
+    checkout: checkOutDate.value,
+    group_adults: guestsCount.value,
+  });
+
+  trackBookNow('booking_bar', selectedRoom.value?.name || null, {
+    checkIn: checkInDate.value,
+    checkOut: checkOutDate.value,
+    guestsCount: guestsCount.value,
+    targetUrl,
+  });
+
+  submitAlaricPost({
+    checkIn: checkInDate.value,
+    checkOut: checkOutDate.value,
+    adults: guestsCount.value,
+    offerCode: offerCode.value,
+  });
+
+  isSubmitting.value = false;
+};
 </script>
 
 <template>
-  <div id="booking" class="mx-auto max-w-4xl scroll-mt-24 px-4">
-    <div v-if="!roomName" class="flex flex-col gap-4 border border-luxury-sand bg-luxury-offwhite p-4 shadow-lg sm:flex-row sm:items-center sm:justify-between sm:px-6">
-      <div class="flex items-center gap-3 text-luxury-charcoal">
-        <Calendar class="h-5 w-5 shrink-0 text-luxury-bronze" aria-hidden="true" />
+  <div id="booking" class="w-full max-w-5xl mx-auto px-4 my-4 scroll-mt-24">
+    <div class="bg-[#FAF8F5] border border-[#E6DEC9] p-5 lg:p-7 shadow-2xl rounded-3xl relative z-30 font-sans text-left space-y-4">
+      <!-- Compact Header + Estimated Total -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6DEC9] pb-3.5">
         <div>
-          <p class="font-serif text-xl">{{ t('Book Your Stay') }}</p>
-          <p class="text-sm">{{ valid ? `${checkIn} — ${checkOut}` : t('Select dates') }} · {{ adults }} {{ t('Adults') }}</p>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#C5A059]/15 text-[#C5A059] rounded-full text-[10px] font-mono tracking-widest uppercase mb-1">
+            <Sparkles class="w-3 h-3" />
+            <span>Direct Reservation Channel</span>
+          </div>
+          <h3 class="font-serif text-xl lg:text-2xl text-[#1C2826]">{{ t('Reservasi Langsung Resort') }}</h3>
+        </div>
+
+        <div v-if="selectedRoom" class="text-left sm:text-right bg-[#F4EFE6] px-4 py-2 rounded-2xl border border-[#E6DEC9]">
+          <span class="text-[10px] font-mono uppercase text-[#1C2826]/60 block">{{ t('Estimated Total') }} ({{ nightsCount }} {{ t('Nights') }})</span>
+          <span class="font-serif text-lg lg:text-xl font-bold text-[#1C2826]">
+            Rp {{ Number(calculatedTotal).toLocaleString('id-ID') }}
+          </span>
+          <span v-if="liveCheckInStatus?.formatted_price" class="block text-[10px] font-mono text-[#1C2826]/65">
+            Alaric live rate from {{ liveCheckInStatus.formatted_price }} / night
+          </span>
+          <span v-if="liveCheckInStatus && !liveCheckInStatus.allotment" class="block text-[10px] text-rose-600 font-medium">
+            Sold out on selected check-in
+          </span>
         </div>
       </div>
-      <button type="button" aria-haspopup="dialog" class="min-h-11 bg-luxury-gold px-6 py-2 text-xs font-semibold uppercase tracking-widest text-luxury-charcoal hover:bg-luxury-sand" @click="openBooking">
-        {{ t('Check Availability') }}
-      </button>
+
+      <!-- Compact Direct Booking Form -->
+      <form @submit.prevent="handleBookingSubmit" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Check In -->
+          <div class="flex flex-col space-y-1 px-3.5 py-2.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
+            <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
+              <Calendar class="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>{{ t('Check In') }}</span>
+            </label>
+            <input
+              type="date"
+              v-model="checkInDate"
+              :min="todayIso"
+              required
+              class="bg-transparent border-0 p-0 text-xs font-medium text-[#1C2826] focus:ring-0 cursor-pointer"
+            />
+          </div>
+
+          <!-- Check Out -->
+          <div class="flex flex-col space-y-1 px-3.5 py-2.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
+            <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
+              <Calendar class="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>{{ t('Check Out') }}</span>
+            </label>
+            <input
+              type="date"
+              v-model="checkOutDate"
+              :min="minCheckOutDate"
+              required
+              class="bg-transparent border-0 p-0 text-xs font-medium text-[#1C2826] focus:ring-0 cursor-pointer"
+            />
+          </div>
+
+          <!-- Guests -->
+          <div class="flex flex-col space-y-1 px-3.5 py-2.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
+            <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
+              <Users class="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>{{ t('Guests') }}</span>
+            </label>
+            <select
+              v-model="guestsCount"
+              class="bg-transparent border-0 p-0 text-xs font-medium text-[#1C2826] focus:ring-0 cursor-pointer"
+            >
+              <option :value="1">1 {{ t('Guest') }}</option>
+              <option :value="2">2 {{ t('Guests') }}</option>
+              <option :value="3">3 {{ t('Guests') }}</option>
+              <option :value="4">4-5 {{ t('Guests') }} ({{ t('Family') }})</option>
+            </select>
+          </div>
+
+          <!-- Select Suite / Villa -->
+          <div class="flex flex-col space-y-1 px-3.5 py-2.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
+            <label class="text-[10px] uppercase tracking-wider text-[#1C2826]/70 font-mono flex items-center gap-1.5">
+              <Home class="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>{{ t('Select Suite / Villa') }}</span>
+            </label>
+            <select
+              v-model="selectedRoomId"
+              required
+              class="bg-transparent border-0 p-0 text-xs font-medium text-[#1C2826] focus:ring-0 cursor-pointer"
+            >
+              <option v-for="rm in rooms" :key="rm.id" :value="rm.id">
+                {{ rm.name }} (Rp {{ Number(rm.price_per_night).toLocaleString('id-ID') }})
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Compact Bottom Action Row: Promo Code + Submit -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 bg-[#F4EFE6] rounded-2xl border border-[#E6DEC9]">
+            <Tag class="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+            <input
+              type="text"
+              v-model="offerCode"
+              :placeholder="t('Promo / Offer Code (Optional)')"
+              class="w-full bg-transparent border-0 p-0 text-xs text-[#1C2826] placeholder-[#1C2826]/45 focus:ring-0"
+            />
+          </div>
+
+          <button
+            type="submit"
+            :disabled="isSubmitting"
+            class="sm:w-auto px-7 py-3 bg-[#1C2826] hover:bg-[#C5A059] text-[#FAF8F5] hover:text-[#1C2826] uppercase tracking-[0.2em] text-xs font-semibold rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shrink-0"
+          >
+            <span>{{ t('Check Availability') }}</span>
+            <ArrowRight class="w-4 h-4" />
+          </button>
+        </div>
+      </form>
     </div>
-
-    <Teleport to="body" :disabled="!!roomName">
-      <component :is="roomName ? 'section' : 'dialog'" ref="dialog" aria-labelledby="booking-title"
-        :class="roomName ? 'border border-luxury-sand bg-luxury-offwhite' : 'fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-luxury-offwhite p-0 text-luxury-charcoal'">
-        <form class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8 sm:py-10" @submit.prevent="submitBooking">
-          <div class="flex items-center justify-between gap-3 border-b border-luxury-sand pb-4">
-            <h2 id="booking-title" class="pb-4 font-serif text-2xl sm:text-4xl">{{ roomName ? t('Check Availability') : 'Vije Boutique Resort' }}</h2>
-            <button v-if="!roomName" type="button" autofocus :aria-label="t('Close booking')" class="grid h-11 w-11 shrink-0 place-items-center hover:bg-luxury-sand/40" @click="dialog.close()">
-              <X class="h-6 w-6" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:items-start">
-            <label class="min-w-0 border border-luxury-sand px-2 pt-2 text-xs sm:px-3">
-              {{ t('Check In') }}
-              <input v-model="checkIn" type="date" required :min="today" class="block h-11 w-full min-w-0 border-0 bg-transparent p-0 text-base" @change="checkOut = valid ? checkOut : ''" />
-            </label>
-            <label class="min-w-0 border border-luxury-sand px-2 pt-2 text-xs sm:px-3">
-              {{ t('Check Out') }}
-              <input v-model="checkOut" type="date" required :min="minCheckOut" class="block h-11 w-full min-w-0 border-0 bg-transparent p-0 text-base" />
-            </label>
-            <label class="border border-luxury-sand px-2 pt-2 text-xs sm:px-3">
-              {{ t('Adults') }}
-              <select v-model="adults" class="block h-11 w-full border-0 bg-transparent pl-0 text-base">
-                <option v-for="count in guestLimit" :key="count" :value="count">{{ count }}</option>
-              </select>
-            </label>
-            <details class="border border-luxury-sand px-2 text-sm sm:px-3">
-              <summary class="min-h-[3.25rem] cursor-pointer py-4">{{ t('Promo code') }}</summary>
-              <input v-model="offerCode" type="text" :aria-label="t('Promo code')" class="mb-2 h-11 w-full border-luxury-sand bg-white text-base" />
-            </details>
-          </div>
-
-          <div>
-            <div class="mb-3 flex items-center justify-between gap-2">
-              <button type="button" :disabled="month === 0" :aria-label="t('Previous month')" class="grid h-11 w-11 place-items-center disabled:opacity-30" @click="month--">
-                <ChevronLeft class="h-5 w-5" aria-hidden="true" />
-              </button>
-              <p aria-live="polite" class="text-center text-sm">{{ t(valid ? 'Dates selected' : checkIn ? 'Select check-out date' : 'Select check-in date') }}</p>
-              <button type="button" :aria-label="t('Next month')" class="grid h-11 w-11 place-items-center" @click="month++">
-                <ChevronRight class="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div class="grid gap-8 md:grid-cols-2">
-              <section v-for="(days, index) in calendars" :key="index" :class="index ? 'hidden md:block' : ''">
-                <h3 class="mb-3 text-center font-serif text-2xl">{{ dateLabel(days.find(Boolean), { month: 'long', year: 'numeric' }) }}</h3>
-                <div class="grid grid-cols-7 text-center">
-                  <span v-for="(name, i) in dayNames" :key="`weekday-${i}`" class="py-2 text-xs font-medium">{{ name }}</span>
-                  <template v-for="(day, i) in days" :key="day || `blank-${i}`">
-                    <button v-if="day" type="button" :disabled="day < today" :aria-label="dateLabel(day, { dateStyle: 'full' })" :aria-pressed="day === checkIn || day === checkOut"
-                      class="min-h-11 border border-transparent text-sm hover:border-luxury-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] disabled:opacity-30"
-                      :class="day === checkIn || day === checkOut ? 'bg-luxury-forest text-white' : (day > checkIn && day < checkOut ? 'bg-luxury-sand/60' : '')" @click="selectDay(day)">
-                      {{ Number(day.slice(-2)) }}
-                    </button>
-                    <span v-else aria-hidden="true"></span>
-                  </template>
-                </div>
-              </section>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-luxury-sand pt-4">
-            <p class="text-sm">{{ t('Availability and rates on the booking page') }}</p>
-            <button type="submit" :disabled="!valid" class="min-h-11 w-full bg-luxury-gold px-6 py-3 text-xs font-semibold uppercase tracking-widest text-luxury-charcoal disabled:opacity-50 sm:w-auto">
-              {{ t('Check Availability') }}
-            </button>
-          </div>
-        </form>
-      </component>
-    </Teleport>
   </div>
 </template>
-
-<style scoped>
-dialog[open] {
-  overscroll-behavior: contain;
-}
-
-:global(html:has(dialog[aria-labelledby='booking-title'][open])) {
-  overflow: hidden;
-}
-</style>

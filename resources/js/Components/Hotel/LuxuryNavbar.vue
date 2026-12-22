@@ -149,8 +149,12 @@ const drawerMenus = computed(() => {
           aria-label="Toggle menu"
           :aria-expanded="mobileMenuOpen"
         >
-          <Menu v-if="!mobileMenuOpen" class="h-8 w-8 sm:h-9 sm:w-9" :stroke-width="1.5" aria-hidden="true" />
-          <X v-else class="h-8 w-8 sm:h-9 sm:w-9" :stroke-width="1.5" aria-hidden="true" />
+          <svg v-if="!mobileMenuOpen" class="h-7 w-7 sm:h-8 sm:w-8" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="7" x2="25" y2="7" />
+            <line x1="3" y1="14" x2="25" y2="14" />
+            <line x1="3" y1="21" x2="25" y2="21" />
+          </svg>
+          <X v-else class="h-7 w-7 sm:h-8 sm:w-8" :stroke-width="2.2" aria-hidden="true" />
         </button>
 
         <!-- Language Dropdown -->

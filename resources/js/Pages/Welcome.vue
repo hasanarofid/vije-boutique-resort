@@ -280,7 +280,7 @@ const activeTestimonial = computed(() => testimonialsList.value[activeTestimonia
 
     <!-- Floating Direct Booking Reservation Section (#booking) -->
     <div class="relative -mt-16 z-30">
-      <BookingBar />
+      <BookingBar :rooms="props.rooms || []" />
     </div>
 
     <!-- 2. Editorial Introduction Section -->
