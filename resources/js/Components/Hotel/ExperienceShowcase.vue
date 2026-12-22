@@ -56,32 +56,29 @@ const experiences = computed(() => [
 </script>
 
 <template>
-  <!-- Wellness Editorial Section (Large Photography) -->
-  <section id="wellness" aria-labelledby="wellness-title" class="scroll-mt-24 border-y border-luxury-sand/60 bg-luxury-ivory py-20 lg:py-28 text-luxury-charcoal">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14">
-      <div class="lg:col-span-7 overflow-hidden shadow-xl bg-luxury-sand/30 group">
-        <div class="aspect-[16/10] overflow-hidden">
-          <img
-            :src="imageSource('/images/vije-yoga.webp', 1200)"
-            alt="Wellness & Yoga at Vije Boutique Resort"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
-          />
-        </div>
-      </div>
+  <!-- Wellness Full-Width Banner (Kempinski Style) -->
+  <section id="wellness" aria-labelledby="wellness-title" class="scroll-mt-24 relative w-full min-h-[520px] lg:min-h-[600px] flex items-center overflow-hidden bg-[#121212] text-white">
+    <img
+      :src="imageSource('/images/vije-yoga.webp', 1600)"
+      alt="Wellness & Yoga at Vije Boutique Resort"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#121212]/90 via-[#121212]/65 to-[#121212]/25"></div>
 
-      <div class="lg:col-span-5 space-y-6">
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 py-20 lg:py-28">
+      <div class="max-w-xl space-y-6">
         <div>
-          <span class="text-xs uppercase tracking-[0.3em] text-luxury-gold font-medium block mb-3">
+          <span class="text-xs uppercase tracking-[0.35em] text-luxury-sand font-medium block mb-3">
             {{ t('RENEWAL & BALANCE') }}
           </span>
-          <h2 id="wellness-title" class="font-serif text-4xl lg:text-5xl font-light tracking-wide text-luxury-charcoal">
+          <h2 id="wellness-title" class="font-serif text-4xl lg:text-6xl font-light tracking-wide text-white">
             {{ t('Wellness') }}
           </h2>
         </div>
-        <div class="w-16 h-[1px] bg-luxury-gold/50"></div>
-        <p class="text-sm lg:text-base leading-relaxed text-luxury-charcoal/80 font-light">
+        <div class="w-16 h-[1px] bg-luxury-gold/70"></div>
+        <p class="text-sm lg:text-base leading-relaxed text-luxury-ivory/90 font-light">
           {{ t('Make time for quiet and movement in Ubud. Explore spa treatments, yoga, energy healing, and Balinese purification at Vije.') }}
         </p>
 
@@ -90,7 +87,7 @@ const experiences = computed(() => [
             v-for="item in wellnessLinks"
             :key="item.url"
             :href="item.url"
-            class="inline-flex min-h-11 items-center gap-2 border border-luxury-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-luxury-forest hover:bg-luxury-forest hover:text-white transition-colors"
+            class="inline-flex min-h-11 items-center gap-2 border border-white/40 bg-black/25 backdrop-blur-sm px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white hover:bg-luxury-gold hover:border-luxury-gold hover:text-luxury-charcoal transition-colors"
           >
             <span>{{ item.title }}</span>
             <ArrowRight class="w-3.5 h-3.5" />
