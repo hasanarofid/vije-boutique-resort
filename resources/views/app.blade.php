@@ -79,6 +79,69 @@
             data-stack-order="1101"
             data-map=":room,en:room,fr:room,zh:room,*dining*:fnb,*spa*:spa,*wellness*:spa,*:room"
         ></script>
+        <script>
+        (function () {
+            var FALLBACK_IMG = '/images/hero/hero-2-private-pool.jpg';
+            var MAX_RETRIES = 2;
+
+            function attachImgRecovery(img) {
+                if (!img || img.dataset.alxBound) return;
+                img.dataset.alxBound = '1';
+
+                var origSrc = img.getAttribute('src') || '';
+                if (!origSrc || origSrc.indexOf(FALLBACK_IMG) !== -1) return;
+                img.dataset.alxOrigSrc = origSrc;
+
+                function handleFail() {
+                    var retries = parseInt(img.dataset.alxRetries || '0', 10);
+                    if (retries < MAX_RETRIES) {
+                        var next = retries + 1;
+                        img.dataset.alxRetries = String(next);
+                        var sep = origSrc.indexOf('?') === -1 ? '?' : '&';
+                        setTimeout(function () {
+                            img.src = origSrc + sep + '_alx_retry=' + next + '&t=' + Date.now();
+                        }, next * 800);
+                    } else if (img.src.indexOf(FALLBACK_IMG) === -1) {
+                        img.src = FALLBACK_IMG;
+                    }
+                }
+
+                img.addEventListener('error', handleFail);
+                if (img.complete && img.naturalWidth === 0) {
+                    handleFail();
+                }
+            }
+
+            function scanAlaricImages(root) {
+                if (!root || !root.querySelectorAll) return;
+                var imgs = root.querySelectorAll('.alx-ntf img');
+                for (var i = 0; i < imgs.length; i++) {
+                    attachImgRecovery(imgs[i]);
+                }
+            }
+
+            var observer = new MutationObserver(function (mutations) {
+                for (var i = 0; i < mutations.length; i++) {
+                    var added = mutations[i].addedNodes;
+                    for (var j = 0; j < added.length; j++) {
+                        var node = added[j];
+                        if (node.nodeType !== 1) continue;
+                        if (node.matches && node.matches('.alx-ntf')) {
+                            scanAlaricImages(document);
+                        } else if (node.closest && node.closest('.alx-ntf')) {
+                            if (node.tagName === 'IMG') attachImgRecovery(node);
+                            else scanAlaricImages(document);
+                        }
+                    }
+                }
+            });
+
+            if (document.body) {
+                observer.observe(document.body, { childList: true, subtree: true });
+                scanAlaricImages(document);
+            }
+        })();
+        </script>
         @endif
     </body>
 </html>
