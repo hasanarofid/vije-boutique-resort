@@ -26,7 +26,22 @@ class HomeController extends Controller
         $rooms = Room::where('is_available', true)
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->get(['id', 'name', 'slug', 'room_code', 'category', 'description', 'image_url']);
+            ->get([
+                'id',
+                'name',
+                'slug',
+                'room_code',
+                'category',
+                'badge',
+                'description',
+                'size_sqm',
+                'capacity',
+                'bed_type',
+                'price_per_night',
+                'amenities',
+                'image_url',
+                'gallery',
+            ]);
 
         if ($locale !== 'en') {
             $rooms->transform(function ($room) use ($locale) {
