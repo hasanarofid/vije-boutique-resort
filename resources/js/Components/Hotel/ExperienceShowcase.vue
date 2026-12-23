@@ -35,12 +35,6 @@ const experiences = computed(() => [
     description: 'Guided private journeys through sacred temples, lush rice terraces, and hidden Ubud trails beyond the resort.',
   },
   {
-    ...resolveLink('experiences/curate-your-stay', 'Curate Your Stay'),
-    category: 'BESPOKE JOURNEYS',
-    image: '/images/vije-cooking-class.webp',
-    description: 'Discover authentic Balinese cooking classes, afternoon tea rituals, and personalized cultural experiences at Vije.',
-  },
-  {
     ...resolveLink('experiences/celebrations', 'Celebrations'),
     category: 'INTIMATE MOMENTS',
     image: '/images/hero/hero-2-private-pool.jpg',
@@ -53,6 +47,13 @@ const experiences = computed(() => [
     description: 'Enjoy complimentary morning walks, daily afternoon tea, and curated resort activities throughout your stay.',
   },
 ]);
+
+const curateExperience = computed(() => ({
+  ...resolveLink('experiences/curate-your-stay', 'Curate Your Stay'),
+  category: 'BESPOKE JOURNEYS',
+  image: '/images/vije-cooking-class.webp',
+  description: 'Design your own Ubud itinerary—from authentic Balinese cooking classes and spiritual blessings to private cultural excursions crafted around your pace.',
+}));
 </script>
 
 <template>
@@ -97,10 +98,10 @@ const experiences = computed(() => [
     </div>
   </section>
 
-  <!-- Curated Experiences Grid (Large Photography) -->
+  <!-- Curated Experiences: 3 Boxes + Stand-out Curate Your Stay Banner -->
   <section id="experiences" aria-labelledby="experiences-title" class="scroll-mt-24 bg-luxury-cream/40 py-20 lg:py-28 text-luxury-charcoal border-b border-luxury-sand/40">
-    <div class="mx-auto max-w-7xl px-6 lg:px-12">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 pb-6 border-b border-luxury-sand/50">
+    <div class="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-6 border-b border-luxury-sand/50">
         <div class="max-w-2xl">
           <span class="text-xs uppercase tracking-[0.3em] text-luxury-gold font-medium block mb-3">
             {{ t('BEYOND ACCOMMODATION') }}
@@ -114,7 +115,8 @@ const experiences = computed(() => [
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+      <!-- 3 Experience Boxes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
         <article
           v-for="item in experiences"
           :key="item.url"
@@ -122,7 +124,7 @@ const experiences = computed(() => [
         >
           <div class="relative aspect-[16/10] overflow-hidden bg-luxury-sand/30">
             <img
-              :src="imageSource(item.image, 1000)"
+              :src="imageSource(item.image, 900)"
               :alt="item.title"
               loading="lazy"
               decoding="async"
@@ -134,9 +136,9 @@ const experiences = computed(() => [
             </div>
           </div>
 
-          <div class="p-7 lg:p-8 flex-1 flex flex-col justify-between space-y-4">
+          <div class="p-6 lg:p-7 flex-1 flex flex-col justify-between space-y-4">
             <div>
-              <h3 class="font-serif text-2xl lg:text-3xl text-luxury-charcoal font-light mb-2.5 group-hover:text-luxury-gold transition-colors">
+              <h3 class="font-serif text-2xl text-luxury-charcoal font-light mb-2.5 group-hover:text-luxury-gold transition-colors">
                 {{ item.title }}
               </h3>
               <p class="text-luxury-charcoal/75 text-sm leading-relaxed font-light">
@@ -153,6 +155,42 @@ const experiences = computed(() => [
           </div>
         </article>
       </div>
+
+      <!-- Featured Highlight: Curate Your Stay -->
+      <article class="grid grid-cols-1 lg:grid-cols-12 items-center bg-[#1C2826] text-[#FAF8F5] border border-[#2B3023] overflow-hidden shadow-xl group">
+        <div class="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:h-full min-h-[300px] overflow-hidden">
+          <img
+            :src="imageSource(curateExperience.image, 1200)"
+            :alt="curateExperience.title"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1C2826]/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#1C2826]/40"></div>
+        </div>
+
+        <div class="lg:col-span-5 p-8 lg:p-12 space-y-5">
+          <span class="text-[11px] uppercase tracking-[0.35em] text-[#C5A059] font-medium block">
+            {{ t(curateExperience.category) }}
+          </span>
+          <h3 class="font-serif text-3xl lg:text-4xl font-light text-white tracking-wide">
+            {{ curateExperience.title }}
+          </h3>
+          <div class="w-14 h-[1px] bg-[#C5A059]/70"></div>
+          <p class="text-sm lg:text-base leading-relaxed text-[#FAF8F5]/80 font-light">
+            {{ t(curateExperience.description) }}
+          </p>
+          <div class="pt-2">
+            <Link
+              :href="curateExperience.url"
+              class="inline-flex min-h-11 items-center gap-2.5 px-7 py-3 bg-[#C5A059] hover:bg-[#D9CEB2] text-[#1C2826] text-xs font-semibold uppercase tracking-[0.22em] transition-colors"
+            >
+              <span>{{ curateExperience.title }}</span>
+              <ArrowRight class="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </template>
