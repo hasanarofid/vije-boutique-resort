@@ -7,20 +7,20 @@ const { t } = useLocale();
 const diningVenues = [
   {
     id: 1,
-    name: 'Les Palmes Restaurant',
-    tagline: 'Contemporary Balinese & European Fine Dining',
-    desc: 'Celebrating fresh ocean catch, heritage spices, and seasonal organic harvests prepared by international master chefs.',
-    hours: '07:00 AM – 11:00 PM',
-    image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=80',
+    name: 'Vije Restaurant & Pendopo',
+    tagline: 'Authentic Balinese & International Cuisine',
+    desc: 'Set beside our heritage wooden Pendopo overlooking lush Ubud greenery, celebrating seasonal local harvests, Balinese spices, and comforting international classics.',
+    hours: '07:00 AM – 10:30 PM',
+    image: '/images/gallery/vije-pendopo-dining.jpg',
     icon: Utensils
   },
   {
     id: 2,
-    name: 'Bamboo Sunset Lounge & Bar',
-    tagline: 'Artisan Mixology & Tapas By The Sea',
-    desc: 'Handcrafted tropical cocktails, rare vintage wines, and light bites served alongside breathtaking evening ocean sunsets.',
-    hours: '12:00 PM – 12:00 AM',
-    image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80',
+    name: 'Poolside Lounge & Private Dining',
+    tagline: 'Artisan Refreshments & Intimate Evenings',
+    desc: 'Enjoy handcrafted tropical refreshments, afternoon tea rituals, and romantic candlelit dinners beside the jungle-facing infinity pool.',
+    hours: '10:00 AM – 10:30 PM',
+    image: '/images/gallery/vije-pool-bar.jpg',
     icon: Wine
   }
 ];

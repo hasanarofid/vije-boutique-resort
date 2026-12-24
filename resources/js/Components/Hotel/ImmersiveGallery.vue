@@ -8,37 +8,37 @@ const { t } = useLocale();
 const galleryImages = [
   {
     id: 1,
-    title: 'Infinity Ocean Pool at Dusk',
+    title: 'Jungle-Facing Infinity Pool',
     category: 'Resort Grounds',
-    src: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/gallery/vije-infinity-pool.jpg',
     aspect: 'col-span-1 lg:col-span-2 row-span-2'
   },
   {
     id: 2,
-    title: 'Grand Villa Ocean Suite',
+    title: 'Pool Villa Jungle View',
     category: 'Residences',
-    src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+    src: '/images/gallery/vije-villa-bedroom.jpg',
     aspect: 'col-span-1 row-span-1'
   },
   {
     id: 3,
-    title: 'Botanical Spa Pavilion',
+    title: 'Botanical Yoga & Wellness',
     category: 'Wellness',
-    src: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+    src: '/images/vije-yoga.webp',
     aspect: 'col-span-1 row-span-1'
   },
   {
     id: 4,
-    title: 'Candlelit Beachfront Sanctuary',
+    title: 'Heritage Pendopo Dining',
     category: 'Dining',
-    src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/gallery/vije-pendopo-dining.jpg',
     aspect: 'col-span-1 lg:col-span-2 row-span-1'
   },
   {
     id: 5,
-    title: 'Private Garden Plunge Pool',
+    title: 'Royal Family Living Pavilion',
     category: 'Residences',
-    src: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80',
+    src: '/images/gallery/vije-royal-living.jpg',
     aspect: 'col-span-1 row-span-1'
   }
 ];
