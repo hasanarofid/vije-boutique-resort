@@ -137,7 +137,9 @@ class EditorialPageController extends Controller
             'posts' => $posts,
             'room' => $room ? [
                 'image_url' => $room->image_url,
-                'gallery' => $room->gallery ?? [],
+                'gallery' => $room->photos(),
+                'price_per_night' => $room->price_per_night,
+                'amenities' => $room->amenities ?? [],
                 'max_adults' => $room->max_adults,
                 'alaric_room_id' => Room::ALARIC_ROOM_IDS[$room->room_code] ?? null,
             ] : null,

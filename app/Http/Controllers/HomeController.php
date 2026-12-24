@@ -68,7 +68,7 @@ class HomeController extends Controller
         return Inertia::render('Welcome', [
             'settings' => $settings,
             'rooms' => $rooms->sortBy(fn (Room $room) => $room->featuredPosition() ?? PHP_INT_MAX)->values()
-                ->map(fn (Room $room) => [...$room->toArray(), 'path' => $room->editorialPath()]),
+                ->map(fn (Room $room) => [...$room->toArray(), 'gallery' => $room->photos(), 'path' => $room->editorialPath()]),
             'sections' => $sections,
             'navigation' => [],
         ]);

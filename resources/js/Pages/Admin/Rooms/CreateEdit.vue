@@ -1,10 +1,11 @@
 <script setup>
-import { ref } from 'vue';
+import { onBeforeUnmount, ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import { ArrowLeft, UploadCloud } from 'lucide-vue-next';
 
 const props = defineProps({
+  uploadLimits: { type: Object, required: true },
   featuredPosition: { type: Number, default: null },
   room: {
     type: Object,
@@ -16,6 +17,18 @@ const isEditing = !!props.room;
 const previewUrl = ref(props.room?.image_url || '');
 const isDragging = ref(false);
 const fileError = ref('');
+const maxMB = props.uploadLimits.file / 1024 ** 2;
+const gallery = ref([...new Set(props.room?.gallery ?? [])]
+  .filter((url) => url && url !== props.room?.image_url)
+  .map((url) => ({ url })));
+const amenities = ref((props.room?.amenities ?? []).join('\n'));
+const releasePreview = (url) => {
+  if (url?.startsWith('blob:')) URL.revokeObjectURL(url);
+};
+onBeforeUnmount(() => {
+  releasePreview(previewUrl.value);
+  gallery.value.forEach(({ url }) => releasePreview(url));
+});
 
 const form = useForm({
   name: props.room?.name || '',
@@ -45,11 +58,12 @@ const handleFile = (file) => {
     fileError.value = 'Format gambar harus JPG, PNG, atau WebP.';
     return;
   }
-  if (file.size > 4 * 1024 * 1024) {
-    fileError.value = 'Ukuran gambar maksimal 4MB.';
+  if (file.size > props.uploadLimits.file) {
+    fileError.value = `Ukuran gambar maksimal ${maxMB} MB.`;
     return;
   }
   form.image_file = file;
+  releasePreview(previewUrl.value);
   previewUrl.value = URL.createObjectURL(file);
 };
 
@@ -64,16 +78,46 @@ const onDrop = (e) => {
   if (file) handleFile(file);
 };
 
-const submit = () => {
-  if (isEditing) {
-    form.transform((data) => ({ ...data, _method: 'PUT' })).post(route('admin.rooms.update', props.room.id), {
-      forceFormData: true,
-    });
-  } else {
-    form.post(route('admin.rooms.store'), {
-      forceFormData: true,
-    });
+const addPhotos = (event) => {
+  const files = Array.from(event.target.files);
+  event.target.value = '';
+  fileError.value = '';
+  if (gallery.value.length + files.length > 20 || files.some((file) =>
+    !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > props.uploadLimits.file)) {
+    fileError.value = `Maksimal 20 foto tambahan, JPG, PNG, atau WebP hingga ${maxMB} MB per foto.`;
+    return;
   }
+  gallery.value.push(...files.map((file) => ({ file, url: URL.createObjectURL(file) })));
+};
+
+const movePhoto = (index, direction) => {
+  const [photo] = gallery.value.splice(index, 1);
+  gallery.value.splice(index + direction, 0, photo);
+};
+
+const removePhoto = (index) => {
+  releasePreview(gallery.value.splice(index, 1)[0].url);
+};
+
+const submit = () => {
+  const files = [];
+  const order = gallery.value.map(({ file, url }) => file ? `upload:${files.push(file) - 1}` : url);
+  const pending = form.image_file ? [...files, form.image_file] : files;
+  const bytes = pending.reduce((total, file) => total + file.size, 0);
+  if (pending.length > props.uploadLimits.count || (props.uploadLimits.total && bytes + 65536 > props.uploadLimits.total)) {
+    fileError.value = 'Unggahan melebihi batas server. Simpan foto dalam beberapa tahap.';
+    return;
+  }
+  const items = amenities.value.split('\n').map((item) => item.trim()).filter(Boolean);
+  form.transform((data) => ({
+    ...data,
+    ...(isEditing ? { _method: 'PUT' } : {}),
+    gallery_order: order.length ? order : null,
+    gallery_files: files,
+    amenities: items.length ? items : null,
+  })).post(isEditing ? route('admin.rooms.update', props.room.id) : route('admin.rooms.store'), {
+    forceFormData: true,
+  });
 };
 </script>
 
@@ -183,26 +227,39 @@ const submit = () => {
               <img v-if="previewUrl" :src="previewUrl" alt="Room Preview" class="max-h-48 rounded-lg object-cover mb-3 border border-[#E6DEC9]" />
               <UploadCloud v-else class="w-8 h-8 text-[#C5A059] mb-2" />
               <p class="text-xs text-[#2B3023]/70">
-                Pilih atau seret foto JPG, PNG, atau WebP (maks. 4 MB). Foto disimpan sebagai WebP.
+                Pilih atau seret foto JPG, PNG, atau WebP (maks. {{ maxMB }} MB). Foto disimpan sebagai WebP.
               </p>
             </div>
-            <p v-if="fileError || form.errors.image_file" class="text-xs text-rose-600 mt-1.5">
-              {{ fileError || form.errors.image_file }}
-            </p>
-            <div v-if="room?.gallery?.length" class="mt-4">
-              <p class="mb-2 text-xs uppercase tracking-wider text-luxury-charcoal">Galeri tersimpan</p>
+            <div class="mt-4 space-y-3">
+              <label class="block text-sm">Foto tambahan (maks. 20). Foto utama selalu tampil pertama.
+                <input type="file" multiple accept="image/jpeg,image/png,image/webp" class="mt-2 block w-full" @change="addPhotos" />
+              </label>
+              <p v-if="fileError" role="alert" class="text-xs text-rose-600">{{ fileError }}</p>
               <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <img v-for="(image, index) in room.gallery" :key="image" :src="image" :alt="`${room.name} — ${index + 1}`" loading="lazy" class="aspect-[3/2] w-full object-cover" />
+                <div v-for="(photo, index) in gallery" :key="photo.url">
+                  <img :src="photo.url" :alt="`Foto tambahan ${index + 1}`" loading="lazy" class="aspect-[3/2] w-full object-cover" />
+                  <div class="mt-2 flex justify-between text-xs">
+                    <button type="button" :disabled="index === 0" class="disabled:opacity-30" :aria-label="`Majukan foto ${index + 1}`" @click="movePhoto(index, -1)">←</button>
+                    <button type="button" class="text-rose-700" @click="removePhoto(index)">Hapus</button>
+                    <button type="button" :disabled="index === gallery.length - 1" class="disabled:opacity-30" :aria-label="`Mundurkan foto ${index + 1}`" @click="movePhoto(index, 1)">→</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
+          <label class="md:col-span-2 text-sm">Fasilitas (satu per baris, maksimal 40)
+            <textarea v-model="amenities" rows="5" class="mt-1 block w-full rounded-xl border-[#D9CEB2] text-sm"></textarea>
+          </label>
           <div class="md:col-span-2">
             <label class="block text-xs uppercase tracking-wider text-[#2B3023]/70 mb-1">Deskripsi Editorial</label>
             <textarea v-model="form.description" rows="4" class="w-full rounded-xl border-[#D9CEB2] text-sm"></textarea>
           </div>
         </div>
 
+        <ul v-if="form.hasErrors" role="alert" class="text-sm text-rose-700">
+          <li v-for="(message, field) in form.errors" :key="field">{{ message }}</li>
+        </ul>
         <div class="flex justify-end gap-3 pt-2">
           <Link :href="route('admin.rooms.index')" class="px-5 py-2.5 text-xs uppercase tracking-wider border border-[#D9CEB2] rounded-xl">Batal</Link>
           <button

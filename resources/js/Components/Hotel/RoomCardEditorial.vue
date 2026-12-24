@@ -4,6 +4,7 @@ import { Link, usePage } from '@inertiajs/vue3';
 import { Check, ArrowRight, ChevronLeft, ChevronRight, Maximize2, Users, BedDouble } from 'lucide-vue-next';
 import { useLocale } from '@/composables/useLocale';
 import { useOptimizedImages } from '@/composables/useOptimizedImages';
+import RoomRate from './RoomRate.vue';
 
 const props = defineProps({
   villas: {
@@ -24,25 +25,11 @@ const roomsList = computed(() => {
   return props.villas.map((room) => {
     const url = room.path ? `/${currentLocale.value}${room.path}` : null;
     const menu = url ? menus.find((item) => item.url?.replace(/\/$/, '') === url) : null;
-    let gallery = [];
-    if (Array.isArray(room.gallery) && room.gallery.length) {
-      gallery = room.gallery;
-    } else if (typeof room.gallery === 'string') {
-      try {
-        const parsed = JSON.parse(room.gallery);
-        if (Array.isArray(parsed)) gallery = parsed;
-      } catch {
-        gallery = [];
-      }
-    }
-    if (!gallery.length && room.image_url) {
-      gallery = [room.image_url];
-    }
     return {
       ...room,
       displayTitle: menu?.title || room.name,
       detailUrl: url,
-      gallery,
+      gallery: room.gallery ?? [],
     };
   });
 });
@@ -145,13 +132,15 @@ const nextRoom = () => goToRoom(activeIndex.value + 1);
           </div>
 
           <!-- Mini Gallery Thumbnails for Active Room -->
-          <div v-if="activeVilla.gallery.length > 1" class="grid grid-cols-4 gap-3">
+          <div v-if="activeVilla.gallery.length > 1" class="flex gap-3 overflow-x-auto">
             <button
-              v-for="(imgUrl, pIdx) in activeVilla.gallery.slice(0, 4)"
+              v-for="(imgUrl, pIdx) in activeVilla.gallery"
               :key="`thumb-${pIdx}`"
               type="button"
               @click="activePhotoIndex = pIdx"
-              class="aspect-[16/10] overflow-hidden border-2 transition-all duration-300"
+              :aria-label="`${activeVilla.displayTitle} — ${pIdx + 1}`"
+              :aria-pressed="pIdx === activePhotoIndex"
+              class="aspect-[16/10] w-[calc(25%-0.5625rem)] shrink-0 overflow-hidden border-2 transition-all duration-300"
               :class="pIdx === activePhotoIndex ? 'border-luxury-gold opacity-100' : 'border-transparent opacity-65 hover:opacity-100'"
             >
               <img :src="imageSource(imgUrl, 400)" alt="" loading="lazy" class="w-full h-full object-cover" />
@@ -200,13 +189,7 @@ const nextRoom = () => goToRoom(activeIndex.value + 1);
 
           <!-- Price & CTA -->
           <div class="pt-3 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span class="text-[10px] uppercase tracking-widest text-luxury-charcoal/60 block">{{ t('Starting From') }}</span>
-              <span class="font-serif text-2xl text-luxury-charcoal font-medium">
-                IDR {{ Number(activeVilla.price_per_night || activeVilla.price || 0).toLocaleString('id-ID') }}
-              </span>
-              <span class="text-xs text-luxury-charcoal/60"> / {{ t('night') }}</span>
-            </div>
+            <RoomRate :price="activeVilla.price_per_night" />
 
             <div class="flex items-center gap-3">
               <Link
@@ -214,7 +197,7 @@ const nextRoom = () => goToRoom(activeIndex.value + 1);
                 :href="activeVilla.detailUrl"
                 class="px-5 py-3 border border-luxury-charcoal/30 hover:border-luxury-gold text-luxury-charcoal text-xs uppercase tracking-[0.18em] font-medium transition-colors"
               >
-                {{ t('View room') }}
+                {{ t(Number(activeVilla.price_per_night) > 0 ? 'Reserve' : 'Check Availability') }}
               </Link>
               <a
                 href="#booking"

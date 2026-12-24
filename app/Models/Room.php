@@ -67,6 +67,14 @@ class Room extends Model
         'sort_order' => 'integer',
     ];
 
+    public function photos(): array
+    {
+        return array_values(array_unique(array_filter(
+            [$this->image_url, ...($this->gallery ?? [])],
+            fn ($url) => is_string($url) && trim($url) !== ''
+        )));
+    }
+
     public function bookings()
     {
         return $this->hasMany(Booking::class);

@@ -8,6 +8,9 @@ import LuxuryNavbar from '@/Components/Hotel/LuxuryNavbar.vue';
 import LuxuryFooter from '@/Components/Hotel/LuxuryFooter.vue';
 import CookieConsentBanner from '@/Components/Hotel/CookieConsentBanner.vue';
 import BookingBar from '@/Components/Hotel/BookingBar.vue';
+import RoomGallery from '@/Components/Hotel/RoomGallery.vue';
+import RoomRate from '@/Components/Hotel/RoomRate.vue';
+import { Check } from 'lucide-vue-next';
 import { useOptimizedImages } from '@/composables/useOptimizedImages';
 
 const props = defineProps({
@@ -28,10 +31,9 @@ const props = defineProps({
 
 const { getBookingHref, getModifyHref, trackBookNow } = useAlaricBooking();
 const { currentLocale, t } = useLocale();
-const { imageSource, imageSrcset } = useOptimizedImages();
+const { imageSource } = useOptimizedImages();
 
 const bookingHref = computed(() => getBookingHref());
-const gallery = computed(() => [...new Set(props.room?.gallery ?? [])].filter((url) => url && url !== props.room?.image_url));
 
 const modifyHref = computed(() => getModifyHref());
 
@@ -81,6 +83,14 @@ const handleBookClick = () => {
                     {{ pageData.description }}
                 </p>
 
+                <div v-if="room" class="mb-8 space-y-5">
+                    <RoomRate :price="room.price_per_night" />
+                    <ul v-if="room.amenities.length" class="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-luxury-charcoal/80">
+                        <li v-for="amenity in room.amenities" :key="amenity" class="flex items-center gap-2">
+                            <Check class="h-4 w-4 shrink-0 text-luxury-gold" aria-hidden="true" />{{ amenity }}
+                        </li>
+                    </ul>
+                </div>
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <a
                         :href="room ? '#booking' : bookingHref"
@@ -101,13 +111,8 @@ const handleBookClick = () => {
             </section>
 
             <div v-if="room" class="space-y-10 pb-14 md:space-y-14">
-                <div v-if="room.image_url" class="mx-auto max-w-6xl px-6">
-                    <img :src="imageSource(room.image_url)" :srcset="imageSrcset(room.image_url)" sizes="(min-width: 1152px) 1104px, 100vw" :alt="pageData.title" fetchpriority="high" class="aspect-[3/2] w-full object-cover md:aspect-[2/1]" />
-                </div>
+                <RoomGallery :key="currentPath" :photos="room.gallery" :title="pageData.title" />
                 <BookingBar :key="currentPath" :room-name="pageData.title" :room-id="room.alaric_room_id || ''" :max-adults="room.max_adults || 4" :source-page="currentPath" />
-                <div v-if="gallery.length" class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 md:grid-cols-3">
-                    <img v-for="(image, index) in gallery" :key="image" :src="imageSource(image, 960)" :srcset="imageSrcset(image)" sizes="(min-width: 1152px) 357px, (min-width: 768px) 33vw, 50vw" :alt="`${pageData.title} — ${index + 2}`" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover" />
-                </div>
             </div>
 
             <!-- Dynamic WordPress-like Content Blocks -->

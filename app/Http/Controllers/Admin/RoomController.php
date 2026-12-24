@@ -11,6 +11,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class RoomController extends Controller
 {
@@ -35,6 +36,7 @@ class RoomController extends Controller
     {
         return Inertia::render('Admin/Rooms/CreateEdit', [
             'room' => null,
+            'uploadLimits' => $this->uploadLimits(),
         ]);
     }
 
@@ -43,18 +45,22 @@ class RoomController extends Controller
         return Inertia::render('Admin/Rooms/CreateEdit', [
             'room' => $room,
             'featuredPosition' => $room->featuredPosition(),
+            'uploadLimits' => $this->uploadLimits(),
         ]);
+    }
+
+    private function uploadLimits(): array
+    {
+        return [
+            'file' => min(4096 * 1024, ini_parse_quantity(ini_get('upload_max_filesize'))),
+            'total' => ini_parse_quantity(ini_get('post_max_size')),
+            'count' => (int) ini_get('max_file_uploads'),
+        ];
     }
 
     public function store(Request $request)
     {
-        $validated = $this->validateRoom($request);
-
-        if ($request->hasFile('image_file')) {
-            $path = app(ImageOptimizer::class)->store($request->file('image_file'), 'rooms', 'image_file');
-            $validated['image_url'] = '/storage/' . $path;
-        }
-        unset($validated['image_file']);
+        $validated = $this->roomData($request);
 
         $validated['slug'] = Str::slug($validated['name']) . '-' . Str::random(4);
 
@@ -66,24 +72,55 @@ class RoomController extends Controller
 
     public function update(Request $request, Room $room)
     {
-        $validated = $this->validateRoom($request, $room);
+        $validated = $this->roomData($request, $room);
         $previousImage = $room->image_url;
-
-        if ($request->hasFile('image_file')) {
-            $path = app(ImageOptimizer::class)->store($request->file('image_file'), 'rooms', 'image_file');
-            $validated['image_url'] = '/storage/' . $path;
-        }
-        unset($validated['image_file']);
 
         $room->update($validated);
         $this->audit($request, $room, 'updated', $room->getChanges());
 
-        if ($request->hasFile('image_file') && str_starts_with((string) $previousImage, '/storage/rooms/')
+        if ($request->hasFile('image_file') && preg_match('~^/storage/rooms/[a-f0-9-]{36}\.webp$~D', (string) $previousImage)
             && !in_array($previousImage, $room->gallery ?? [], true)) {
             Storage::disk('public')->delete(substr($previousImage, strlen('/storage/')));
         }
 
         return redirect()->route('admin.rooms.index')->with('success', 'Detail Kamar berhasil diperbarui!');
+    }
+
+    private function roomData(Request $request, ?Room $room = null): array
+    {
+        $data = $this->validateRoom($request, $room);
+        $files = $data['gallery_files'] ?? [];
+        $order = $data['gallery_order'] ?? [];
+        $existing = array_diff($room?->photos() ?? [], [$room?->image_url]);
+        $uploads = array_map(fn ($index) => "upload:{$index}", array_keys($files));
+        if (array_diff($order, $existing, $uploads) || array_diff($uploads, $order)) {
+            throw ValidationException::withMessages(['gallery_order' => 'Urutan foto tidak valid. Muat ulang halaman dan coba lagi.']);
+        }
+        if (array_key_exists('amenities', $data)) {
+            $data['amenities'] = array_values(array_unique($data['amenities'] ?? []));
+        }
+        $optimizer = app(ImageOptimizer::class);
+        $stored = [];
+        try {
+            foreach ($files as $index => $file) {
+                $stored["upload:{$index}"] = $optimizer->store($file, 'rooms', "gallery_files.{$index}");
+            }
+            if ($request->hasFile('image_file')) {
+                $stored['cover'] = $optimizer->store($request->file('image_file'), 'rooms', 'image_file');
+                $data['image_url'] = '/storage/' . $stored['cover'];
+            }
+        } catch (ValidationException $error) {
+            Storage::disk('public')->delete(array_values($stored));
+            throw $error;
+        }
+        if (array_key_exists('gallery_order', $data)) {
+            $data['gallery'] = array_map(fn ($key) => isset($stored[$key]) ? '/storage/' . $stored[$key] : $key, $order);
+        } elseif ($request->hasFile('image_file') && $room) {
+            $data['gallery'] = array_values($existing);
+        }
+        unset($data['image_file'], $data['gallery_files'], $data['gallery_order']);
+
+        return $data;
     }
 
     protected function validateRoom(Request $request, ?Room $room = null): array
@@ -103,6 +140,12 @@ class RoomController extends Controller
             'bed_type' => 'required|string|max:100',
             'image_url' => 'nullable|string|max:500',
             'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'gallery_order' => 'nullable|array|max:20',
+            'gallery_order.*' => 'required|string|distinct:strict|max:500',
+            'gallery_files' => 'nullable|array|max:20',
+            'gallery_files.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'amenities' => 'nullable|array|max:40',
+            'amenities.*' => 'required|string|max:120',
             'total_units' => 'required|integer|min:1',
             'is_available' => 'boolean',
             'sort_order' => 'nullable|integer|min:0',
