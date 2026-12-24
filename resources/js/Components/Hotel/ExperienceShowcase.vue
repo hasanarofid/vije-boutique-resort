@@ -31,7 +31,7 @@ const experiences = computed(() => [
   {
     ...resolveLink('experiences/explore-bali', 'Explore Bali'),
     category: 'LOCAL IMMERSION',
-    image: '/images/vije-ubud-trekking.webp',
+    image: '/images/vije-explore-bali.webp',
     description: 'Guided private journeys through sacred temples, lush rice terraces, and hidden Ubud trails beyond the resort.',
   },
   {
